@@ -37,12 +37,13 @@ $aConfig['MVC_LOG_AUTOLOADER'] = false;         // recommended to set to true fo
 $aConfig['MVC_LOG_ROUTEINTERVALL'] = false;      // recommended to set to true for develop environments only: Log Route Intervall actions
 $aConfig['MVC_LOG_FORCE_LINEBREAK'] = true;     // force linebreaks in logfiles no matter what, improves readability of logs but blows up logfile
 $aConfig['MVC_INFOTOOL_ENABLE'] = true;         // recommended to set to true for develop environments only: show InfoTool bar
+$aConfig['MVC_SMARTY_CACHE_STATUS'] = false;
 
 // take MVC_UNIQUE_ID out of request Header
-$sUniqueId = preg_replace("/[^[:alnum:]]/ui", '', (array_change_key_case(getallheaders(), CASE_LOWER)['mvc-unique-id'] ?? ''));
-(false === empty($sUniqueId)) ? $aConfig['MVC_UNIQUE_ID'] = $sUniqueId : false;
+$aConfig['MVC_UNIQUE_ID'] = (false === empty((array_change_key_case(getallheaders(), CASE_LOWER)['mvc-unique-id'] ?? ''))) ?
+    preg_replace("/[^[:alnum:]]/ui", '', (array_change_key_case(getallheaders(), CASE_LOWER)['mvc-unique-id'] ?? ''))
+    : date('YmdHis') . '' . uniqid();
 
-$aConfig['MVC_SMARTY_CACHE_STATUS'] = false;
 
 //######################################################################################################################
 // Module {module}

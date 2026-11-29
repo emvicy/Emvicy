@@ -28,6 +28,8 @@ class Application
     {
         if (true === $bInit)
         {
+            (false === isset($GLOBALS['aConfig']['MVC_UNIQUE_ID'])) ? $GLOBALS['aConfig']['MVC_UNIQUE_ID'] = date('YmdHis') . '' . uniqid() : false;
+
             // get config via global
             // write configs into registry
             Config::init($GLOBALS['aConfig']);

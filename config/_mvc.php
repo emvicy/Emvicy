@@ -299,8 +299,6 @@ MVC_POLICY: {
 
 MVC_MISC: {
 
-    $aConfig['MVC_UNIQUE_ID'] = date('YmdHis') . '' . uniqid();
-
     define('C_BLACK', "\033[30m");
     define('C_RED', "\033[31m");
     define('C_GREEN', "\033[32m");

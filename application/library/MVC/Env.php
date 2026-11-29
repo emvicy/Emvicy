@@ -70,7 +70,7 @@ class Env
     }
 
     /**
-     * returns an array of environment key/values
+     * returns an array of environment key/values; skips lines starting with `#`
      * @param string $sPathEnv
      * @return array
      * @throws \ReflectionException
