@@ -29,6 +29,10 @@ application/library/MVC/InfoTool.php
 application/library/MVC/Dir.php
 application/library/MVC/Log.php
 application/library/MVC/Date.php
+application/library/MVC/Equiv/OpenApiToPhp.php
+application/library/MVC/Equiv/PhpToOpenApi.php
+application/library/MVC/Equiv/SqlToPhp.php
+application/library/MVC/Equiv/SqlToOpenApi.php
 application/library/MVC/DataType/DTFileinfo.php
 application/library/MVC/DataType/DTDBSet.php
 application/library/MVC/DataType/DTResponse.php
