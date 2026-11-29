@@ -4,6 +4,7 @@ namespace Emvicy;
 
 use MVC\Config;
 use MVC\Dir;
+use MVC\Env;
 
 class Install
 {
@@ -66,6 +67,18 @@ class Install
         // set rights
         chmod($aConfig['MVC_MODULES_DIR'] . '/' . $sModuleName . '/_install.sh', 0775);
         chmod($aConfig['MVC_MODULES_DIR'] . '/' . $sModuleName . '/_publish.sh', 0775);
+
+        if (true === $bPrimary)
+        {
+            $sApiKey = \MVC\Strings::uuid4();
+
+            if (true === Env::write('apikey', $sApiKey))
+            {
+                echo " ✔ `apikey`: " . $sApiKey . "\n";
+            }
+
+            echo " ⛔ writing `apikey=" . $sApiKey . "` to `/.env` failed." . "\n";
+        }
 
         echo " ✔ module created: " . $sModuleName . "\n\n";
     }

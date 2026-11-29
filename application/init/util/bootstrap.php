@@ -15,7 +15,7 @@ MVC_FUNCTIONS: {
 READ_ENV: {
 
     $sBasePath = realpath(__DIR__ . '/../../../');
-    (false === file_exists ($sBasePath . '/.env')) ? copy($sBasePath . '/.env.example',$sBasePath . '/.env') : false;
+    (false === file_exists ($sBasePath . '/.env')) ? copy($sBasePath . '/.env.example', $sBasePath . '/.env') : false;
     mvcStoreEnv($sBasePath . '/.env');
     unset($sBasePath);
 }
