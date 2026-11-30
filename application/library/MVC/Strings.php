@@ -305,12 +305,13 @@ class Strings
     public static function isMarkup(string $sString = '', bool $bPurify = true) : bool
     {
         // auto-repair markup
-        (true === $bPurify)
-            ? $sString = HTMLPurifier::getInstance()->purify($sString)
-            : false
-        ;
+        if (true === $bPurify)
+        {
+            $oHTMLPurifier = HTMLPurifier::getInstance();
+            $sString = $oHTMLPurifier->purify($sString);
+        }
 
-        return (($sString != strip_tags($sString)));
+        return ($sString != strip_tags($sString));
     }
 
     /**
@@ -328,10 +329,11 @@ class Strings
         $sStringMod = mb_substr($sString, 0, $iLimit);
 
         // auto-repair markup
-        (true === self::isMarkup($sString) && true === $bPurify)
-            ? $sStringMod = HTMLPurifier::getInstance()->purify($sStringMod)
-            : false
-        ;
+        if (true === self::isMarkup($sString, false) && true === $bPurify)
+        {
+            $oHTMLPurifier = HTMLPurifier::getInstance();
+            $sString = $oHTMLPurifier->purify($sString);
+        }
 
         (true === mb_strlen($sString) > $iLimit) && $sStringMod.= $sAppendix;
 
@@ -352,7 +354,13 @@ class Strings
     public static function highlight_html(string $sMarkup = '', string $sTag = 'code', bool $bPurify = false) : string
     {
         $sTag = preg_replace("/[^[:alpha:]]/ui", '', $sTag);
-        (true === $bPurify) && $sMarkup = HTMLPurifier::getInstance()->purify($sMarkup);
+
+        // auto-repair markup
+        if (true === $bPurify)
+        {
+            $oHTMLPurifier = HTMLPurifier::getInstance();
+            $sMarkup = $oHTMLPurifier->purify($sMarkup);
+        }
 
         if (!defined('HLH_TAG'))
         {
