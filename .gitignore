@@ -20,7 +20,6 @@ lint.sh
 ._datatype.php
 .phpstorm.meta.php
 .mvc-websocket-run*
-env
 application/.composer
 application/cache/*
 application/log/*
