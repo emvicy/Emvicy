@@ -1350,7 +1350,6 @@ class Emvicy
                      . str_pad('| ' . $aSet['sMethod'], 10, ' ')
                      . str_pad('| ' . implode(',' , $aSet['aMethodsAssigned']), 30, ' ')
                      . str_pad('| ' . Strings::cutOff($aSet['sRoute'], ($iMaxLengthRoute - 6)), $iMaxLengthRoute, ' ')
-//                     . str_pad('| ' . substr($aSet['sRoute'], ($iMaxLengthRoute - 6)), $iMaxLengthRoute)
                      . str_pad('| ' . $aSet['sTarget'], 60, ' ')
                      . str_pad('| ' . $aSet['sTag'], $iMaxLengthRoute, ' ')
                      . '|'
