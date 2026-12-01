@@ -26,7 +26,6 @@
     "respect/validation": "2.*",
     "egulias/email-validator": "4.*",
     "mrclay/jsmin-php": "2.*",
-    "ezyang/htmlpurifier": "v4.*",
     "erusev/parsedown":"1.8.*",
     "adbario/php-dot-notation": "3.*",
     "symfony/var-dumper": "v8.1.*",
