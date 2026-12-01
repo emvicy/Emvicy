@@ -55,6 +55,7 @@ class SqlToOpenApi
         'smallint' => 'integer',
         'mediumint' => 'integer',
         'int' => 'integer',
+        'integer' => 'integer',
         'bigint' => 'integer',
 
         // float
@@ -65,15 +66,20 @@ class SqlToOpenApi
         'bit' => 'boolean',
         'boolean' => 'boolean',
         'bool' => 'boolean',
+
+        // array
+        // This type does not exist in MySQL, but it does exist in OpenAPI
+        'array' => 'array',
     );
 
     /**
      * @param string $sType
+     * @param string $sFallback
      * @return string
      */
-    public static function getEquivalentType(string $sType = '') : string
+    public static function getEquivalentType(string $sType = '', string $sFallback = 'string') : string
     {
-        return (string) (self::$aMap[$sType] ?? 'string');
+        return (string) (self::$aMap[$sType] ?? $sFallback);
     }
 
     /**
@@ -82,5 +88,17 @@ class SqlToOpenApi
     public static function getMapArray() : array
     {
         return self::$aMap;
+    }
+
+    /**
+     * @return array
+     */
+    public static function getMapValuesUnique() : array
+    {
+        return array_values(
+            array_unique(
+                self::getMapArray()
+            )
+        );
     }
 }

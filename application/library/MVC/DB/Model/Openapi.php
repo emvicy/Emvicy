@@ -12,6 +12,7 @@ namespace MVC\DB\Model;
 
 use MVC\Cache;
 use MVC\Config;
+use MVC\Equiv\PhpToOpenApi;
 use Symfony\Component\Yaml\Yaml;
 
 class Openapi
@@ -91,7 +92,11 @@ class Openapi
 
             foreach ($oDtTmp->getPropertyArray() as $sKey => $mValue)
             {
-                $aTmp['components']['schemas'][$sDtClassName]['properties'][$sKey]['type'] = self::getType(gettype($mValue), ($aFieldInfo[$sKey]['Type'] ?? ''));
+                $sType = ('NULL' === gettype($mValue) && true === empty($mValue))
+                    ? preg_replace('/[^a-z]/', '', strtolower(($aFieldInfo[$sKey]['Type'] ?? '')))
+                    : gettype($mValue)
+                ;
+                $aTmp['components']['schemas'][$sDtClassName]['properties'][$sKey]['type'] = PhpToOpenApi::getEquivalentType($sType);
 
                 if ('enum' === ($aFieldInfo[$sKey]['_type'] ?? null))
                 {
@@ -147,40 +152,6 @@ class Openapi
         }
 
         return $mValue;
-    }
-
-    /**
-     * @param string $sType
-     * @param string $sFieldInfoType
-     * @return string
-     */
-    protected static function getType(string $sType = '', string $sFieldInfoType = '')
-    {
-        if (str_starts_with(strtolower($sFieldInfoType), 'varchar'))
-        {
-            $sType = 'string';
-        }
-        if (str_starts_with(strtolower($sFieldInfoType), 'int'))
-        {
-            $sType = 'integer';
-        }
-        if (str_starts_with(strtolower($sFieldInfoType), 'bigint'))
-        {
-            $sType = 'integer';
-        }
-        if (str_ends_with(strtolower($sFieldInfoType), 'text'))
-        {
-            $sType = 'string';
-        }
-
-        $aType = array('string', 'number', 'integer', 'boolean', 'array');
-
-        if (false === in_array($sType, $aType))
-        {
-            $sType = 'string';
-        }
-
-        return $sType;
     }
 
     /**

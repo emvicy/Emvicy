@@ -25,11 +25,12 @@ class OpenApiToPhp
 
     /**
      * @param string $sType
+     * @param string $sFallback
      * @return string
      */
-    public static function getEquivalentType(string $sType = '') : string
+    public static function getEquivalentType(string $sType = '', string $sFallback = 'string') : string
     {
-        return (string) (self::$aMap[$sType] ?? 'string');
+        return (string) (self::$aMap[$sType] ?? $sFallback);
     }
 
     /**
@@ -38,5 +39,17 @@ class OpenApiToPhp
     public static function getMapArray() : array
     {
         return self::$aMap;
+    }
+
+    /**
+     * @return array
+     */
+    public static function getMapValuesUnique() : array
+    {
+        return array_values(
+            array_unique(
+                self::getMapArray()
+            )
+        );
     }
 }

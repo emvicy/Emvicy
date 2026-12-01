@@ -8,6 +8,7 @@
  */
 
 namespace MVC\Equiv;
+
 class PhpToOpenApi
 {
     /**
@@ -24,16 +25,17 @@ class PhpToOpenApi
         'array' => 'array',
         'object' => 'object',
         'null' => 'string', # since openapi3: add 'nullable: true' to your openapi spec
-        'resouce' => 'string',
+        'resource' => 'string',
     );
 
     /**
      * @param string $sType
+     * @param string $sFallback
      * @return string
      */
-    public static function getEquivalentType(string $sType = '')
+    public static function getEquivalentType(string $sType = '', string $sFallback = 'string') : string
     {
-        return (string) (self::$aMap[$sType] ?? 'string');
+        return (string) (self::$aMap[$sType] ?? $sFallback);
     }
 
     /**
@@ -42,5 +44,17 @@ class PhpToOpenApi
     public static function getMapArray() : array
     {
         return self::$aMap;
+    }
+
+    /**
+     * @return array
+     */
+    public static function getMapValuesUnique() : array
+    {
+        return array_values(
+            array_unique(
+                self::getMapArray()
+            )
+        );
     }
 }
