@@ -20,6 +20,7 @@ use MVC\DataType\DTRequestIn;
 use MVC\DataType\DTRoute;
 use MVC\Http\Status_Forbidden_403;
 use MVC\Http\Status_Not_Found_404;
+use MVC\Strings;
 
 
 class Index extends Master
@@ -61,7 +62,7 @@ class Index extends Master
         $sContent = ob_get_clean();
         ob_end_flush();
 
-        $sContent = \HTMLPurifier::getInstance()->purify($sContent);
+        $sContent = Strings::markupPurify($sContent);
         $sContent = str_replace('<table>','<table class="table table-hover table-bordered table-light">', $sContent);
         $oDTRoute->get_additional()->set_sContent($sContent);
 

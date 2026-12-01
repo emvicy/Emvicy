@@ -98,7 +98,8 @@ class Strings
     }
 
     /**
-     * returns an array of individual numeric values (which are found at the start or end of the string, or are surrounded by spaces)
+     * returns an array of individual numeric values (which are found at the start or end of the string, or are
+     * surrounded by spaces)
      * @param string $sString
      * @param bool   $bCast
      * @return array
@@ -140,7 +141,8 @@ class Strings
     }
 
     /**
-     * returns an array of individual integer values (which are found at the start or end of the string, or are surrounded by spaces)
+     * returns an array of individual integer values (which are found at the start or end of the string, or are
+     * surrounded by spaces)
      * @param string $sString
      * @return array of integer values
      */
@@ -155,7 +157,8 @@ class Strings
     }
 
     /**
-     * returns an array of individual float values (which are found at the start or end of the string, or are surrounded by spaces)
+     * returns an array of individual float values (which are found at the start or end of the string, or are
+     * surrounded by spaces)
      * @param string $sString
      * @return array of float values
      */
@@ -338,6 +341,32 @@ class Strings
         $oDOMDocument2->formatOutput = false;
 
         return trim($oDOMDocument2->saveHTML());
+    }
+
+    /**
+     * returns body content of html markup
+     * @param string $sMarkup
+     * @param string $sElement default="body"
+     * @return string
+     */
+    public static function markupPurify(string $sMarkup, string $sElement = 'body')
+    {
+        $oDOMDocument = new \DOMDocument();
+        libxml_use_internal_errors(true);
+        $oDOMDocument->loadHTML($sMarkup);
+        libxml_use_internal_errors(false);
+        $oBody = $oDOMDocument->getElementsByTagName('body')->item(0);
+        $sContent = '';
+
+        if ($oBody)
+        {
+            foreach ($oBody->childNodes as $child)
+            {
+                $sContent .= $oDOMDocument->saveHTML($child);
+            }
+        }
+
+        return $sContent;
     }
 
     /**
