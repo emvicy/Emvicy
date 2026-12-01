@@ -10,7 +10,6 @@
 
 namespace MVC;
 
-use HTMLPurifier;
 use Parsedown;
 
 class Strings
@@ -84,7 +83,7 @@ class Strings
     }
 
     /**
-     * checks whether a string is json
+     * checks whether a string is JSON
      * @param string $sString
      * @return bool
      */
@@ -114,7 +113,7 @@ class Strings
                     string: trim($sString)
                 ),
                 callback: 'is_numeric'
-        ));
+            ));
 
         if (true === $bCast)
         {
@@ -220,23 +219,23 @@ class Strings
     {
         $iStrlen = strlen($sString);
 
-        for($iCnt = 0; $iCnt < $iStrlen; $iCnt++)
+        for ($iCnt = 0; $iCnt < $iStrlen; $iCnt++)
         {
             $iOrd = ord($sString[$iCnt]);
 
-            if($iOrd < 0x80)
+            if ($iOrd < 0x80)
             {
                 continue; // 0bbbbbbb
             }
-            elseif(($iOrd & 0xE0) === 0xC0 && $iOrd > 0xC1)
+            elseif (($iOrd & 0xE0) === 0xC0 && $iOrd > 0xC1)
             {
                 $iN = 1; // 110bbbbb (exkl C0-C1)
             }
-            elseif(($iOrd & 0xF0) === 0xE0)
+            elseif (($iOrd & 0xF0) === 0xE0)
             {
                 $iN = 2; // 1110bbbb
             }
-            elseif(($iOrd & 0xF8) === 0xF0 && $iOrd < 0xF5)
+            elseif (($iOrd & 0xF8) === 0xF0 && $iOrd < 0xF5)
             {
                 $iN = 3; // 11110bbb (exkl F5-FF)
             }
@@ -245,9 +244,9 @@ class Strings
                 return false; // invalid UTF-8 char
             }
 
-            for($iCnt2 = 0; $iCnt2 < $iN; $iCnt2++) // $iN followbytes? // 10bbbbbb
+            for ($iCnt2 = 0; $iCnt2 < $iN; $iCnt2++) // $iN followbytes? // 10bbbbbb
             {
-                if(++$iCnt === $iStrlen || (ord($sString[$iCnt]) & 0xC0) !== 0x80)
+                if (++$iCnt === $iStrlen || (ord($sString[$iCnt]) & 0xC0) !== 0x80)
                 {
                     return false; // invalid UTF-8 char
                 }
@@ -277,13 +276,13 @@ class Strings
     public static function uuid4() : string
     {
         return sprintf(
-                '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
-                mt_rand(0, 0xffff), mt_rand(0, 0xffff),
-                mt_rand(0, 0xffff),
-                mt_rand(0, 0x0fff) | 0x4000,
-                mt_rand(0, 0x3fff) | 0x8000,
-                mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff)
-            );
+            '%04x%04x-%04x-%04x-%04x-%04x%04x%04x',
+            mt_rand(0, 0xffff), mt_rand(0, 0xffff),
+            mt_rand(0, 0xffff),
+            mt_rand(0, 0x0fff) | 0x4000,
+            mt_rand(0, 0x3fff) | 0x8000,
+            mt_rand(0, 0xffff), mt_rand(0, 0xffff), mt_rand(0, 0xffff)
+        );
     }
 
     /**
@@ -293,25 +292,52 @@ class Strings
      */
     public static function isUuid4(mixed $sUuid4): bool
     {
-        return (is_string($sUuid4) && preg_match('/^[a-f\d]{8}(-[a-f\d]{4}){4}[a-f\d]{8}$/i', $sUuid4));
+        return (true === is_string($sUuid4) && preg_match('/^[a-f\d]{8}(-[a-f\d]{4}){4}[a-f\d]{8}$/i', $sUuid4));
     }
 
     /**
      * checks whether a string contains markup
      * @param string $sString
-     * @param bool   $bPurify
+     * @param bool   $bAutoRepair
      * @return bool
+     * @throws \DOMException
      */
-    public static function isMarkup(string $sString = '', bool $bPurify = true) : bool
+    public static function isMarkup(string $sString = '', bool $bAutoRepair = true) : bool
     {
-        // auto-repair markup
-        if (true === $bPurify)
+        if (true === $bAutoRepair)
         {
-            $oHTMLPurifier = HTMLPurifier::getInstance();
-            $sString = $oHTMLPurifier->purify($sString);
+            $sString = self::markupRepair($sString);
         }
 
         return ($sString != strip_tags($sString));
+    }
+
+    /**
+     * repairs markup in a string
+     * @param $sMarkup
+     * @return string
+     * @throws \DOMException
+     */
+    public static function markupRepair($sMarkup) : string
+    {
+        libxml_use_internal_errors(true);
+        libxml_clear_errors();
+        $oDOMDocument = new \DOMDocument();
+        $oDOMDocument->recover = true;
+        $oDOMDocument->loadHTML(source: '<?xml encoding="UTF-8"><body id="markupRepair">' . $sMarkup . '</body>');
+        $oDOMDocument2 = new \DOMDocument();
+
+        foreach ($oDOMDocument->getElementById('markupRepair')->childNodes as $child)
+        {
+            $oDOMDocument2->appendChild(
+                $oDOMDocument2->importNode($child, true)
+            );
+        }
+
+        $oDOMDocument2->encoding = 'UTF-8';
+        $oDOMDocument2->formatOutput = false;
+
+        return trim($oDOMDocument2->saveHTML());
     }
 
     /**
@@ -320,145 +346,23 @@ class Strings
      * @param string $sString
      * @param int    $iLimit
      * @param string $sAppendix
-     * @param bool   $bPurify
+     * @param bool   $bAutoRepair
      * @return string
+     * @throws \DOMException
      */
-    public static function cutOff(string $sString = '', int $iLimit = 0, string $sAppendix = ' […]', bool $bPurify = true) : string
+    public static function cutOff(string $sString = '', int $iLimit = 0, string $sAppendix = ' […]', bool $bAutoRepair = true) : string
     {
         // cut off
         $sStringMod = mb_substr($sString, 0, $iLimit);
 
-        // auto-repair markup
-        if (true === self::isMarkup($sString, false) && true === $bPurify)
+        if (true === self::isMarkup(sString: $sString, bAutoRepair: false) && true === $bAutoRepair)
         {
-            $oHTMLPurifier = HTMLPurifier::getInstance();
-            $sString = $oHTMLPurifier->purify($sString);
+            $sString = self::markupRepair($sString);
         }
 
         (true === mb_strlen($sString) > $iLimit) && $sStringMod.= $sAppendix;
 
         return $sStringMod;
-    }
-
-    /**
-     * returns `<tag>`-encapsulated, highlighted html markup
-     * @param string $sMarkup
-     * @param string $sTag encapsulating tag
-     * @param bool   $bPurify removes html,head,body; repairs broken html
-     * @return string
-     * @example
-     *      Strings::highlight_html($sMarkup, 'kbd');
-     *      Strings::highlight_html($sMarkup, bPurify: true);
-     * @credits https://floern.com/webscripting/html-highlighter
-     */
-    public static function highlight_html(string $sMarkup = '', string $sTag = 'code', bool $bPurify = false) : string
-    {
-        $sTag = preg_replace("/[^[:alpha:]]/ui", '', $sTag);
-
-        // auto-repair markup
-        if (true === $bPurify)
-        {
-            $oHTMLPurifier = HTMLPurifier::getInstance();
-            $sMarkup = $oHTMLPurifier->purify($sMarkup);
-        }
-
-        if (!defined('HLH_TAG'))
-        {
-            define('HLH_TAG',       '#d02');    // HTML-Tag
-            define('HLH_ATTR',      '#00d');    // HTML-Tag-Attribute
-            define('HLH_ATTR_VAL',  '#090');    // HTML-Tag-Attribute-Value
-            define('HLH_JS',        '#399');    // JavaScript
-            define('HLH_PHP',       '#970');    // PHP
-            define('HLH_COMM',      '#777');    // HTML-Comment
-            define('HLH_ENT',       '#e60');    // Entity
-        }
-
-        $sMarkup = htmlspecialchars($sMarkup);
-        $sMarkup = str_replace("\t", '    ', $sMarkup);
-        $sMarkup = str_replace(' ', '&nbsp;', $sMarkup);
-        $sMarkup = str_replace('=', '&#61;', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;\?(.*?)\?&gt;~is', '\MVC\Strings::hlh_htmlphp', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;script(.*?)&gt;(.*?)&lt;/script&gt;~is', '\MVC\Strings::hlh_htmljs', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;!--(.*?)--&gt;~is', '\MVC\Strings::hlh_htmlcomm', $sMarkup);
-        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;([a-z!]{1}[a-z0-9]{0,})&nbsp;(.*?)&gt;~is', '\MVC\Strings::hlh_htmltag', $sMarkup);
-        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
-        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . HLH_ENT . '">&amp;$1;</span>', $sMarkup);
-        $sMarkup = nl2br($sMarkup);
-
-        return '<' . $sTag . '>' . $sMarkup . '</' . $sTag . '>';
-    }
-
-    /**
-     * @param array $aCode
-     * @return string
-     */
-    protected static function hlh_htmltag(array $aCode = array()) : string
-    {
-        $sTagName = $aCode[1];
-        $sTagFill = $aCode[2];
-        $sTmpTtag = '&lt;<span style="color:' . HLH_TAG . '">' . $sTagName . '</span>&nbsp;';
-        $sTmpTtag .= preg_replace_callback('~([a-z-]+)&#61;([a-z0-9]{1,}|&quot;(.*?)&quot;|\'(.*?)\')~i', '\MVC\Strings::hlh_htmltagattr', $sTagFill);
-        $sTmpTtag .= '&gt;';
-
-        return $sTmpTtag;
-    }
-
-    /**
-     * @param array $aCode
-     * @return string
-     */
-    protected static function hlh_htmltagattr(array $aCode = array()) : string
-    {
-        $sAttrName = $aCode[1];
-        $sAttrValue = $aCode[2];
-
-        return '<span style="color:' . HLH_ATTR . '">' . $sAttrName . '</span>&#61;<span style="color:' . HLH_ATTR_VAL . '">' . $sAttrValue . '</span>';
-    }
-
-    /**
-     * @param array $aCode
-     * @return string
-     */
-    protected static function hlh_htmljs(array $aCode = array()) : string
-    {
-        $sTagFill = $aCode[1];
-        $sJsCode = $aCode[2];
-        $sJsCode = str_replace('&lt;', '&#60;', $sJsCode);
-        $sJsCode = str_replace('&gt;', '&#62;', $sJsCode);
-        $sJsCode = str_replace('&amp;', '&#38;', $sJsCode);
-
-        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . HLH_JS . '">' . $sJsCode . '</span>&lt;/script&gt;';
-    }
-
-    /**
-     * @param array $aCode
-     * @return string
-     */
-    protected static function hlh_htmlphp(array $aCode = array()) : string
-    {
-        $aPhpCode = $aCode[1];
-        $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
-        $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
-        $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
-        $aPhpCode = str_replace('&quot;', '&#34;', $aPhpCode);
-        $aPhpCode = str_replace("'", '&#39;', $aPhpCode);
-
-        return '<span style="color:' . HLH_PHP . '">&#60;?' . $aPhpCode . '?&#62;</span>';
-    }
-
-    /**
-     * @param array $aCode
-     * @return string
-     */
-    protected static function hlh_htmlcomm(array $aCode = array()) : string
-    {
-        $aPhpCode = $aCode[1];
-        $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
-        $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
-        $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
-
-        return '<span style="color:' . HLH_COMM . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
     }
 
     /**
@@ -566,5 +470,127 @@ class Strings
         $sString = str_shuffle($sString);
 
         return $sString;
+    }
+
+    /**
+     * returns `<tag>`-encapsulated, highlighted html markup
+     * @param string $sMarkup
+     * @param string $sTag        encapsulating tag
+     * @param bool   $bAutoRepair removes html,head,body; repairs broken html
+     * @param bool   $bAutoRepair
+     * @return string
+     * @throws \DOMException
+     * @example
+     *       Strings::highlight_html($sMarkup, 'kbd');
+     *       Strings::highlight_html($sMarkup, bPurify: true);
+     * @credits https://floern.com/webscripting/html-highlighter
+     */
+    public static function highlight_html(string $sMarkup = '', string $sTag = 'code', bool $bAutoRepair = false) : string
+    {
+        $sTag = preg_replace("/[^[:alpha:]]/ui", '', $sTag);
+
+        // auto-repair markup
+        if (true === $bAutoRepair)
+        {
+            $sMarkup = self::markupRepair($sMarkup);
+        }
+
+        if (!defined('HLH_TAG'))
+        {
+            define('HLH_TAG',       '#d02');    // HTML-Tag
+            define('HLH_ATTR',      '#00d');    // HTML-Tag-Attribute
+            define('HLH_ATTR_VAL',  '#090');    // HTML-Tag-Attribute-Value
+            define('HLH_JS',        '#399');    // JavaScript
+            define('HLH_PHP',       '#970');    // PHP
+            define('HLH_COMM',      '#777');    // HTML-Comment
+            define('HLH_ENT',       '#e60');    // Entity
+        }
+
+        $sMarkup = htmlspecialchars($sMarkup);
+        $sMarkup = str_replace("\t", '    ', $sMarkup);
+        $sMarkup = str_replace(' ', '&nbsp;', $sMarkup);
+        $sMarkup = str_replace('=', '&#61;', $sMarkup);
+        $sMarkup = preg_replace_callback('~&lt;\?(.*?)\?&gt;~is', '\MVC\Strings::hlh_htmlphp', $sMarkup);
+        $sMarkup = preg_replace_callback('~&lt;script(.*?)&gt;(.*?)&lt;/script&gt;~is', '\MVC\Strings::hlh_htmljs', $sMarkup);
+        $sMarkup = preg_replace_callback('~&lt;!--(.*?)--&gt;~is', '\MVC\Strings::hlh_htmlcomm', $sMarkup);
+        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
+        $sMarkup = preg_replace_callback('~&lt;([a-z!]{1}[a-z0-9]{0,})&nbsp;(.*?)&gt;~is', '\MVC\Strings::hlh_htmltag', $sMarkup);
+        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
+        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . HLH_ENT . '">&amp;$1;</span>', $sMarkup);
+        $sMarkup = nl2br($sMarkup);
+
+        return '<' . $sTag . '>' . $sMarkup . '</' . $sTag . '>';
+    }
+
+    /**
+     * @param array $aCode
+     * @return string
+     */
+    protected static function hlh_htmlphp(array $aCode = array()) : string
+    {
+        $aPhpCode = $aCode[1];
+        $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
+        $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
+        $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
+        $aPhpCode = str_replace('&quot;', '&#34;', $aPhpCode);
+        $aPhpCode = str_replace("'", '&#39;', $aPhpCode);
+
+        return '<span style="color:' . HLH_PHP . '">&#60;?' . $aPhpCode . '?&#62;</span>';
+    }
+
+    /**
+     * @param array $aCode
+     * @return string
+     */
+    protected static function hlh_htmlcomm(array $aCode = array()) : string
+    {
+        $aPhpCode = $aCode[1];
+        $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
+        $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
+        $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
+
+        return '<span style="color:' . HLH_COMM . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
+    }
+
+    /**
+     * @param array $aCode
+     * @return string
+     */
+    protected static function hlh_htmltag(array $aCode = array()) : string
+    {
+        $sTagName = $aCode[1];
+        $sTagFill = $aCode[2];
+        $sTmpTtag = '&lt;<span style="color:' . HLH_TAG . '">' . $sTagName . '</span>&nbsp;';
+        $sTmpTtag .= preg_replace_callback('~([a-z-]+)&#61;([a-z0-9]{1,}|&quot;(.*?)&quot;|\'(.*?)\')~i', '\MVC\Strings::hlh_htmltagattr', $sTagFill);
+        $sTmpTtag .= '&gt;';
+
+        return $sTmpTtag;
+    }
+
+    /**
+     * @param array $aCode
+     * @return string
+     */
+    protected static function hlh_htmltagattr(array $aCode = array()) : string
+    {
+        $sAttrName = $aCode[1];
+        $sAttrValue = $aCode[2];
+
+        return '<span style="color:' . HLH_ATTR . '">' . $sAttrName . '</span>&#61;<span style="color:' . HLH_ATTR_VAL . '">' . $sAttrValue . '</span>';
+    }
+
+    /**
+     * @param array $aCode
+     * @return string
+     */
+    protected static function hlh_htmljs(array $aCode = array()) : string
+    {
+        $sTagFill = $aCode[1];
+        $sJsCode = $aCode[2];
+        $sJsCode = str_replace('&lt;', '&#60;', $sJsCode);
+        $sJsCode = str_replace('&gt;', '&#62;', $sJsCode);
+        $sJsCode = str_replace('&amp;', '&#38;', $sJsCode);
+
+        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . HLH_JS . '">' . $sJsCode . '</span>&lt;/script&gt;';
     }
 }
