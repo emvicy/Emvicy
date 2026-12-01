@@ -357,7 +357,7 @@ class Strings
 
         if (true === self::isMarkup(sString: $sString, bAutoRepair: false) && true === $bAutoRepair)
         {
-            $sString = self::markupRepair($sString);
+            $sStringMod = self::markupRepair($sStringMod);
         }
 
         (true === mb_strlen($sString) > $iLimit) && $sStringMod.= $sAppendix;
