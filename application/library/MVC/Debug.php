@@ -57,7 +57,7 @@ class Debug
     {
         static $iCount;
 
-        if (true === empty($sTitle))
+        if ('' === $sTitle)
         {
             $sTitle = ':: :: :: :: :: :: :: info() :: :: :: :: :: :: ::';
         }

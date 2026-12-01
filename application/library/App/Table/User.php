@@ -37,13 +37,11 @@ class User extends Db
             "description"   => "text            NULL                COMMENT 'Description'",
         );
 
-        Event::run('', $this->aField);
-
         // run setup after "foreign tables"
         Event::bind('mvc.db.model.db.setForeignKey.after', function ($oDTValue) {
             // after `id_FooModelTableGroup` was added to this table
             if ($this->sTableName === $oDTValue->get_mValue()['sTable'] && 'id_AppTableGroup' === $oDTValue->get_mValue()['oDtDbForeign']->get_sForeignKey()) {
-                self::setup($this->sTableName);
+                $this->seed();
             }
         });
 
@@ -65,19 +63,30 @@ class User extends Db
     //------------------------------------------------------------------------------------------------------------------
 
     /**
-     * @param string $sTablename
      * @return void
      * @throws \ReflectionException
      */
-    public static function setup(string $sTablename = ''): void
+    public function seed()
     {
-        $sDateTime = date('Y-m-d H:i:s');
-        $sSql = "INSERT INTO `" . $sTablename . "` (`id`, `id_AppTableGroup`, `email`, `active`, `uuid`, `uuidtmp`, `password`, `nickname`, `forename`, `lastname`, `description`, `stampChange`, `stampCreate`) VALUES \n";
-        $sSql.= "(1, 1, 'emvicy@example.com', 1, '" . Strings::uuid4() . "', '" . Strings::uuid4() . "', '". password_hash('emvicy@example.com', PASSWORD_DEFAULT) . "', 'root', 'emvicy', 'emvicy', '', '" . $sDateTime . "', '" . $sDateTime . "'),\n";
-        $sSql = substr(trim($sSql), 0, -1);
-        $sSql.= ";";
+        $oDTAppTableUser = DTAppTableUser::create()
+            ->set_id_AppTableGroup(1)
+            ->set_email('emvicy@example.com')
+            ->set_active(1)
+            ->set_uuid(Strings::uuid4())
+            ->set_uuidtmp(Strings::uuid4())
+            ->set_password(password_hash('emvicy@example.com', PASSWORD_DEFAULT))
+            ->set_nickname('emvicy')
+            ->set_forename('emvicy')
+            ->set_lastname('emvicy')
+            ->set_description('emvicy@example.com')
+            ->set_stampChange(date('Y-m-d H:i:s'))
+            ->set_stampCreate(date('Y-m-d H:i:s'))
+        ;
+        $bExists = (false === empty($this->fetchRow("SELECT * FROM `" . $this->sTableName . "` WHERE 1 AND `email` = '" . $oDTAppTableUser->get_email() . "'")));
 
-        $oStmt = Db::getDbPdo()->query($sSql);
-        $oStmt->closeCursor();
+        if (false === $bExists)
+        {
+            $this->create($oDTAppTableUser);
+        }
     }
 }

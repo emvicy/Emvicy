@@ -32,10 +32,11 @@ class Group extends Db
             "description"   => "text            DEFAULT ''              NOT NULL            COMMENT 'Description'",
         );
 
-        // run setup after "createTable"
+        // run seed() after "createTable"
         Event::bind('mvc.db.model.db.createTable.after', function ($oDTValue) {
-            // this table
-            if ($this->sTableName === $oDTValue->get_mValue()['sTable']) {self::setup($this->sTableName);}
+            if ($this->sTableName === $oDTValue->get_mValue()['sTable']) {
+                $this->seed();
+            }
         });
 
         // basic creation of the table
@@ -48,24 +49,35 @@ class Group extends Db
     //------------------------------------------------------------------------------------------------------------------
 
     /**
-     * @param string $sTablename
      * @return void
      * @throws \ReflectionException
      */
-    public static function setup(string $sTablename = ''): void
+    public function seed()
     {
-        $sDateTime = date('Y-m-d H:i:s');
-        $sSql = "
-            INSERT INTO `" . $sTablename . "` 
-                (`id`, `description`, `gid`, `name`, `active`, `uuid`, `stampChange`, `stampCreate`)
-            VALUES 
-                (1, '', 0, 'root', 1, '" . Strings::uuid4() . "', '" . $sDateTime . "', '" . $sDateTime . "'),
-                (2, '', 100, 'admin', 1, '" . Strings::uuid4() . "', '" . $sDateTime . "', '" . $sDateTime . "'),
-                (3, '', 1000, 'user', 1, '" . Strings::uuid4() . "', '" . $sDateTime . "', '" . $sDateTime . "'),
-                (4, '', 10000, 'watcher', 1, '" . Strings::uuid4() . "', '" . $sDateTime . "', '" . $sDateTime . "');
-        ";
+        $aGroup = array(
+            0 => 'root',
+            100 => 'admin',
+            1000 => 'user',
+            10000 => 'guest'
+        );
 
-        $oStmt = Db::getDbPdo()->query($sSql);
-        $oStmt->closeCursor();
+        foreach ($aGroup as $iGid => $sName)
+        {
+            $oDTAppTableGroup = DTAppTableGroup::create()
+                ->set_description('')
+                ->set_gid($iGid)
+                ->set_name($sName)
+                ->set_active(1)
+                ->set_uuid(Strings::uuid4())
+                ->set_stampChange(date('Y-m-d H:i:s'))
+                ->set_stampCreate(date('Y-m-d H:i:s'))
+            ;
+            $bExists = (false === empty($this->fetchRow("SELECT * FROM `" . $this->sTableName . "` WHERE 1 AND `name` = '" . $oDTAppTableGroup->get_name() . "'")));
+
+            if (false === $bExists)
+            {
+                $this->create($oDTAppTableGroup);
+            }
+        }
     }
 }
