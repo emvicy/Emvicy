@@ -678,21 +678,39 @@ class Db
     /**
      * @param string $sFieldName
      * @param string $sAfter
-     * @return false|\PDOStatement
+     * @return bool
      * @throws \ReflectionException
      */
-    public function moveColumn(string $sFieldName, string $sAfter = 'id')
+    public function moveColumn(string $sFieldName, string $sAfter = 'id') : bool
     {
-        $sInfo = ($this->aField[$sFieldName] ?? null);
-
-        if (true === empty($sInfo))
+        // if it's a "id_foreignTable" column
+        if (str_starts_with($sFieldName, 'id_'))
         {
-            return false;
+            $aFieldInfo = $this->getFieldInfo();
+
+            if (true === isset($aFieldInfo[$sFieldName]))
+            {
+                $sFieldSetting = $aFieldInfo[$sFieldName]['Type'];
+                $sFieldSetting.= (('yes' === strtolower($aFieldInfo[$sFieldName]['Null'])) ? ' NULL ' : ' NOT NULL ');
+                $sFieldSetting.= ((false === empty($aFieldInfo[$sFieldName]['Default'])) ? ' DEFAULT "' . $aFieldInfo[$sFieldName]['Default'] . '" ' : ' ');
+                $sFieldSetting.= ((false === empty($aFieldInfo[$sFieldName]['Comment'])) ? ' COMMENT "' . $aFieldInfo[$sFieldName]['Comment'] . '" ' : ' ');
+                $sFieldSetting = Strings::tidy($sFieldSetting);
+            }
         }
 
-        $sFieldSetting = Strings::tidy($sInfo);
-        $sSql = "ALTER TABLE " . $this->sTableName . " MODIFY `" . $sFieldName . "` " . $sFieldSetting . " AFTER `" . $sAfter . "`";
+        if (false === isset($sFieldSetting))
+        {
+            $sInfo = ($this->aField[$sFieldName] ?? null);
 
+            if (true === empty($sInfo))
+            {
+                return false;
+            }
+
+            $sFieldSetting = Strings::tidy($sInfo);
+        }
+
+        $sSql = "ALTER TABLE " . $this->sTableName . " MODIFY `" . $sFieldName . "` " . $sFieldSetting . " AFTER `" . $sAfter . "`";
         Event::run('mvc.db.model.db.moveColumn.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
 
         return self::getDbPdo(sMode: 'write')->query($sSql)->closeCursor();
