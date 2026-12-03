@@ -224,17 +224,17 @@ class Event
     }
 
     /**
-     * @param array  $aBonded
-     * @param        $mRunPackage
-     * @param string $sRunType
-     * @param string $sPreLog
-     * @param string $sEvent
-     * @param string $sEventOrigin
-     * @param string $sCalledIn
+     * @param array      $aBonded
+     * @param mixed|null $mRunPackage
+     * @param string     $sRunType
+     * @param string     $sPreLog
+     * @param string     $sEvent
+     * @param string     $sEventOrigin
+     * @param string     $sCalledIn
      * @return void
      * @throws \ReflectionException
      */
-    protected static function execute(array $aBonded = array(), $mRunPackage = null, string $sRunType = '', string $sPreLog = '', string $sEvent = '', string $sEventOrigin = '', string $sCalledIn = ''): void
+    protected static function execute(array $aBonded = array(), mixed $mRunPackage = null, string $sRunType = '', string $sPreLog = '', string $sEvent = '', string $sEventOrigin = '', string $sCalledIn = ''): void
     {
         foreach ($aBonded as $sKey => $sCallback)
         {
@@ -255,10 +255,10 @@ class Event
                     ->set_sCallbackDumped(Closure::dump($sCallback))
                     ->set_sMessage($sMessage);
 
-                call_user_func($sCallback, $mRunPackage, $oDTEventContext);
+                $mResult = call_user_func($sCallback, $mRunPackage, $oDTEventContext);
 
                 // error occurred
-                if (false === $mRunPackage)
+                if (false === $mResult)
                 {
                     Log::write("ERROR\t" . $sRunType . $sPreLog . ' *** Closure could not be run: ' . Convert::serialize($sCallback), Config::get_MVC_LOG_FILE_ERROR(), false);
                 }
