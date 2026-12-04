@@ -255,10 +255,10 @@ class Event
                     ->set_sCallbackDumped(Closure::dump($sCallback))
                     ->set_sMessage($sMessage);
 
-                call_user_func($sCallback, $mRunPackage, $oDTEventContext);
+                $mResult = call_user_func($sCallback, $mRunPackage, $oDTEventContext);
 
                 // error occurred
-                if (false === $mRunPackage)
+                if (false === $mResult)
                 {
                     Log::write("ERROR\t" . $sRunType . $sPreLog . ' *** Closure could not be run: ' . Convert::serialize($sCallback), Config::get_MVC_LOG_FILE_ERROR(), false);
                 }
