@@ -133,7 +133,9 @@ $oSymfonyComponentConsoleApplication
     ->register('clear:cache')
     ->setAliases(['cc'])
     ->addArgument('aParameter', InputArgument::IS_ARRAY)
-    ->setDescription(C_CYAN . "php emvicy clear:cache" . C_RESET . ' => clears all contents of cache directory: - /application/cache/')
+    ->setDescription(C_CYAN . "\tphp emvicy clear:cache" . C_RESET . ' => clears all contents of cache directory: - /application/cache/' . "\n"
+                     . "\t\t\t\t\t"
+                     . 'You can add parameters like ' . C_CYAN . 'php emvicy clear:cache "myToken" 60' . C_RESET . ' (see https://emvicy.com/2.x/cache#autoDeleteCache)')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         $aParameter = $oInputInterface->getArgument('aParameter');
         Emvicy::clearcache(($aParameter[0] ?? ''), ($aParameter[1] ?? 0));
