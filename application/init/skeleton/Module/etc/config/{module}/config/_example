@@ -21,18 +21,24 @@ date_default_timezone_set('Europe/Berlin');
 $aConfig['MVC_ROUTING_DIR'][] = realpath(__DIR__ . '/../../../') . '/routing';
 
 // recommended to set a logrotate mechanism for these logfiles as they may grow quickly
-$aConfig['MVC_LOG_SQL'] = true;
-$aConfig['MVC_LOG_CRON'] = true;
-$aConfig['MVC_LOG_EVENT'] = false;
-$aConfig['MVC_LOG_ERROR'] = true;               // recommended to set to true for ALL environments
-$aConfig['MVC_LOG_QUEUE'] = true;
-$aConfig['MVC_LOG_NOTICE'] = false;
-$aConfig['MVC_LOG_POLICY'] = true;
-$aConfig['MVC_LOG_PROCESS'] = true;
-$aConfig['MVC_LOG_WARNING'] = true;
-$aConfig['MVC_LOG_REQUEST'] = true;
-$aConfig['MVC_LOG_DEFAULT'] = true;
-$aConfig['MVC_LOG_EVENT_RUN'] = false;
+$aConfig['MVC_LOG_DEFAULT'] = true;             // logging enabled true|false
+$aConfig['MVC_LOG_REQUEST'] = true;             // logging enabled true|false
+$aConfig['MVC_LOG_REQUEST_IN'] = true;          // logging enabled true|false
+$aConfig['MVC_LOG_REQUEST_OUT'] = true;         // logging enabled true|false
+$aConfig['MVC_LOG_RESPONSE_IN'] = true;         // logging enabled true|false
+$aConfig['MVC_LOG_RESPONSE_OUT'] = true;        // logging enabled true|false
+$aConfig['MVC_LOG_NOTICE'] = true;              // logging enabled true|false
+$aConfig['MVC_LOG_WARNING'] = true;             // logging enabled true|false
+$aConfig['MVC_LOG_ERROR'] = true;               // logging enabled true|false
+$aConfig['MVC_LOG_POLICY'] = true;              // logging enabled true|false
+$aConfig['MVC_LOG_PROCESS'] = true;             // logging enabled true|false
+$aConfig['MVC_LOG_QUEUE'] = true;               // logging enabled true|false
+$aConfig['MVC_LOG_CRON'] = true;                // logging enabled true|false
+$aConfig['MVC_LOG_EVENT'] = true;               // logging enabled true|false
+$aConfig['MVC_LOG_EVENT_RUN'] = false;          // logging enabled true|false
+$aConfig['MVC_LOG_CACHE'] = true;               // logging enabled true|false
+$aConfig['MVC_LOG_SQL'] = true;                 // logging enabled true|false
+
 $aConfig['MVC_LOG_AUTOLOADER'] = false;         // recommended to set to true for develop environments only: Log autoloader actions
 $aConfig['MVC_LOG_FORCE_LINEBREAK'] = true;     // force linebreaks in logfiles no matter what, improves readability of logs but blows up logfile
 $aConfig['MVC_INFOTOOL_ENABLE'] = true;         // recommended to set to true for develop environments only: show InfoTool bar
