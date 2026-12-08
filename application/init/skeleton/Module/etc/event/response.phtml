@@ -1,0 +1,25 @@
+<?php
+
+# List of Emvicy Standard Events
+# @see https://emvicy.com/1.x/events#EmvicyStandardEvents
+
+//use function Opis\Closure\{serialize, unserialize};
+
+\MVC\Event::processBindConfigStack([
+
+    'mvc.request.out.after' => [
+
+        /**
+         * logging incoming response (as reply to an outgoing request)
+         */
+        function(\MVC\DataType\DTResponse $oDTResponse, \MVC\DataType\DTEventContext $oDTEventContext) {
+
+            if (false === \MVC\Config::get_MVC_LOG_RESPONSE_IN())
+            {
+                return false;
+            }
+
+            \MVC\Log::write($oDTResponse, \MVC\Config::get_MVC_LOG_FILE_RESPONSE_IN());
+        },
+    ],
+]);

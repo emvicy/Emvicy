@@ -243,10 +243,12 @@ class MyMVCInstaller
 		(!file_exists ($this->_aConfig['MVC_LOG_FILE_DIR'])) ? mkdir ($this->_aConfig['MVC_LOG_FILE_DIR']) : false;
 
         $aDefaultLogFile = array(
-            'default', 'requestIn','requestOut','response',
-            'notice', 'error','warning',
-            'policy','process',
-            'cron','event','cache',
+            'default',
+            'requestIn', 'requestOut',
+            'responseIn', 'responseOut',
+            'notice', 'warning', 'error',
+            'policy', 'process', 'queue',
+            'cron', 'event', 'eventRun', 'cache',
             'sql'
         );
 

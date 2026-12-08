@@ -1217,6 +1217,26 @@ class Config
      * @return bool
      * @throws \ReflectionException
      */
+    public static function get_MVC_LOG_CACHE() : bool
+    {
+        if (Registry::isRegistered('MVC_LOG_CACHE')) {return (bool) filter_var(Registry::get('MVC_LOG_CACHE'), FILTER_VALIDATE_BOOLEAN);}
+        return false;
+    }
+
+    /**
+     * @param bool $bVar
+     * @return void
+     */
+    public static function set_MVC_LOG_CACHE(bool $bVar = false) : void
+    {
+        Registry::set('MVC_LOG_CACHE', $bVar); $GLOBALS['aConfig']['MVC_LOG_CACHE'] = $bVar;
+    }
+
+
+    /**
+     * @return bool
+     * @throws \ReflectionException
+     */
     public static function get_MVC_EVENT_ENABLE_WILDCARD() : bool
     {
         if (Registry::isRegistered('MVC_EVENT_ENABLE_WILDCARD'))
@@ -1243,11 +1263,7 @@ class Config
      */
     public static function get_MVC_LOG_REQUEST() : bool
     {
-        if (Registry::isRegistered('MVC_LOG_REQUEST'))
-        {
-            return (bool) Registry::get('MVC_LOG_REQUEST');
-        }
-
+        if (Registry::isRegistered('MVC_LOG_REQUEST')) {return (bool) Registry::get('MVC_LOG_REQUEST');}
         return false;
     }
 
@@ -1257,8 +1273,83 @@ class Config
      */
     public static function set_MVC_LOG_REQUEST(bool $bVar = false) : void
     {
-        Registry::set('MVC_LOG_REQUEST', $bVar);
-        $GLOBALS['aConfig']['MVC_LOG_REQUEST'] = $bVar;
+        Registry::set('MVC_LOG_REQUEST', $bVar); $GLOBALS['aConfig']['MVC_LOG_REQUEST'] = $bVar;
+    }
+
+    /**
+     * @return bool
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_REQUEST_IN() : bool
+    {
+        if (Registry::isRegistered('MVC_LOG_REQUEST_IN')) {return (bool) Registry::get('MVC_LOG_REQUEST_IN');}
+        return false;
+    }
+
+    /**
+     * @param bool $bVar
+     * @return void
+     */
+    public static function set_MVC_LOG_REQUEST_IN(bool $bVar = false) : void
+    {
+        Registry::set('MVC_LOG_REQUEST_IN', $bVar); $GLOBALS['aConfig']['MVC_LOG_REQUEST_IN'] = $bVar;
+    }
+
+    /**
+     * @return bool
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_REQUEST_OUT() : bool
+    {
+        if (Registry::isRegistered('MVC_LOG_REQUEST_OUT')) {return (bool) Registry::get('MVC_LOG_REQUEST_OUT');}
+        return false;
+    }
+
+    /**
+     * @param bool $bVar
+     * @return void
+     */
+    public static function set_MVC_LOG_REQUEST_OUT(bool $bVar = false) : void
+    {
+        Registry::set('MVC_LOG_REQUEST_OUT', $bVar); $GLOBALS['aConfig']['MVC_LOG_REQUEST_OUT'] = $bVar;
+    }
+
+    /**
+     * @return bool
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_RESPONSE_IN() : bool
+    {
+        if (Registry::isRegistered('MVC_LOG_RESPONSE_IN')) {return (bool) Registry::get('MVC_LOG_RESPONSE_IN');}
+        return false;
+    }
+
+    /**
+     * @param bool $bVar
+     * @return void
+     */
+    public static function set_MVC_LOG_RESPONSE_IN(bool $bVar = false) : void
+    {
+        Registry::set('MVC_LOG_RESPONSE_IN', $bVar); $GLOBALS['aConfig']['MVC_LOG_RESPONSE_IN'] = $bVar;
+    }
+
+    /**
+     * @return bool
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_RESPONSE_OUT() : bool
+    {
+        if (Registry::isRegistered('MVC_LOG_RESPONSE_OUT')) {return (bool) Registry::get('MVC_LOG_RESPONSE_OUT');}
+        return false;
+    }
+
+    /**
+     * @param bool $bVar
+     * @return void
+     */
+    public static function set_MVC_LOG_RESPONSE_OUT(bool $bVar = false) : void
+    {
+        Registry::set('MVC_LOG_RESPONSE_OUT', $bVar); $GLOBALS['aConfig']['MVC_LOG_RESPONSE_OUT'] = $bVar;
     }
 
     /**
@@ -1267,11 +1358,7 @@ class Config
      */
     public static function get_MVC_LOG_FILE_REQUEST() : string
     {
-        if (Registry::isRegistered('MVC_LOG_FILE_REQUEST'))
-        {
-            return (string) Registry::get('MVC_LOG_FILE_REQUEST');
-        }
-
+        if (Registry::isRegistered('MVC_LOG_FILE_REQUEST')) {return (string) Registry::get('MVC_LOG_FILE_REQUEST');}
         return '';
     }
 
@@ -1281,8 +1368,102 @@ class Config
      */
     public static function set_MVC_LOG_FILE_REQUEST(string $sLogFileName = '') : void
     {
-        Registry::set('MVC_LOG_FILE_REQUEST', $sLogFileName);
-        $GLOBALS['aConfig']['MVC_LOG_FILE_REQUEST'] = $sLogFileName;
+        Registry::set('MVC_LOG_FILE_REQUEST', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_REQUEST'] = $sLogFileName;
+    }
+
+    /**
+     * @return string
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_FILE_REQUEST_IN() : string
+    {
+        if (Registry::isRegistered('MVC_LOG_FILE_REQUEST_IN')) {return (string) Registry::get('MVC_LOG_FILE_REQUEST_IN');}
+        return '';
+    }
+
+    /**
+     * @param string $sLogFileName
+     * @return void
+     */
+    public static function set_MVC_LOG_FILE_REQUEST_IN(string $sLogFileName = '') : void
+    {
+        Registry::set('MVC_LOG_FILE_REQUEST_IN', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_REQUEST_IN'] = $sLogFileName;
+    }
+
+    /**
+     * @return string
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_FILE_REQUEST_OUT() : string
+    {
+        if (Registry::isRegistered('MVC_LOG_FILE_REQUEST_OUT')) {return (string) Registry::get('MVC_LOG_FILE_REQUEST_OUT');}
+        return '';
+    }
+
+    /**
+     * @param string $sLogFileName
+     * @return void
+     */
+    public static function set_MVC_LOG_FILE_REQUEST_OUT(string $sLogFileName = '') : void
+    {
+        Registry::set('MVC_LOG_FILE_REQUEST_OUT', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_REQUEST_OUT'] = $sLogFileName;
+    }
+
+    /**
+     * @return string
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_FILE_RESPONSE_IN() : string
+    {
+        if (Registry::isRegistered('MVC_LOG_FILE_RESPONSE_IN')) {return (string) Registry::get('MVC_LOG_FILE_RESPONSE_IN');}
+        return '';
+    }
+
+    /**
+     * @param string $sLogFileName
+     * @return void
+     */
+    public static function set_MVC_LOG_FILE_RESPONSE_IN(string $sLogFileName = '') : void
+    {
+        Registry::set('MVC_LOG_FILE_RESPONSE_IN', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_RESPONSE_IN'] = $sLogFileName;
+    }
+
+    /**
+     * @return string
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_FILE_RESPONSE_OUT() : string
+    {
+        if (Registry::isRegistered('MVC_LOG_FILE_RESPONSE_OUT')) {return (string) Registry::get('MVC_LOG_FILE_RESPONSE_OUT');}
+        return '';
+    }
+
+    /**
+     * @param string $sLogFileName
+     * @return void
+     */
+    public static function set_MVC_LOG_FILE_RESPONSE_OUT(string $sLogFileName = '') : void
+    {
+        Registry::set('MVC_LOG_FILE_RESPONSE_OUT', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_RESPONSE_OUT'] = $sLogFileName;
+    }
+
+    /**
+     * @return string
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_FILE_CACHE() : string
+    {
+        if (Registry::isRegistered('MVC_LOG_FILE_CACHE')) {return (string) Registry::get('MVC_LOG_FILE_CACHE');}
+        return '';
+    }
+
+    /**
+     * @param string $sLogFileName
+     * @return void
+     */
+    public static function set_MVC_LOG_FILE_CACHE(string $sLogFileName = '') : void
+    {
+        Registry::set('MVC_LOG_FILE_CACHE', $sLogFileName); $GLOBALS['aConfig']['MVC_LOG_FILE_CACHE'] = $sLogFileName;
     }
 
     /**
@@ -1426,30 +1607,6 @@ class Config
     {
         Registry::set('MVC_PHP_SERVER', $sLogFileName);
         $GLOBALS['aConfig']['MVC_PHP_SERVER'] = $sLogFileName;
-    }
-
-    /**
-     * @return string
-     * @throws \ReflectionException
-     */
-    public static function get_MVC_LOG_FILE_ROUTEINTERVALL() : string
-    {
-        if (Registry::isRegistered('MVC_LOG_FILE_ROUTEINTERVALL'))
-        {
-            return (string) Registry::get('MVC_LOG_FILE_ROUTEINTERVALL');
-        }
-
-        return '';
-    }
-
-    /**
-     * @param string $sLogFileName
-     * @return void
-     */
-    public static function set_MVC_LOG_FILE_ROUTEINTERVALL(string $sLogFileName = '') : void
-    {
-        Registry::set('MVC_LOG_FILE_ROUTEINTERVALL', $sLogFileName);
-        $GLOBALS['aConfig']['MVC_LOG_FILE_ROUTEINTERVALL'] = $sLogFileName;
     }
 
     /**
@@ -1599,30 +1756,6 @@ class Config
     {
         Registry::set('MVC_LOG_POLICY', $bVar);
         $GLOBALS['aConfig']['MVC_LOG_POLICY'] = $bVar;
-    }
-
-    /**
-     * @return bool
-     * @throws \ReflectionException
-     */
-    public static function get_MVC_LOG_ROUTEINTERVALL() : bool
-    {
-        if (Registry::isRegistered('MVC_LOG_ROUTEINTERVALL'))
-        {
-            return (bool) filter_var(Registry::get('MVC_LOG_ROUTEINTERVALL'), FILTER_VALIDATE_BOOLEAN);
-        }
-
-        return false;
-    }
-
-    /**
-     * @param bool $bVar
-     * @return void
-     */
-    public static function set_MVC_LOG_ROUTEINTERVALL(bool $bVar = false) : void
-    {
-        Registry::set('MVC_LOG_ROUTEINTERVALL', $bVar);
-        $GLOBALS['aConfig']['MVC_LOG_ROUTEINTERVALL'] = $bVar;
     }
 
     /**

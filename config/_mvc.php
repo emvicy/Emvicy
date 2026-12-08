@@ -112,7 +112,24 @@ MVC_APPLICATION_SETTINGS_I: {
      * Log
      * consider a logrotate mechanism for these logfiles as they may grow quickly
      */
-    $aConfig['MVC_LOG_SQL'] = true;                 // logging enabled true|false
+    $aConfig['MVC_LOG_DEFAULT'] = true;             // logging enabled true|false
+
+    $aConfig['MVC_LOG_REQUEST'] = true;             // logging enabled true|false
+    $aConfig['MVC_LOG_REQUEST_IN'] = true;          // logging enabled true|false
+    $aConfig['MVC_LOG_REQUEST_OUT'] = true;         // logging enabled true|false
+
+    $aConfig['MVC_LOG_RESPONSE_IN'] = true;         // logging enabled true|false
+    $aConfig['MVC_LOG_RESPONSE_OUT'] = true;        // logging enabled true|false
+
+    $aConfig['MVC_LOG_NOTICE'] = true;              // logging enabled true|false
+    $aConfig['MVC_LOG_WARNING'] = true;             // logging enabled true|false
+    $aConfig['MVC_LOG_ERROR'] = true;               // logging enabled true|false
+
+    $aConfig['MVC_LOG_POLICY'] = true;              // logging enabled true|false
+    $aConfig['MVC_LOG_PROCESS'] = true;             // logging enabled true|false
+    $aConfig['MVC_LOG_QUEUE'] = true;               // logging enabled true|false
+
+    $aConfig['MVC_LOG_CRON'] = true;                // logging enabled true|false
     $aConfig['MVC_LOG_EVENT'] = true;               // logging enabled true|false
     // logging of each simple "RUN" event into MVC_LOG_FILE_EVENT
     // remember:
@@ -121,33 +138,37 @@ MVC_APPLICATION_SETTINGS_I: {
     // be aware that setting this to "true" would produce much data in the logfile (consider using logrotate!)
     // anyway this might be useful for a develop environment, as it helps debugging and understanding
     $aConfig['MVC_LOG_EVENT_RUN'] = false;          // logging enabled true|false
-    $aConfig['MVC_LOG_POLICY'] = true;              // logging enabled true|false
-    $aConfig['MVC_LOG_PROCESS'] = true;              // logging enabled true|false
-    $aConfig['MVC_LOG_QUEUE'] = true;              // logging enabled true|false
-    $aConfig['MVC_LOG_CRON'] = true;              // logging enabled true|false
-    $aConfig['MVC_LOG_ERROR'] = true;               // logging enabled true|false
-    $aConfig['MVC_LOG_NOTICE'] = true;              // logging enabled true|false
-    $aConfig['MVC_LOG_WARNING'] = true;             // logging enabled true|false
-    $aConfig['MVC_LOG_REQUEST'] = true;            // logging enabled true|false
-    $aConfig['MVC_LOG_DEFAULT'] = true;             // logging enabled true|false
-    $aConfig['MVC_LOG_ROUTEINTERVALL'] = true;      // logging enabled true|false
+    $aConfig['MVC_LOG_CACHE'] = true;               // logging enabled true|false
+
+    $aConfig['MVC_LOG_SQL'] = true;                 // logging enabled true|false
     $aConfig['MVC_LOG_FORCE_LINEBREAK'] = false;    // force linebreaks in logfiles no matter what
 
     // Log file places
     $aConfig['MVC_LOG_FILE_DIR'] = $aConfig['MVC_APPLICATION_PATH'] . '/log/';          # trailing slash required
+
     $aConfig['MVC_LOG_FILE_DEFAULT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'default.log';
-    $aConfig['MVC_LOG_FILE_ERROR'] = $aConfig['MVC_LOG_FILE_DIR'] . 'error.log';
-    $aConfig['MVC_LOG_FILE_WARNING'] = $aConfig['MVC_LOG_FILE_DIR'] . 'warning.log';
-    $aConfig['MVC_LOG_FILE_NOTICE'] = $aConfig['MVC_LOG_FILE_DIR'] . 'notice.log';
-    $aConfig['MVC_LOG_FILE_POLICY'] = $aConfig['MVC_LOG_FILE_DIR'] . 'policy.log';
-    $aConfig['MVC_LOG_FILE_EVENT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'event.log';
-    $aConfig['MVC_LOG_FILE_EVENT_RUN'] = $aConfig['MVC_LOG_FILE_DIR'] . 'event_run.log';
+
     $aConfig['MVC_LOG_FILE_REQUEST'] = $aConfig['MVC_LOG_FILE_DIR'] . 'request.log';
-    $aConfig['MVC_LOG_FILE_SQL'] = $aConfig['MVC_LOG_FILE_DIR'] . 'sql.log';
-    $aConfig['MVC_LOG_FILE_ROUTEINTERVALL'] = $aConfig['MVC_LOG_FILE_DIR'] . 'route_intervall.log';
+    $aConfig['MVC_LOG_FILE_REQUEST_IN'] = $aConfig['MVC_LOG_FILE_DIR'] . 'requestIn.log';
+    $aConfig['MVC_LOG_FILE_REQUEST_OUT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'requestOut.log';
+
+    $aConfig['MVC_LOG_FILE_RESPONSE_IN'] = $aConfig['MVC_LOG_FILE_DIR'] . 'responseIn.log';
+    $aConfig['MVC_LOG_FILE_RESPONSE_OUT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'responseOut.log';
+
+    $aConfig['MVC_LOG_FILE_NOTICE'] = $aConfig['MVC_LOG_FILE_DIR'] . 'notice.log';
+    $aConfig['MVC_LOG_FILE_WARNING'] = $aConfig['MVC_LOG_FILE_DIR'] . 'warning.log';
+    $aConfig['MVC_LOG_FILE_ERROR'] = $aConfig['MVC_LOG_FILE_DIR'] . 'error.log';
+
+    $aConfig['MVC_LOG_FILE_POLICY'] = $aConfig['MVC_LOG_FILE_DIR'] . 'policy.log';
     $aConfig['MVC_LOG_FILE_PROCESS'] = $aConfig['MVC_LOG_FILE_DIR'] . 'process.log';
     $aConfig['MVC_LOG_FILE_QUEUE'] = $aConfig['MVC_LOG_FILE_DIR'] . 'queue.log';
+
     $aConfig['MVC_LOG_FILE_CRON'] = $aConfig['MVC_LOG_FILE_DIR'] . 'cron.log';
+    $aConfig['MVC_LOG_FILE_EVENT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'event.log';
+    $aConfig['MVC_LOG_FILE_EVENT_RUN'] = $aConfig['MVC_LOG_FILE_DIR'] . 'eventRun.log';
+    $aConfig['MVC_LOG_FILE_CACHE'] = $aConfig['MVC_LOG_FILE_DIR'] . 'cache.log';
+
+    $aConfig['MVC_LOG_FILE_SQL'] = $aConfig['MVC_LOG_FILE_DIR'] . 'sql.log';
 
     // 1) make sure write access is given to the folder
     // as long as the db user is going to write and not the webserver user
@@ -353,5 +374,4 @@ MVC_CACHE: {
         'sCacheDir' => $aConfig['MVC_CACHE_DIR'],
         'iDeleteAfterMinutes' => 1440
     );
-//    $aConfig['MVC_CACHE_ROUTE'] = $aConfig['MVC_ROUTE_PREFIX'] . '/cache/run';
 }

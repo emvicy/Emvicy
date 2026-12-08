@@ -10,16 +10,30 @@
      */
     'mvc.request.in.after' => [
         /*
-         * logging requests
+         * logging incoming requests
          */
         function(\MVC\DataType\DTRequestIn $oDTRequestIn, \MVC\DataType\DTEventContext $oDTEventContext) {
 
-            if (false === \MVC\Config::get_MVC_LOG_REQUEST())
+            if (false === \MVC\Config::get_MVC_LOG_REQUEST_IN())
             {
                 return false;
             }
 
-            \MVC\Log::write(php_sapi_name () . ' ' . $oDTRequestIn->get_requestMethod() . ' ' . $oDTRequestIn->get_path(), \MVC\Config::get_MVC_LOG_FILE_REQUEST());
+            \MVC\Log::write($oDTRequestIn, \MVC\Config::get_MVC_LOG_FILE_REQUEST_IN());
+        },
+    ],
+    'mvc.request.out.before' => [
+        /*
+         * logging outgoing requests
+         */
+        function(\MVC\DataType\DTRequestOut $oDTRequestOut, \MVC\DataType\DTEventContext $oDTEventContext) {
+
+            if (false === \MVC\Config::get_MVC_LOG_REQUEST_OUT())
+            {
+                return false;
+            }
+
+            \MVC\Log::write($oDTRequestOut, \MVC\Config::get_MVC_LOG_FILE_REQUEST_OUT());
         },
     ],
 ]);

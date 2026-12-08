@@ -116,20 +116,23 @@ class Log
         $sLogfile = self::prepareLogfile($sLogfile);
 
         if (true === empty($sLogfile)) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_SQL() && false === Config::get_MVC_LOG_SQL()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT() && false === Config::get_MVC_LOG_EVENT()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT_RUN() && false === Config::get_MVC_LOG_EVENT_RUN()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_POLICY() && false === Config::get_MVC_LOG_POLICY()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_POLICY() && false === Config::get_MVC_LOG_POLICY()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_ERROR() && false === Config::get_MVC_LOG_ERROR()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_WARNING() && false === Config::get_MVC_LOG_WARNING()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_NOTICE() && false === Config::get_MVC_LOG_NOTICE()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST() && false === Config::get_MVC_LOG_REQUEST()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_DEFAULT() && false === Config::get_MVC_LOG_DEFAULT()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_ROUTEINTERVALL() && false === Config::get_MVC_LOG_ROUTEINTERVALL()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST() && false === Config::get_MVC_LOG_REQUEST()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST_IN() && false === Config::get_MVC_LOG_REQUEST_IN()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST_OUT() && false === Config::get_MVC_LOG_REQUEST_OUT()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_RESPONSE_IN() && false === Config::get_MVC_LOG_RESPONSE_IN()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_RESPONSE_OUT() && false === Config::get_MVC_LOG_RESPONSE_OUT()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_NOTICE() && false === Config::get_MVC_LOG_NOTICE()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_WARNING() && false === Config::get_MVC_LOG_WARNING()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_ERROR() && false === Config::get_MVC_LOG_ERROR()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_POLICY() && false === Config::get_MVC_LOG_POLICY()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_PROCESS() && false === Config::get_MVC_LOG_PROCESS()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_QUEUE() && false === Config::get_MVC_LOG_QUEUE()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_CRON() && false === Config::get_MVC_LOG_FILE_CRON()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT() && false === Config::get_MVC_LOG_EVENT()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT_RUN() && false === Config::get_MVC_LOG_EVENT_RUN()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_CACHE() && false === Config::get_MVC_LOG_CACHE()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_SQL() && false === Config::get_MVC_LOG_SQL()) {return;}
 
         $sMessage = self::prepareMessage(
             $mMessage,
