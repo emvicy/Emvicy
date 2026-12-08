@@ -50,6 +50,8 @@ class Route extends AbstractRouteConcrete
         Event::run('mvc.route.init.after');
     }
 
+    #-------------------------------------------------------------------------------------------------------------------
+
     /**
      * @param string $sPath
      * @param string $sClassMethod
@@ -58,7 +60,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function any(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function ANY(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::any($sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -72,7 +74,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function mix(array $aMethod = array(), string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function MIX(array $aMethod = array(), string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         foreach ($aMethod as $sMethod)
         {
@@ -88,7 +90,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function get(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function GET(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::add('GET', $sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -101,7 +103,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function post(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function POST(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::add('POST', $sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -114,7 +116,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function put(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function PUT(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::add('PUT', $sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -127,7 +129,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function patch(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function PATCH(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::add('PATCH', $sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -140,7 +142,7 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function options(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
+    public static function OPTIONS(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = '') : void
     {
         self::$sRouteClassConcrete::add('OPTIONS', $sPath, $sClassMethod, $mOptional, $sTag);
     }
@@ -153,10 +155,12 @@ class Route extends AbstractRouteConcrete
      * @return void
      * @throws \ReflectionException
      */
-    public static function delete(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = ''): void
+    public static function DELETE(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = ''): void
     {
         self::$sRouteClassConcrete::add('DELETE', $sPath, $sClassMethod, $mOptional, $sTag);
     }
+
+    #-------------------------------------------------------------------------------------------------------------------
 
     /**
      * @param string $sRequestMethod

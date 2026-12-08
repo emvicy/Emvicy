@@ -168,17 +168,6 @@ MVC_APPLICATION_SETTINGS_I: {
     ];
 
     /**-----------------------------------------------------------------------------------------------------------------
-     * Caching
-     */
-    // cache directory
-    $aConfig['MVC_CACHE_DIR'] = $aConfig['MVC_APPLICATION_PATH'] . '/cache';
-    $aConfig['MVC_CACHE_CONFIG'] = array(
-        'bCaching' => true,
-        'sCacheDir' => $aConfig['MVC_CACHE_DIR'],
-        'iDeleteAfterMinutes' => 1440
-    );
-
-    /**-----------------------------------------------------------------------------------------------------------------
      * misc
      */
     // Secure Port, SSL
@@ -353,4 +342,16 @@ MVC_CRON: {
 
     // Class::method responsible for running CRON
     $aConfig['MVC_CRON_RUN_CLASSMETHOD'] = '\App\Controller\Cron::run';
+}
+
+MVC_CACHE: {
+
+    // cache directory
+    $aConfig['MVC_CACHE_DIR'] = $aConfig['MVC_APPLICATION_PATH'] . '/cache';
+    $aConfig['MVC_CACHE_CONFIG'] = array(
+        'bCaching' => true,
+        'sCacheDir' => $aConfig['MVC_CACHE_DIR'],
+        'iDeleteAfterMinutes' => 1440
+    );
+//    $aConfig['MVC_CACHE_ROUTE'] = $aConfig['MVC_ROUTE_PREFIX'] . '/cache/run';
 }

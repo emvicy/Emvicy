@@ -14,12 +14,18 @@ class Convert
 {
     /**
      * converts an object into array
-     * @param mixed $mObject
-     * @param string $sPregReplace default=allow all
+     * @param mixed  $mObject
+     * @param string $sPregReplace
      * @return mixed
+     * @throws \ReflectionException
      */
     public static function objectToArray(mixed $mObject, string $sPregReplace = "/[^\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}\\p{C}]+/u") : mixed
     {
+        if (true === Closure::is($mObject))
+        {
+            $mObject = Closure::toString($mObject);
+        }
+
         if (true === is_object($mObject))
         {
             $mObject = (array) $mObject;

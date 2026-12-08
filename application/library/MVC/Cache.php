@@ -10,55 +10,15 @@
 
 namespace MVC;
 
+use MVC\DataType\DTCacheConfig;
+use MVC\DataType\DTContainer;
+
 class Cache
 {
     /**
-     * caching true/false; default=true
-     * @access public
-     * @static
-     * @var bool|null
+     * @var \MVC\DataType\DTCacheConfig DTCacheConfig
      */
-    public static ?bool $bCaching = null;
-
-    /**
-     * delete cache files when this value is reached
-     * @access public
-     * @static
-     * @var int|null
-     */
-    public static ?int $iDeleteAfterMinutes = null;
-
-    /**
-     * absolute path to cache dir
-     * @access public
-     * @static
-     * @var string|null
-     */
-    public static ?string $sCacheDir = null;
-
-    /**
-     * linux binary `rm'
-     * @access public
-     * @static
-     * @var string
-     */
-    public static string $sBinRemove;
-
-    /**
-     * linux binary `find'
-     * @access public
-     * @static
-     * @var string
-     */
-    public static string $sBinFind;
-
-    /**
-     * linux binary `grep'
-     * @access public
-     * @static
-     * @var string
-     */
-    public static string $sBinGrep;
+    public static $oDTCacheConfig;
 
     /**
      * sets configuration; if none is given by param, defaults are set
@@ -78,13 +38,7 @@ class Cache
             $aCacheConfig = Config::get_MVC_CACHE_CONFIG();
         }
 
-        (is_null(self::$bCaching)) ? (self::$bCaching						= (isset($aCacheConfig['bCaching']))			? $aCacheConfig['bCaching']				: true)					: false;
-        (is_null(self::$sCacheDir)) ? (self::$sCacheDir						= (isset($aCacheConfig['sCacheDir']))			? $aCacheConfig['sCacheDir']			: sys_get_temp_dir())	: false;
-        (is_null(self::$iDeleteAfterMinutes)) ? (self::$iDeleteAfterMinutes	= (isset($aCacheConfig['iDeleteAfterMinutes']))	? $aCacheConfig['iDeleteAfterMinutes']	: 1440)					: false;	// 1440min === 1 day
-
-        self::$sBinRemove = Config::get_MVC_BIN_REMOVE();
-        self::$sBinFind = Config::get_MVC_BIN_FIND();
-        self::$sBinGrep = Config::get_MVC_BIN_GREP();
+        self::$oDTCacheConfig = DTCacheConfig::create($aCacheConfig);
     }
 
     /**
@@ -97,12 +51,12 @@ class Cache
     {
         self::init();
 
-        if (false === self::$bCaching || '' === $sKey)
+        if (false === self::$oDTCacheConfig->get_bCaching() || '' === $sKey)
         {
             return '';
         }
 
-        $sFilename = self::$sCacheDir . '/' . $sKey;
+        $sFilename = self::$oDTCacheConfig->get_sCacheDir() . '/' . $sKey;
         $sContent = '';
 
         if (file_exists($sFilename))
@@ -127,12 +81,12 @@ class Cache
     {
         self::init();
 
-        if (false === self::$bCaching || '' === $sKey)
+        if (false === self::$oDTCacheConfig->get_bCaching() || '' === $sKey)
         {
             return false;
         }
 
-        $sFilename = self::$sCacheDir . '/' . $sKey;
+        $sFilename = self::$oDTCacheConfig->get_sCacheDir() . '/' . $sKey;
 
         return file_exists($sFilename);
     }
@@ -148,12 +102,12 @@ class Cache
     {
         self::init();
 
-        if (false === self::$bCaching)
+        if (false === self::$oDTCacheConfig->get_bCaching())
         {
             return false;
         }
 
-        $sFilename = self::$sCacheDir . '/' . $sKey;
+        $sFilename = self::$oDTCacheConfig->get_sCacheDir() . '/' . $sKey;
         $mData = base64_encode(
             Convert::serialize($mData)
         );
@@ -173,45 +127,65 @@ class Cache
 
     /**
      * deletes cachefiles after certain time
-     * @require Linux commands `rm`, `find` and `grep` executable via shell_exec
-     * @param string      $sToken optional; default='' (all cachefiles)
-     * @param string|null $sMinutes optional; default=self::$iDeleteAfterMinutes
+     * @require Linux commands `find`, `grep` and `rm` executable via shell_exec
+     * @param string|null $sToken
+     * @param int|null    $iMinutes
      * @return bool
      * @throws \ReflectionException
      */
-    public static function autoDeleteCache(string $sToken = '', ?string $sMinutes = null) : bool
+    public static function autoDeleteCache(?string $sToken = null, ?int $iMinutes = null) : bool
     {
         self::init();
 
-        if (false === self::$bCaching)
+        if (true === self::$oDTCacheConfig->get_bCaching())
         {
-            return false;
-        }
+            (true === empty($sToken)) ? $sToken = (string) $sToken : false;
+            (null === $iMinutes) ? $iMinutes = self::$oDTCacheConfig->get_iDeleteAfterMinutes() : false;
 
-        if (null === $sMinutes)
-        {
-            $sMinutes = self::$iDeleteAfterMinutes;
-        }
+            $sToken = Strings::removeDoubleDotSlashesFromString($sToken);
+            $sToken = Strings::replaceMultipleForwardSlashesByOneFromString($sToken);
+            $sCmd = self::$oDTCacheConfig->get_sBinFind() . ' ' . self::$oDTCacheConfig->get_sCacheDir() . ' -mmin +' . (int) abs($iMinutes);
+            ('' !== $sToken) ? $sCmd.= ' | ' . self::$oDTCacheConfig->get_sBinGrep() . ' ' . escapeshellarg(addslashes($sToken)) : false;
+            $mFind = trim((string) shell_exec($sCmd));
 
-        $sCmd = self::$sBinFind . ' ' . self::$sCacheDir . ' -type f -mmin +' . $sMinutes;
-        ('' !== $sToken) ? $sCmd.= ' | ' . self::$sBinGrep . ' ' . escapeshellarg(addslashes($sToken)) : false;
-        $mFind = trim((string) shell_exec($sCmd));
-
-        if (!is_null($mFind) && !empty($mFind))
-        {
-            $aLine = explode("\n", $mFind);
-            $mRemove = false;
-
-            foreach ($aLine as $sLine)
+            if (false === is_null($mFind) && false === empty($mFind))
             {
-                $sCmd = self::$sBinRemove . ' "' . $sLine . '"';
-                $mRemove = shell_exec($sCmd);
-            }
+                $aFile = explode("\n", $mFind);
+                $mRemove = false;
 
-            return (bool) $mRemove;
+                foreach ($aFile as $sFile)
+                {
+                    $sCmd = self::$oDTCacheConfig->get_sBinRemove() . ' -rf "' . $sFile . '"';
+                    shell_exec($sCmd);
+
+                    // add event listener if not present (e.g. emvicy cli call)
+                    if (true === empty(Event::getListeners('mvc.cache.autoDeleteCache')))
+                    {
+                        \MVC\Event::processBindConfigStack([
+                            'mvc.cache.autoDeleteCache' => [
+                                function(array $aData) {
+                                    list($sToken, $iMinutes, $bSuccess, $sFile) = $aData;
+                                    \MVC\Log::write(
+                                        ((true === $bSuccess) ? '✅' : '❌') . ' DEL ' . $sFile . ', sToken: ' . $sToken . ', iMinutes: ' . $iMinutes,
+                                        'cache.log'
+                                    );
+                                }
+                            ],
+                        ]);
+                    }
+                    Event::run('mvc.cache.autoDeleteCache', [
+                        $sToken,
+                        $iMinutes,
+                        (false === file_exists($sFile)),
+                        $sFile
+                    ]);
+                }
+
+                return (bool) $mRemove;
+            }
         }
 
-        return (bool) $mFind;
+        return false;
     }
 
     /**

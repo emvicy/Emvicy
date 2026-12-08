@@ -1,0 +1,17 @@
+<?php
+
+# List of Emvicy Standard Events
+# @see https://emvicy.com/1.x/events#EmvicyStandardEvents
+
+\MVC\Event::processBindConfigStack([
+
+    'mvc.cache.autoDeleteCache' => [
+        function(array $aData) {
+            list($sToken, $iMinutes, $bSuccess, $sFile) = $aData;
+            \MVC\Log::write(
+                ((true === $bSuccess) ? '✅' : '❌') . ' DEL ' . $sFile . ', sToken: ' . $sToken . ', iMinutes: ' . $iMinutes,
+                'cache.log'
+            );
+        }
+    ],
+]);

@@ -126,21 +126,33 @@ class Emvicy
     }
 
     /**
+     * @param string|null $sToken
+     * @param int|null    $iMinutes
      * @return void
      * @throws \ReflectionException
      */
-    public static function clearcache()
+    public static function clearcache(?string $sToken = null, ?int $iMinutes = 0)
     {
-        \MVC\Cache::flushCache(bForce: true);
+        // if both parameters are empty, flush the cache (erase completely)
+        if (true === empty($sToken) && true === empty($iMinutes))
+        {
+            \MVC\Cache::flushCache();
+        }
+        else
+        {
+            \MVC\Cache::autoDeleteCache($sToken, $iMinutes);
+        }
     }
 
     /**
+     * @param string|null $sToken
+     * @param int|null    $iMinutes
      * @return void
      * @throws \ReflectionException
      */
-    public static function cc(): void
+    public static function cc(?string $sToken = null, ?int $iMinutes = 0): void
     {
-        self::clearcache();
+        self::clearcache($sToken, $iMinutes);
     }
 
     /**

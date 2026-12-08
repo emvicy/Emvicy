@@ -24,6 +24,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy version" . C_RESET . ' => displays Emvicy version')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::version();
+
         return Command::SUCCESS;
     });
 
@@ -33,6 +34,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy serve" . C_RESET . ' => provides a local php-builtIn server')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::serve();
+
         return Command::SUCCESS;
     });
 
@@ -45,6 +47,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy cron:run" . C_RESET . ' => runs emvicy cron configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cronrun();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -53,6 +56,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy cron:list" . C_RESET . ' => list cron configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cronlist();
+
         return Command::SUCCESS;
     });
 
@@ -65,6 +69,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy queue:list" . C_RESET . ' => list "Queue Key <=> Worker" configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::queueList();
+
         return Command::SUCCESS;
     });
 
@@ -82,6 +87,7 @@ $oSymfonyComponentConsoleApplication
         Emvicy::createPolicy(
             sClass: $oInputInterface->getArgument('sClass'),
             sModuleName: $oInputInterface->getArgument('sModuleName'));
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -90,6 +96,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy policy:list" . C_RESET . ' => list available Policy configurations in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::policyList();
+
         return Command::SUCCESS;
     });
 
@@ -106,6 +113,7 @@ $oSymfonyComponentConsoleApplication
         Emvicy::createWorker(
             sClass: $oInputInterface->getArgument('sClass'),
             sModuleName: $oInputInterface->getArgument('sModuleName'));
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -114,6 +122,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy worker:run" . C_RESET . ' => runs "Queue Key <=> Worker" configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::workerRun();
+
         return Command::SUCCESS;
     });
 
@@ -123,9 +132,12 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('clear:cache')
     ->setAliases(['cc'])
+    ->addArgument('aParameter', InputArgument::IS_ARRAY)
     ->setDescription(C_CYAN . "php emvicy clear:cache" . C_RESET . ' => clears all contents of cache directory: - /application/cache/')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::clearcache();
+        $aParameter = $oInputInterface->getArgument('aParameter');
+        Emvicy::clearcache(($aParameter[0] ?? ''), ($aParameter[1] ?? 0));
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -134,6 +146,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy clear:log" . C_RESET  . ' => clears all contents of log directory: - /application/log/')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::clearlog();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -142,6 +155,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy clear:session" . C_RESET . ' => clears all contents of session directory: - /application/session/')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::clearsession();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -150,6 +164,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy clear:temp" . C_RESET . ' => clears all contents of templates_c directory: - /application/templates_c/')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cleartemp();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -158,6 +173,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy clear:all" . C_RESET . ' => clears all contents of temp directories: - `/application/cache/`, - /application/log/, - /application/session/, - /application/templates_c/')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::clearall();
+
         return Command::SUCCESS;
     });
 
@@ -170,6 +186,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy datatype:all" . C_RESET . ' => creates datatype classes for all modules')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::datatype();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -179,6 +196,7 @@ $oSymfonyComponentConsoleApplication
     ->addArgument('module', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::datatype($oInputInterface->getArgument('module'));
+
         return Command::SUCCESS;
     });
 
@@ -191,6 +209,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy routes:array" . C_RESET  . ' => lists available routes as array/var_export')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::routes();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -199,6 +218,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy routes:json" . C_RESET . ' => lists available routes in JSON format')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::routes('json');
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -207,17 +227,25 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy routes:list" . C_RESET . ' => lists available routes in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::routes('list');
+
         return Command::SUCCESS;
     });
 
 $oSymfonyComponentConsoleApplication
     ->register('routes:call')
     ->setAliases(['rtc'])
-    ->setDescription(C_CYAN . "php emvicy routes:call " . C_RESET . ' => calls a route. Example: ' . C_CYAN . 'php emvicy rtc /' . C_RESET)
+    ->setDescription(C_CYAN . "php emvicy routes:call " . C_RESET
+                     . ' => calls a route. Example: ' . C_CYAN . 'php emvicy rtc /' . C_RESET
+                     . '. Add named parameters like ' . C_CYAN . 'php emvicy rtc / sToken=null iMinutes=0' . C_RESET)
     ->addArgument('route', InputArgument::REQUIRED)
+    ->addArgument('aParameter', InputArgument::IS_ARRAY)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-
-        $sCommand = 'cd ' . Config::get_MVC_PUBLIC_PATH() . '; ' . Config::get_MVC_BIN_PHP_BINARY() . ' index.php "' . $oInputInterface->getArgument('route') . '"';
+        $aParameter = $oInputInterface->getArgument('aParameter');
+        $sParameter = urlencode(implode(',', $aParameter));
+        $sCommand = 'cd ' . Config::get_MVC_PUBLIC_PATH() . '; '
+                    . Config::get_MVC_BIN_PHP_BINARY() . ' index.php "' . $oInputInterface->getArgument('route')
+                    . ((false === empty($sParameter)) ? ('?' . $sParameter) : '')
+                    . '"';
         echo shell_exec($sCommand);
 
         return Command::SUCCESS;
@@ -248,6 +276,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy update" . C_RESET . ' => updates: - Emvicy Framework and its vendor installed libraries, - vendor installed libraries of existing modules. requires: - Emvicy installed via `git clone` command, - bash, git')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::update();
+
         return Command::SUCCESS;
     });
 
@@ -261,6 +290,7 @@ $oSymfonyComponentConsoleApplication
             $oInputInterface->getArgument('id'),
             ((true === is_bool($oInputInterface->getArgument('nl')) ? $oInputInterface->getArgument('nl') : false))
         );
+
         return Command::SUCCESS;
     });
 
@@ -273,6 +303,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy lint:all" . C_RESET . ' => checks the whole application on errors and returns a parsable JSON containing bool `bSuccess` and array `aMessage`.')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::lint();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -284,6 +315,7 @@ $oSymfonyComponentConsoleApplication
         Emvicy::lint(
             $oInputInterface->getArgument('module')
         );
+
         return Command::SUCCESS;
     });
 
@@ -299,6 +331,7 @@ $oSymfonyComponentConsoleApplication
         Emvicy::test(
             '-c ' . $oInputInterface->getArgument('module')
         );
+
         return Command::SUCCESS;
     });
 
@@ -324,6 +357,7 @@ $oSymfonyComponentConsoleApplication
             bPrimary: $bPrimary,
             sModule: $oInputInterface->getArgument('sModule')
         );
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -332,6 +366,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . "php emvicy module:list" . C_RESET . ' => lists available modules in JSON format. Example: {"SECONDARY":{"0":"Captcha","1":"DB","2":"Email","4":"Idolon","5":"InfoService","6":"OpenApi"},"PRIMARY":["Emvicy"]}')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::modules();
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -345,6 +380,7 @@ $oSymfonyComponentConsoleApplication
             sController: $oInputInterface->getArgument('sController'),
             sModuleName: $oInputInterface->getArgument('sModuleName')
         );
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -358,6 +394,7 @@ $oSymfonyComponentConsoleApplication
             sModel: $oInputInterface->getArgument('sModel'),
             sModuleName: $oInputInterface->getArgument('sModuleName')
         );
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -371,6 +408,7 @@ $oSymfonyComponentConsoleApplication
             sView: $oInputInterface->getArgument('sView'),
             sModuleName: $oInputInterface->getArgument('sModuleName')
         );
+
         return Command::SUCCESS;
     });
 
@@ -388,6 +426,7 @@ $oSymfonyComponentConsoleApplication
             sTable: $oInputInterface->getArgument('sTable'),
             sModuleName: $oInputInterface->getArgument('sModuleName')
         );
+
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
@@ -401,6 +440,7 @@ $oSymfonyComponentConsoleApplication
             sClass: $oInputInterface->getArgument('sClass'),
             sModuleName: $oInputInterface->getArgument('sModuleName')
         );
+
         return Command::SUCCESS;
     });
 
@@ -413,6 +453,7 @@ $oSymfonyComponentConsoleApplication
     ->setDescription(C_CYAN . " php emvicy event:list" . C_RESET . " => lists all known event listeners in a markdown table")
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::eventListener();
+
         return Command::SUCCESS;
     });
 

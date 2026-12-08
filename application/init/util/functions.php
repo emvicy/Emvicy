@@ -409,3 +409,24 @@ function href(string $sTag = '')
 {
     return \MVC\Route::getOnTag($sTag)->get_path();
 }
+
+/**
+ * exits if incoming request is not cli; you may pass a closure to be executed instead
+ * @param \Closure|null $oClosure
+ * @return void
+ * @throws \ReflectionException
+ */
+function cliOnly(?Closure $oClosure = null)
+{
+    if (false === \MVC\Request::in()->get_isCli())
+    {
+        if (false === is_null($oClosure) && true === \MVC\Closure::is($oClosure))
+        {
+            call_user_func($oClosure);
+        }
+        else
+        {
+            exit();
+        }
+    }
+}

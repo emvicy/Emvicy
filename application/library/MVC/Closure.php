@@ -28,6 +28,7 @@ class Closure
     }
 
     /**
+     * @deprecated use istead: \MVC\Closure::toString
      * converts a closure into a string
      * @param \Closure $oClosure
      * @param bool $bShrink remove comments, empty lines, multiple whitespac
