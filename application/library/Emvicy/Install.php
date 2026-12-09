@@ -71,13 +71,16 @@ class Install
         if (true === $bPrimary)
         {
             $sApiKey = \MVC\Strings::uuid4();
+            echo " ✔ `apikey`: " . $sApiKey . "\n";
 
             if (true === Env::write('apikey', $sApiKey))
             {
-                echo " ✔ `apikey`: " . $sApiKey . "\n";
+                echo " ✔ writing `apikey=" . $sApiKey . "` to `/.env` succeded." . "\n";
             }
-
-            echo " ⛔ writing `apikey=" . $sApiKey . "` to `/.env` failed." . "\n";
+            else
+            {
+                echo " ❌ writing `apikey=" . $sApiKey . "` to `/.env` failed." . "\n";
+            }
         }
 
         echo " ✔ module created: " . $sModuleName . "\n\n";
@@ -96,10 +99,20 @@ class Install
 
         foreach ($aRemove as $sRemove)
         {
-            $sFileUnlink = $sModule . '/' . $sRemove;
-            echo '>>> removing: ' . $sFileUnlink;
+            $sFileUnlink = str_replace('//', '/', $sModule . '/' . $sRemove);
             nl();
-            unlink($sFileUnlink);
+            $bRemove = unlink($sFileUnlink);
+
+            if (true === $bRemove)
+            {
+                echo ' ✔ removing: ' . $sFileUnlink;
+            }
+            else
+            {
+                echo ' ❌ failed removing: ' . $sFileUnlink;
+            }
+
+            nl();
         }
     }
 

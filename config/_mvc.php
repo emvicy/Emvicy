@@ -233,7 +233,7 @@ MVC_APPLICATION_SETTINGS_I: {
 
 MODULES: {
 
-    // if a module has that file it is the primary one
+    // if a module has that file it is the primary one. (value must contain a leading slash `/`)
     $aConfig['MVC_MODULE_PRIMARY_ESSENTIAL'] = '/.primary';
 
     // identify primary module

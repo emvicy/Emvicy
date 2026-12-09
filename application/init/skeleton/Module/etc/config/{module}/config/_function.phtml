@@ -1,14 +1,26 @@
 <?php
 
-// place to store functions
+/**
+ * @package Emvicy
+ * @copyright ueffing.net
+ * @author Guido K.B.W. Üffing <emvicy@ueffing.net>
+ * @license GNU GENERAL PUBLIC LICENSE Version 3. See application/doc/COPYING
+ *
+ * these configs here do extend and overwrite:
+ * `/modules/{module}/etc/config/_mvc.php`
+ */
 
-if (false === function_exists('view'))
+// if module is primary
+if (true === file_exists(realpath(__DIR__ . '/../../../../') . '/.primary'))
 {
-    /**
-     * @return \{module}\View\Index
-     */
-    function view()
+    if (false === function_exists('view'))
     {
-        return \{module}\View\Index::init();
+        /**
+         * @return \{module}\View\Index
+         */
+        function view()
+        {
+            return \{module}\View\Index::init();
+        }
     }
 }

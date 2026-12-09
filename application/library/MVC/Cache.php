@@ -166,7 +166,7 @@ class Cache
                                 function(array $aData) {
                                     list($sToken, $iMinutes, $bSuccess, $sFile) = $aData;
                                     \MVC\Log::write(
-                                        ((true === $bSuccess) ? '✅' : '❌') . ' DEL ' . $sFile . ', sToken: ' . $sToken . ', iMinutes: ' . $iMinutes,
+                                        ((true === $bSuccess) ? '✔' : '❌') . ' DEL ' . $sFile . ', sToken: ' . $sToken . ', iMinutes: ' . $iMinutes,
                                         'cache.log'
                                     );
                                 }
