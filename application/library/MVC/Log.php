@@ -143,11 +143,13 @@ class Log
             ? $sMessage = str_replace("\n", '\n', $sMessage) . "\n"
             : false;
 
-        file_put_contents(
-            $sLogfile,
-            $sMessage,
-            FILE_APPEND
-        );
+        \Socket\Model\Client::write($sLogfile, $sMessage);
+
+//        file_put_contents(
+//            $sLogfile,
+//            $sMessage,
+//            FILE_APPEND
+//        );
     }
 
     /**
