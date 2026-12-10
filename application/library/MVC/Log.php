@@ -10,6 +10,8 @@
 
 namespace MVC;
 
+use Ws\DataType\DTWsPackage;
+
 /**
  * Log
  */
@@ -117,7 +119,6 @@ class Log
 
         if (true === empty($sLogfile)) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_DEFAULT() && false === Config::get_MVC_LOG_DEFAULT()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST() && false === Config::get_MVC_LOG_REQUEST()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST_IN() && false === Config::get_MVC_LOG_REQUEST_IN()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_REQUEST_OUT() && false === Config::get_MVC_LOG_REQUEST_OUT()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_RESPONSE_IN() && false === Config::get_MVC_LOG_RESPONSE_IN()) {return;}

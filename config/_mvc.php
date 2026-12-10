@@ -148,7 +148,6 @@ MVC_APPLICATION_SETTINGS_I: {
 
     $aConfig['MVC_LOG_FILE_DEFAULT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'default.log';
 
-    $aConfig['MVC_LOG_FILE_REQUEST'] = $aConfig['MVC_LOG_FILE_DIR'] . 'request.log';
     $aConfig['MVC_LOG_FILE_REQUEST_IN'] = $aConfig['MVC_LOG_FILE_DIR'] . 'requestIn.log';
     $aConfig['MVC_LOG_FILE_REQUEST_OUT'] = $aConfig['MVC_LOG_FILE_DIR'] . 'requestOut.log';
 
@@ -233,7 +232,7 @@ MVC_APPLICATION_SETTINGS_I: {
 
 MODULES: {
 
-    // if a module has that file it is the primary one. (value must contain a leading slash `/`)
+    // if a module has that file it is the primary one
     $aConfig['MVC_MODULE_PRIMARY_ESSENTIAL'] = '/.primary';
 
     // identify primary module

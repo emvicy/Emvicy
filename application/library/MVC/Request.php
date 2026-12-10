@@ -297,12 +297,19 @@ class Request
 
     /**
      * @return string
+     * @throws \ReflectionException
      */
     public static function getTheIpAddress() : string
     {
+        // add a CLI wrapper to enable requests from command line
+        if (true === Config::get_MVC_CLI())
+        {
+            \MVC\Application::setServerVarsForCli();
+        }
+
         return (string) (true === isset($_SERVER['HTTP_CLIENT_IP']))
             ? $_SERVER['HTTP_CLIENT_IP']
-            : ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'])
+            : ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0'))
             ;
     }
 }
