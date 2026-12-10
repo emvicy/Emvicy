@@ -1030,11 +1030,13 @@ class Emvicy
     }
 
     /**
+     * @param bool $bNoBlocking default=false. If set to true, composer update runs with --no-blocking option
      * @return void
      * @throws \ReflectionException
      */
-    public static function update(): void
+    public static function update(bool $bNoBlocking = false): void
     {
+        $sNoBlocking = (true === $bNoBlocking) ? ' --no-blocking ' : '';
         $xGit = which('git');
 
         UPDATE_FRAMEWORK: {
@@ -1045,7 +1047,7 @@ class Emvicy
                 self::shellExecute($sCmd, true);
             }
 
-            $sCmd = 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update;';
+            $sCmd = 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update ' . $sNoBlocking . ';';
             self::shellExecute($sCmd, true);
         }
 
@@ -1066,7 +1068,7 @@ class Emvicy
 
                 if (true === file_exists($sComposerJson))
                 {
-                    $sCmd = 'cd ' . $sModuleConfigPathAbs . '; ' . PHP_BINARY . ' ' . Config::get_MVC_APPLICATION_PATH() . '/composer.phar update;';
+                    $sCmd = 'cd ' . $sModuleConfigPathAbs . '; ' . PHP_BINARY . ' ' . Config::get_MVC_APPLICATION_PATH() . '/composer.phar update ' . $sNoBlocking . ';';
                     self::shellExecute($sCmd, true);
                 }
             }

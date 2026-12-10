@@ -245,9 +245,12 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('update')
     ->setAliases(['up'])
-    ->setDescription(C_CYAN . "php emvicy update" . C_RESET . ' => updates: - Emvicy Framework and its vendor installed libraries, - vendor installed libraries of existing modules. requires: - Emvicy installed via `git clone` command, - bash, git')
+    ->setDescription(C_CYAN . "php emvicy update" . C_RESET . ' => updates Emvicy (Requires Installation via `git clone`) + all 3rd party libraries. Add ' . C_CYAN . 'noblock' . C_RESET . ' to run composer updates with --no-blocking option')
+    ->addArgument('noblock', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::update();
+        $sNoblock = $oInputInterface->getArgument('noblock');
+        $bBlocking = ('noblock' === $sNoblock) ? true : false;
+        Emvicy::update($bBlocking);
         return Command::SUCCESS;
     });
 
