@@ -1060,7 +1060,7 @@ class Emvicy
                 self::shellExecute($sCmd, true);
             }
 
-            $sCmd = 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update' . $sNoBlocking . ';';
+            $sCmd = 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update ' . $sNoBlocking . ';';
             self::shellExecute($sCmd, true);
         }
 
