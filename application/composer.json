@@ -1,4 +1,13 @@
 {
+  "config": {
+    "policy": {
+      "advisories": {
+        "ignore-id": {
+          "PKSA-5rsx-p2fk-h2gr": "Packagist incorrectly blocks patched Smarty 4 releases: https://github.com/smarty-php/smarty/issues/1226"
+        }
+      }
+    }
+  },
   "require": {
     "php": ">=8.4",
     "ext-ctype": "*",
