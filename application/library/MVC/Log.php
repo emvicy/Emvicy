@@ -10,8 +10,6 @@
 
 namespace MVC;
 
-use Ws\DataType\DTWsPackage;
-
 /**
  * Log
  */
