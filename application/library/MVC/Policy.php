@@ -212,40 +212,18 @@ class Policy
             {
                 if ('' !== $sPolicy)
                 {
-                    $bSuccess = true;
-
                     // policy fails
                     if (false === is_callable($sPolicy))
                     {
-                        stop();
-                        $bSuccess = false;
-                        $oDTArrayObject = DTArrayObject::create()
-                            ->add_aKeyValue(DTKeyValue::create()
-                                ->set_sKey('bSuccess')
-                                ->set_sValue($bSuccess))
-                            ->add_aKeyValue(DTKeyValue::create()
-                                ->set_sKey('sMessage')
-                                ->set_sValue("Policy is not callable: " . $sPolicy)
-                            );
-                        Event::run('mvc.error', $oDTArrayObject);
+                        Error::error('Policy is not callable: ' . $sPolicy);
 
                         continue;
                     }
 
-                    // policy fails
-                    if (true === is_callable($sPolicy) && false === call_user_func($sPolicy))
+                    // execute policy
+                    if (false === call_user_func($sPolicy))
                     {
-                        stop();
-                        $bSuccess = false;
-                        $oDTArrayObject = DTArrayObject::create()
-                            ->add_aKeyValue(DTKeyValue::create()
-                                ->set_sKey('bSuccess')
-                                ->set_sValue($bSuccess))
-                            ->add_aKeyValue(DTKeyValue::create()
-                                ->set_sKey('sMessage')
-                                ->set_sValue("Policy could not be executed: " . $sPolicy)
-                            );
-                        Event::run('mvc.error', $oDTArrayObject);
+                        Error::error('Policy could not be executed: ' . $sPolicy);
 
                         continue;
                     }
@@ -254,7 +232,7 @@ class Policy
                     $oDTArrayObject = DTArrayObject::create()
                         ->add_aKeyValue(DTKeyValue::create()
                             ->set_sKey('bSuccess')
-                            ->set_sValue($bSuccess))
+                            ->set_sValue(true))
                         ->add_aKeyValue(DTKeyValue::create()
                             ->set_sKey('sPolicy')
                             ->set_sValue($sPolicy));
