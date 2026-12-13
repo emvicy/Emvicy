@@ -11,9 +11,10 @@ lint.sh
 .idea
 .bak
 .trash
+.test
+.cache
 .env
 .test*.sql
-.cache
 ._create.php
 .http-status-codes-1.csv
 .ddev
