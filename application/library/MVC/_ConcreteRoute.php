@@ -426,14 +426,14 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
             return Registry::get(__METHOD__);
         }
 
+        /** @var DTRoute $oDTRoute */
         $sIndex = current(self::getRouteIndexArrayOnKey('query', Config::get_MVC_ROUTING_FALLBACK()));
+        $oDTRoute = (self::$aRoute[$sIndex] ?? DTRoute::create());
 
-        /** @var DTRoute $oRoutingCurrent */
-        $oRoutingCurrent = (self::$aRoute[$sIndex] ?? array());
-
-        if (true === empty($oRoutingCurrent))
+        // no route found
+        if (false === file_exists($oDTRoute->get_classFile()) || false === class_exists($oDTRoute->get_class()))
         {
-            return DTRoute::create();
+            Event::run('mvc.route.handleFallback.fail', [$oDTRoute, Request::in()]);
         }
 
         Event::run (
@@ -443,9 +443,9 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
                 ->add_aKeyValue(DTKeyValue::create()->set_sKey('sForward')->set_sValue($sIndex))
         );
 
-        Registry::set(__METHOD__, $oRoutingCurrent);
+        Registry::set(__METHOD__, $oDTRoute);
 
-        return $oRoutingCurrent;
+        return $oDTRoute;
     }
 
     /**

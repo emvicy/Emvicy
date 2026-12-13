@@ -17,6 +17,20 @@
             \MVC\Session::applySessionRules();
         }
     ],
+    'mvc.route.handleFallback.fail' => [
+        function(array $aData) {
+            /** @var \MVC\DataType\DTRoute $oDTRoute */
+            /** @var \MVC\DataType\DTRequestIn $oDTRequestIn */
+            list($oDTRoute, $oDTRequestIn) = $aData;
+            $sMessage = "\nRequest cannot be processed: "
+                        . strtoupper($oDTRequestIn->get_requestMethod()) . ' "' . $oDTRequestIn->get_full() . '"'
+                        . ((true === empty($oDTRoute->get_class())) ? ' - No suitable route found' : ', Target Class does not exist: `' . $oDTRoute->get_class() . '`')
+                        . "\nAbort.";
+            echo ((false === \MVC\Config::get_MVC_CLI()) ? nl2br($sMessage) : '') . "\n";
+            \MVC\Error::error(\MVC\Strings::tidy(trim(__FILE__ . ', ' . __LINE__ . "\t" . $sMessage)) . "\n");
+            die();
+        }
+    ],
     'mvc.reflex.reflect.targetObject.before' => [
         // minify css/js files
         function(\MVC\DataType\DTArrayObject $oDTArrayObject) {
