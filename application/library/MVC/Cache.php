@@ -144,7 +144,7 @@ class Cache
 
             $sToken = Strings::removeDoubleDotSlashesFromString($sToken);
             $sToken = Strings::replaceMultipleForwardSlashesByOneFromString($sToken);
-            $sCmd = self::$oDTCacheConfig->get_sBinFind() . ' ' . self::$oDTCacheConfig->get_sCacheDir() . ' -mmin +' . (int) abs($iMinutes);
+            $sCmd = self::$oDTCacheConfig->get_sBinFind() . ' ' . self::$oDTCacheConfig->get_sCacheDir() . '/* -mmin +' . (int) abs($iMinutes);
             ('' !== $sToken) ? $sCmd.= ' | ' . self::$oDTCacheConfig->get_sBinGrep() . ' ' . escapeshellarg(addslashes($sToken)) : false;
             $mFind = trim((string) shell_exec($sCmd));
 
