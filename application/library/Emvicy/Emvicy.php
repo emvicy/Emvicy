@@ -1245,7 +1245,8 @@ class Emvicy
     }
 
     /**
-     * @example php emvicy test -c modules/Foo/Test/
+     * @example php emvicy test:module modules/Foo/Test/
+     *          php /var/www/html/application/vendor/bin/phpunit -c modules/Foo/Test/
      * @param string $sModule
      * @return void
      * @throws \ReflectionException

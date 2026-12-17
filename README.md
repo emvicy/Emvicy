@@ -10,6 +10,15 @@ a PHP Framework
 - DataType Creation
 - PHP >= 8.4
 
+## Tests
+
+Run the PHPUnit suite with `application/vendor/bin/phpunit -c modules/Foo/Test/phpunit.xml`.
+Tests are located in `modules/Foo/Test/Unit` and `modules/Foo/Test/Feature`.
+PHPUnit is installed through `application/composer.json` and requires the PHP
+extensions `dom` and `xmlwriter`. The existing Composer feature test runs
+dependency update dry-runs and may require network access. To run only unit
+tests, add `--testsuite Unit`.
+
 Documentation:  [https://emvicy.com](https://emvicy.com)    
 github:  [https://github.com/emvicy/emvicy/](https://github.com/emvicy/emvicy/)  
 youtube: [https://www.youtube.com/@Emvicy](https://www.youtube.com/@Emvicy)    

@@ -54,6 +54,9 @@ gen
 *.tar.gz
 vendor
 modules/*
+!modules/Foo/
+modules/Foo/*
+!modules/Foo/Test/
 public/.env
 public/openapi
 public/Ws

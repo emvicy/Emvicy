@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../../application/vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="../../../application/init/util/loader.php"
+         colors="true"
+         cacheResult="false"
+>
+    <testsuites>
+        <testsuite name="Feature">
+            <directory>Feature</directory>
+        </testsuite>
+        <testsuite name="Unit">
+            <directory>Unit</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory>../../../application/library/App/</directory>
+            <directory>../../../application/library/Emvicy/</directory>
+            <directory>../../../application/library/MVC/</directory>
+            <directory>../Controller/</directory>
+            <directory>../Model/</directory>
+            <directory>../DataType/</directory>
+            <directory>../Policy/</directory>
+            <directory>../View/</directory>
+        </include>
+    </source>
+
+    <php>
+        <env name="MVC_ENV" value="develop"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_DRIVER" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_DATABASE" value="Emvicy3x"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+    </php>
+</phpunit>
