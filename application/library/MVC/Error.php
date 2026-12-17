@@ -55,9 +55,9 @@ class Error
      */
 	public static function init() : void
 	{
-		register_shutdown_function ("\MVC\Error::fatal");
-		set_error_handler ("\MVC\Error::errorHandler");
-		set_exception_handler ("\MVC\Error::exception");
+		register_shutdown_function('\MVC\Error::fatal');
+		set_error_handler('\MVC\Error::errorHandler');
+		set_exception_handler('\MVC\Error::exception');
 
 		Event::bind ('mvc.error', function(DTArrayObject $oDTArrayObject) {
 			Error::addERROR ($oDTArrayObject);

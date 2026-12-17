@@ -174,6 +174,9 @@ MVC_APPLICATION_SETTINGS_I: {
     // 2) consider a logrotate mechanism for this logfile as it may grow quickly
     $aConfig['MVC_LOG_FILE_DB_DIR'] = '/tmp/';
 
+    // Log Closure
+    $aConfig['MVC_LOG_CLOSURE'] = function ($sLogfile, $sMessage) {file_put_contents($sLogfile, $sMessage, FILE_APPEND);};
+
     // control log details
     $aConfig['MVC_LOG_DETAIL'] = [
         'date' => true,

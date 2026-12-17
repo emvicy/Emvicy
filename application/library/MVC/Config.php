@@ -34,6 +34,30 @@ class Config
     }
 
     /**
+     * @return \Closure|null
+     * @throws \ReflectionException
+     */
+    public static function get_MVC_LOG_CLOSURE()
+    {
+        if (Registry::isRegistered('MVC_LOG_CLOSURE'))
+        {
+            return Registry::get('MVC_LOG_CLOSURE');
+        }
+
+        return null;
+    }
+
+    /**
+     * @param \Closure $cClosure
+     * @return void
+     */
+    public static function set_MVC_LOG_CLOSURE(\Closure $cClosure) : void
+    {
+        Registry::set('MVC_LOG_CLOSURE', $cClosure);
+        $GLOBALS['aConfig']['MVC_LOG_CLOSURE'] = $cClosure;
+    }
+
+    /**
      * @return bool
      * @throws \ReflectionException
      */

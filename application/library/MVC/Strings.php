@@ -477,7 +477,7 @@ class Strings
         (true === empty($sCharUpper)) ? $sCharUpper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' : false;
         (true === empty($sCharInt)) ? $sCharInt = '123467890' : false;
 
-        // auto correct
+        // auto-correct
         if (($iMandatoryStringLower + $iMandatoryStringUpper + $iMandatoryInt + $iMandatorySpecial) > $iLength)
         {
             $iMandatoryStringLower = $iMandatoryStringUpper = $iMandatoryInt = $iMandatorySpecial = 1;
@@ -497,6 +497,28 @@ class Strings
 
         $sString = substr($sStringMandatory . $sString, 0, $iLength);
         $sString = str_shuffle($sString);
+
+        return $sString;
+    }
+
+    /**
+     * Returns a random ASCII string (default range: ASCII 33–126, possible range: ASCII 0–126) of the specified length
+     * @param     $iLength default=16
+     * @param int $iAsciiStart default=33
+     * @param int $iAsciiEnd   default=126
+     * @return string
+     * @throws \Random\RandomException
+     */
+    public static function randomAscii($iLength = 16, int $iAsciiStart = 33, int $iAsciiEnd = 126) : string
+    {
+        $iAsciiStart = max(0, min(abs($iAsciiStart), 126));
+        $iAsciiEnd = max(0, min(abs($iAsciiEnd), 126));
+        $sString = '';
+
+        for ($iCnt = 0; $iCnt < abs($iLength); $iCnt++)
+        {
+            $sString.= chr(random_int($iAsciiStart, $iAsciiEnd));
+        }
 
         return $sString;
     }

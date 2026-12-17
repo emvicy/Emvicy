@@ -105,13 +105,14 @@ class Log
 
     /**
      * Writes a Message into Logfile
-     * @param mixed  $mMessage
-     * @param string $sLogfile OPTIONAL Logfilename. It is going to be created if it does not exist, it will be in the same dir of the default logfile
-     * @param bool   $bNewline OPTIONAL default=true; linebreak in logfile true|false
+     * @param mixed             $mMessage
+     * @param string            $sLogfile OPTIONAL Logfilename. It is going to be created if it does not exist, it will be in the same dir of the default logfile
+     * @param bool|null         $bNewline OPTIONAL fallback=false; linebreak in logfile true|false
+     * @param \Closure|null     $cClosure OPTIONAL fallback=file_put_contents(…)
      * @return void
      * @throws \ReflectionException
      */
-    public static function write(mixed $mMessage, string $sLogfile = '', bool $bNewline = true) : void
+    public static function write(mixed $mMessage, string $sLogfile = '', ?bool $bNewline = null, ?\Closure $cClosure = null) : void
     {
         $sLogfile = self::prepareLogfile($sLogfile);
 
@@ -133,20 +134,14 @@ class Log
         if ($sLogfile === Config::get_MVC_LOG_FILE_CACHE() && false === Config::get_MVC_LOG_CACHE()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_SQL() && false === Config::get_MVC_LOG_SQL()) {return;}
 
-        $sMessage = self::prepareMessage(
-            $mMessage,
-            self::prepareDebug(debug_backtrace(limit: 2))
-        );
-
-        (false == $bNewline && false == Config::get_MVC_LOG_FORCE_LINEBREAK())
-            ? $sMessage = str_replace("\n", '\n', $sMessage) . "\n"
-            : false;
-
-        file_put_contents(
-            $sLogfile,
-            $sMessage,
-            FILE_APPEND
-        );
+        $sMessage = self::prepareMessage($mMessage, self::prepareDebug(debug_backtrace(limit: 2)));
+        $bNewline = (true === is_bool($bNewline)) ? $bNewline : Config::get_MVC_LOG_FORCE_LINEBREAK();
+        (false == $bNewline) ? $sMessage = str_replace("\n", '\n', $sMessage) . "\n" : false;
+        (null === $cClosure)
+            ? $cClosure = Config::get_MVC_LOG_CLOSURE()
+            : false
+        ;
+        call_user_func($cClosure, $sLogfile, $sMessage);
     }
 
     /**
