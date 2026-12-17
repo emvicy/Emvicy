@@ -175,7 +175,21 @@ MVC_APPLICATION_SETTINGS_I: {
     $aConfig['MVC_LOG_FILE_DB_DIR'] = '/tmp/';
 
     // Log Closure
-    $aConfig['MVC_LOG_CLOSURE'] = function ($sLogfile, $sMessage) {file_put_contents($sLogfile, $sMessage, FILE_APPEND);};
+    $aConfig['MVC_LOG_BUFFER_AMOUNT'] = 10;
+    $aConfig['MVC_LOG_CLOSURE'] = function ($sLogfile, $sMessage) use (&$aBuffer) {
+        static $bShutdownRegistered = false;
+        $aBuffer ??= [];
+        if (!$bShutdownRegistered) {# Register shutdown handler only once
+            register_shutdown_function(function () use (&$aBuffer) {foreach ($aBuffer as $sLogfile => $aMessages) {if (!empty($aMessages)) {file_put_contents($sLogfile, implode('', $aMessages), FILE_APPEND | LOCK_EX);}}});
+            $bShutdownRegistered = true;
+        }
+        $aBuffer[$sLogfile][] = $sMessage; # Buffered native PHP Log Handler
+        if (count($aBuffer[$sLogfile]) >= max(1, (int) $GLOBALS['aConfig']['MVC_LOG_BUFFER_AMOUNT'])) {# Flush after x log messages
+            if (false !== (file_put_contents($sLogfile, implode('', $aBuffer[$sLogfile]), FILE_APPEND | LOCK_EX))) {
+                $aBuffer[$sLogfile] = [];
+            }
+        }
+    };
 
     // control log details
     $aConfig['MVC_LOG_DETAIL'] = [
