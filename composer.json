@@ -13,6 +13,9 @@
     "require": {
         "php": ">=8.4"
     },
+    "config": {
+        "vendor-dir": "application/vendor"
+    },
     "scripts": {
         "post-create-project-cmd": [
             "@composer install --working-dir=application"
