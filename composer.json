@@ -1,7 +1,7 @@
 {
     "name": "emvicy/emvicy",
     "type": "project",
-    "description": "Emvicy 3 - PHP MVC Framework",
+    "description": "Emvicy3 - PHP MVC Framework",
     "keywords": [
         "emvicy",
         "php",
@@ -12,6 +12,9 @@
     "homepage": "https://emvicy.com/",
     "require": {
         "php": ">=8.4"
+    },
+    "config": {
+        "vendor-dir": "application/vendor"
     },
     "scripts": {
         "post-create-project-cmd": [
