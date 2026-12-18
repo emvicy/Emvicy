@@ -1,17 +1,16 @@
 <?php
 
-require __DIR__ . '/loader.php';
+//require __DIR__ . '/loader.php';
 
 $sFallback = 'Default';
 $iMin = 3;
 $iMax = 20;
 
-hr('=');
-echo "# Enter Module name"; nl();
-echo "# - at least " . $iMin . " letters"; nl();
-echo "# - up to " . $iMax . " letters"; nl();
-echo "# - a-zA-Z only";
-nl(2);
+echo str_repeat('=', 80) . "\n";
+echo "# Enter Module name\n";
+echo "# - at least " . $iMin . " letters\n";
+echo "# - up to " . $iMax . " letters\n";
+echo "# - a-zA-Z only\n\n";
 
 while (true)
 {
@@ -33,7 +32,7 @@ while (true)
     }
 }
 
-nl();
+echo "\n";
 echo '✅ Module name is: ' . $sModuleName; nl(2);
 
 $sCmd = sprintf('php emvicy module:add %s primary', $sModuleName);
