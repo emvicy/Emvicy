@@ -16,7 +16,7 @@ class Type_Application_vnd_prml_yaml
     use TraitMediaType;
 
     /**
-     * @reference [Cuneyt_Ozturk]
+     * @reference [Cüneyt_Öztürk]
      */
     const DESCRIPTION = 'application/vnd.prml+yaml';
 }
