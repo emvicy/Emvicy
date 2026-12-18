@@ -29,4 +29,8 @@ composer create-project emvicy/emvicy:3.x-dev Emvicy_3.x-dev;
 cd Emvicy_3.x-dev; \
 php emvicy serve
 ~~~
-- call http://127.0.0.1:1969 
+- call http://127.0.0.1:1969
+
+---
+
+![Emvicy](pubiuc/emvicy.png)
