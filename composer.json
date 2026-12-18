@@ -17,6 +17,9 @@
         "vendor-dir": "application/vendor"
     },
     "scripts": {
+        "setup": [
+            "@php emvicy"
+        ],
         "post-create-project-cmd": [
             "@composer install --working-dir=application"
         ]
