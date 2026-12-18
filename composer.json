@@ -21,7 +21,7 @@
         ],
         "post-create-project-cmd": [
             "@composer install --working-dir=application",
-            "@php emvicy module:add $1 primary",
+            "@php emvicy module:add $1 $2",
             "@php emvicy"
         ]
     },
