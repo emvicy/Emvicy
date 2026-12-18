@@ -33,4 +33,4 @@ php emvicy serve
 
 ---
 
-![Emvicy](pubiuc/emvicy.png)
+![Emvicy](public/emvicy.png)
