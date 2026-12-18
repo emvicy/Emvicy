@@ -16,12 +16,17 @@
     "config": {
         "vendor-dir": "application/vendor"
     },
+    "autoload": {
+        "classmap": [
+            "application/init/util/Prompt.php"
+        ]
+    },
     "scripts": {
         "setup": [
         ],
         "post-create-project-cmd": [
             "@composer install --working-dir=application",
-            "@php emvicy module:add $1 $2",
+            "Util\\Prompt::postCreateProject",
             "@php emvicy"
         ]
     },
