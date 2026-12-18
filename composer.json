@@ -1,7 +1,7 @@
 {
     "name": "emvicy/emvicy",
     "type": "project",
-    "description": "Emvicy3 - PHP MVC Framework",
+    "description": "Emvicy 3 - PHP MVC Framework",
     "keywords": [
         "emvicy",
         "php",

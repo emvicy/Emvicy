@@ -1,6 +1,6 @@
 # <img src="https://emvicy.com/myMVC.png" width="60" align="left"> Emvicy 3
 
-a PHP Framework
+PHP Framework
 
 - Open Source; GPL-3.0 license
 - MVC Structure, +Events, +Policies
@@ -33,23 +33,3 @@ php emvicy module:add Foo primary;
 # init
 php emvicy;
 ~~~
-
-<!--
-Emvicy ³
-Emvicy ₃
-Emvicy ３
-Emvicy Ȝ
-Emvicy 𝟯
-Emvicy 𝟑
-Emvicy Ʒ
-Emvicy ➂
-Emvicy ❸
-Emvicy 3️⃣
-Emvicy 𐄉
-Emvicy Ⅲ
-Emvicy 𝋣
-Emvicy ···
-Emvicy ꠪
-Emvicy 𝈂
-Emvicy ⚂
--->
