@@ -18,11 +18,11 @@
     },
     "scripts": {
         "setup": [
-            "@php emvicy module:add Primary primary",
-            "@php emvicy"
         ],
         "post-create-project-cmd": [
-            "@composer install --working-dir=application"
+            "@composer install --working-dir=application",
+            "@php emvicy module:add Primary primary",
+            "@php emvicy"
         ]
     },
     "authors": [
