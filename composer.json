@@ -18,6 +18,7 @@
     },
     "scripts": {
         "setup": [
+            "@php emvicy module:add Primary primary",
             "@php emvicy"
         ],
         "post-create-project-cmd": [
