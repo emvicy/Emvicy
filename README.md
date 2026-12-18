@@ -23,24 +23,6 @@ _Installation_
 composer create-project emvicy/emvicy:3.x-dev;
 ~~~
 
-[//]: # (_add a primary Module &#40;here: `"Foo"`&#41;_  )
-
-[//]: # (~~~bash)
-
-[//]: # (cd emvicy;)
-
-[//]: # ()
-[//]: # (# add module)
-
-[//]: # (php emvicy module:add Foo primary;)
-
-[//]: # ()
-[//]: # (# init)
-
-[//]: # (php emvicy;)
-
-[//]: # (~~~)
-
 ## Run
 
 ~~~bash
