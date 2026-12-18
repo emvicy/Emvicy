@@ -33,4 +33,4 @@ php emvicy serve
 
 ---
 
-![Emvicy](public/emvicy.png)
+![Emvicy](public/Emvicy/images/Emvicy3_InstallationComplete_FirstRun.png)
