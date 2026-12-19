@@ -136,7 +136,7 @@ class Log
 
         $sMessage = self::prepareMessage($mMessage, self::prepareDebug(debug_backtrace(limit: 2)));
         $bNewline = (true === is_bool($bNewline)) ? $bNewline : Config::get_MVC_LOG_FORCE_LINEBREAK();
-        (false == $bNewline) ? $sMessage = str_replace("\n", '\n', $sMessage) . "\n" : false;
+        (false == $bNewline) ? $sMessage = str_replace("\n", '\n', trim($sMessage)) . "\n" : false;
         (null === $cClosure)
             ? $cClosure = Config::get_MVC_LOG_CLOSURE()
             : false
