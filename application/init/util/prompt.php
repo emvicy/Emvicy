@@ -1,5 +1,11 @@
 <?php
 
+// check install status.
+if (true === file_exists(realpath(__DIR__) . '/.checkInstall'))
+{
+    return;
+}
+
 $sFallback = 'Default';
 $iMin = 3;
 $iMax = 20;

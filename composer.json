@@ -21,7 +21,7 @@
         ],
         "post-create-project-cmd": [
             "@composer install --working-dir=application",
-            "@php application/init/util/Prompt.php",
+            "@php application/init/util/prompt.php",
             "@php emvicy"
         ]
     },
