@@ -8,7 +8,7 @@
         "framework",
         "mvc"
     ],
-    "license": "GPL-3.0-or-later",
+    "license": "MIT",
     "homepage": "https://emvicy.com/",
     "require": {
         "php": ">=8.4"

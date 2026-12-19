@@ -30,7 +30,7 @@ PHP Framework
 | OpenAPI | [OpenApi](https://github.com/emvicy/OpenApi) |
 | Platform | Linux |
 | PHP requirement | >= 8.4 |
-| License | GPL-3.0 |
+| License | MIT|
 
 Documentation:  [https://emvicy.com](https://emvicy.com)    
 github:  [https://github.com/emvicy/emvicy/](https://github.com/emvicy/emvicy/)  
