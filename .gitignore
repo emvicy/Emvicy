@@ -35,6 +35,7 @@ application/library/MVC/_configbase.php
 
 _shrink.php
 application/library/MVC/_Config.php
+application/library/MVC/_Strings.php
 application/library/MVC/DB/Model/_Db.php
 application/library/MVC/Generator/_DataType.php
 
