@@ -33,7 +33,7 @@ application/library/MVC/*.tar.gz
 application/vendor
 application/library/MVC/_configbase.php
 
-application/library/MVC/_shrink.php
+_shrink.php
 application/library/MVC/_Config.php
 application/library/MVC/DB/Model/_Db.php
 application/library/MVC/Generator/_DataType.php
