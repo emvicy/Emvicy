@@ -108,8 +108,8 @@ class Event
             self::$aEvent[$sEvent] = array();
         }
 
-        Log::write('BIND (' . $sEvent . ', ' . Closure::dump($oClosure) . ')' . ' --> called in: ' . $sDebug, Config::get_MVC_LOG_FILE_EVENT(), false);
-        Event::addToRegistry('BIND', $sEvent, 'BIND (' . $sEvent . ', ' . Closure::dump($oClosure) . ')' . ' --> called in: ' . $sDebug);
+        Log::write('BIND (' . $sEvent . ', ' . Closure::toString($oClosure) . ')' . ' --> called in: ' . $sDebug, Config::get_MVC_LOG_FILE_EVENT(), false);
+        Event::addToRegistry('BIND', $sEvent, 'BIND (' . $sEvent . ', ' . Closure::toString($oClosure) . ')' . ' --> called in: ' . $sDebug);
 
         // add listener to event
         self::addListenerToEvent($sEvent, $oClosure, $sDebug);
@@ -252,7 +252,7 @@ class Event
                     ->set_sBondedBy($sKey)
                     ->set_sCalledIn($sCalledIn)
                     ->set_oCallback($sCallback)/** @info get closure alternative way: Event::$aEvent[$oDTEventContext->get_sEvent()][$oDTEventContext->get_sBondedBy()] */
-                    ->set_sCallbackDumped(Closure::dump($sCallback))
+                    ->set_sCallbackDumped(Closure::toString($sCallback))
                     ->set_sMessage($sMessage);
 
                 $mResult = call_user_func($sCallback, $mRunPackage, $oDTEventContext);
@@ -260,7 +260,7 @@ class Event
                 // error occurred
                 if (false === $mResult)
                 {
-                    Log::write("ERROR\t" . $sRunType . $sPreLog . ' *** Closure could not be run: ' . Convert::serialize($sCallback), Config::get_MVC_LOG_FILE_ERROR(), false);
+                    Log::write(C_RED . "ERROR" . C_RESET . "\t" . $sRunType . $sPreLog . ' *** Closure could not be run: >>' . C_RED . Closure::toString($sCallback) . C_RESET . '<<', Config::get_MVC_LOG_FILE_ERROR(), false);
                 }
             }
         }
