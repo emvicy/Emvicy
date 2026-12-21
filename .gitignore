@@ -32,6 +32,12 @@ application/composer.lock
 application/library/MVC/*.tar.gz
 application/vendor
 application/library/MVC/_configbase.php
+
+application/library/MVC/_shrink.php
+application/library/MVC/_Config.php
+application/library/MVC/DB/Model/_Db.php
+application/library/MVC/Generator/_DataType.php
+
 application/library/MVC/_ConfigBase.php
 application/library/MVC/ConfigNeu.php
 application/library/MVC/ConfigBase.php

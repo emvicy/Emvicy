@@ -61,7 +61,7 @@ class View extends Smarty
     {
         parent::__construct();
 
-        $this->sTemplateDir = Config::get_MVC_VIEW_TEMPLATE_DIR();
+        $this->sTemplateDir = Config::get_MVC_VIEW_TEMPLATE_DIR_CURRENT();
 
         if (false === file_exists($this->sTemplateDir))
         {

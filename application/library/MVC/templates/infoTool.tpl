@@ -450,7 +450,7 @@ Request::in()->get_pathParamArray()[ $sKey ]</pre>
 					<!-------------------------------------------------------->
 					<h6>Template Folder</h6>
 					<code>
-						{MVC\Config::get_MVC_VIEW_TEMPLATE_DIR()|escape:'htmlall'}
+						{MVC\Config::get_MVC_VIEW_TEMPLATE_DIR_CURRENT()|escape:'htmlall'}
 					</code>
 					<pre>\{get_class(MVC\Config::get_MVC_MODULE_PRIMARY_VIEW())}::init()->sTemplateDir</pre>
 

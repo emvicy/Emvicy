@@ -43,7 +43,7 @@
             <td>stage config file</td><td><code>{MVC\Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR()}/{MVC\Config::get_MVC_ENV()}.php</code></td>
         </tr>
         <tr>
-            <td>template file</td><td><code>{MVC\Config::get_MVC_VIEW_TEMPLATE_DIR()}/{$oDTRoutingAdditional->get_sTemplate()}</code></td>
+            <td>template file</td><td><code>{MVC\Config::get_MVC_VIEW_TEMPLATE_DIR_CURRENT()}/{$oDTRoutingAdditional->get_sTemplate()}</code></td>
         </tr>
         <tr>
             <td>smarty caching active</td><td><code>{MVC\Convert::boolToString(MVC\Config::get_MVC_MODULE_PRIMARY_VIEW()->caching)}</code></td>

@@ -297,13 +297,12 @@ MVC_APPLICATION_SETTINGS_II:
 
 MVC_TEMPLATE_ENGINE_SMARTY: {
 
-    $aConfig['MVC_VIEW_TEMPLATE_DIR'] = $aConfig['MVC_MODULE_PRIMARY_DIR'] . '/templates';
-
+    $aConfig['MVC_VIEW_TEMPLATE_DIR_CURRENT'] = $aConfig['MVC_MODULE_PRIMARY_DIR'] . '/templates';
+    $aConfig['MVC_VIEW_TEMPLATE_DIR_ARRAY'][] = $aConfig['MVC_VIEW_TEMPLATE_DIR_CURRENT'];
+    $aConfig['MVC_VIEW_TEMPLATE_DIR'] = $aConfig['MVC_VIEW_TEMPLATE_DIR_CURRENT']; /** @deprecated; backwards compatibility */
+    $aConfig['MVC_SMARTY_TEMPLATE_DEFAULT'] = 'Frontend/layout/index.tpl';
     $aConfig['MVC_SMARTY_CACHE_STATUS'] = false;
     $aConfig['MVC_SMARTY_CACHE_DIR'] = $aConfig['MVC_APPLICATION_PATH'] . '/cache';
-
-    $aConfig['MVC_SMARTY_TEMPLATE_DIR'] = $aConfig['MVC_VIEW_TEMPLATE_DIR'];
-    $aConfig['MVC_SMARTY_TEMPLATE_DEFAULT'] = 'Frontend/layout/index.tpl';
 
     // templates_c directory and
     // templates_c directory access rights, octal mode

@@ -23,6 +23,7 @@ application/library/MVC/MVCTrait/TraitDataType.php
 application/library/MVC/MVCTrait/TraitViewInit.php
 application/library/MVC/RequestHelper.php
 application/library/MVC/Lock.php
+application/library/MVC/Generator/_DataType.php
 application/library/MVC/Generator/DataType.php
 application/library/MVC/InfoTool.php
 application/library/MVC/Dir.php
@@ -65,6 +66,7 @@ application/library/MVC/MVCInterface/InterfaceRoute.php
 application/library/MVC/MVCInterface/InterfaceWorker.php
 application/library/MVC/MVCInterface/InterfaceController.php
 application/library/MVC/Env.php
+application/library/MVC/.bak/Config.php
 application/library/MVC/Http/Status_Created_201.php
 application/library/MVC/Http/Status_Expectation_Failed_417.php
 application/library/MVC/Http/Status_Loop_Detected_508.php
@@ -240,7 +242,9 @@ application/library/MVC/DB/DataType/SQL/TypeTinytext.php
 application/library/MVC/DB/DataType/SQL/TypeMediumblob.php
 application/library/MVC/DB/DataType/SQL/TypeBlob.php
 application/library/MVC/DB/DataType/SQL/TypeYear.php
+application/library/MVC/DB/Model/.bak/Db.php
 application/library/MVC/DB/Model/Db.php
+application/library/MVC/DB/Model/_Db.php
 application/library/MVC/DB/Model/DbPDO.php
 application/library/MVC/DB/Model/DbCollection.php
 application/library/MVC/DB/Model/Openapi.php
@@ -256,6 +260,7 @@ application/library/MVC/Reflex.php
 application/library/MVC/Session.php
 application/library/MVC/ArrDot.php
 application/library/MVC/_ConcreteRoute.php
+application/library/MVC/_Strings.php
 application/library/MVC/Config.php
 application/library/MVC/WorkerTrait.php
 application/library/MVC/Attr.php
@@ -263,6 +268,7 @@ application/library/MVC/Error.php
 application/library/MVC/Closure.php
 application/library/MVC/Cache.php
 application/library/MVC/Debug.php
+application/library/MVC/_Config.php
 application/library/MVC/Media/Type_Application_vnd_rs_274x.php
 application/library/MVC/Media/Type_Application_smil_OBSOLETED_in_favor_of_application_smil_xml.php
 application/library/MVC/Media/Type_Message_CPIM.php
@@ -995,6 +1001,7 @@ application/library/MVC/Media/Type_Application_vnd_ims_imsccv1p3.php
 application/library/MVC/Media/Type_Application_mods_xml.php
 application/library/MVC/Media/Type_Application_vnd_openxmlformats_package_digital_signature_xmlsignature_xml.php
 application/library/MVC/Media/Type_Application_vnd_truedoc.php
+application/library/MVC/Media/Type_Image_vnd_fabrictd_fraw.php
 application/library/MVC/Media/Type_Application_vnd_accpac_simply_aso.php
 application/library/MVC/Media/Type_Application_vnd_sealed_csf.php
 application/library/MVC/Media/Type_Application_vnd_afpc_modca.php

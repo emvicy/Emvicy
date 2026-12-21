@@ -168,4 +168,69 @@ class File
         return $bAvailable;
     }
 
+    /**
+     * shrinks a (php) file
+     * @param string $sSourceFile
+     * @param string $sTargetFile default=empty; if empty, the source file will be overwritten
+     * @param bool   $bBackup default=true; if true, the source file will be backed up before shrinking
+     * @param string $sBackupFile default=empty; if empty, the source file will be backed up with a timestamp and suffix .bak
+     * @return bool
+     * @throws \ReflectionException
+     */
+    public static function shrink(string $sSourceFile, string $sTargetFile = '', bool $bBackup = true, string $sBackupFile = '')
+    {
+        if (false === file_exists($sSourceFile))
+        {
+            Error::notice('file does not exist: ' . $sSourceFile);
+
+            return false;
+        }
+
+        if (true === empty($sTargetFile))
+        {
+            $sTargetFile = $sSourceFile;
+        }
+
+        if (true === $bBackup)
+        {
+            if (true === empty($sBackupFile))
+            {
+                $sBackupFile = $sSourceFile . '.' . date('Y-m-d_H-i-s') . '.bak';
+            }
+            $bCopy = copy($sSourceFile, $sBackupFile);
+
+            if (false === $bCopy)
+            {
+                Error::error('copy command failed: copy(' . $sSourceFile . ', ' . $sBackupFile . ')');
+
+                return false;
+            }
+        }
+
+        $sContent = file_get_contents($sSourceFile);
+        $aToken = token_get_all($sContent);
+        $sNotice = $aToken[1][1];
+        $sMinified = php_strip_whitespace($sSourceFile);
+
+        if (str_starts_with($sContent, '<?php'))
+        {
+            $sData = "<?php\n" . $sNotice . "\n" . substr($sMinified, 6);
+        }
+        else
+        {
+            $sData = $sNotice . "\n" . substr($sMinified, 6);
+        }
+
+        $mSuccess = file_put_contents($sTargetFile, $sData);
+
+        if (false === $mSuccess)
+        {
+            Error::error('cannot put content to file: ' . $sTargetFile);
+
+            return false;
+        }
+
+        return true;
+    }
+
 }
