@@ -65,9 +65,10 @@ class Log
 
     /**
      * prepares message
-     * @param mixed $mMessage
+     * @param mixed  $mMessage
      * @param string $sDebug
      * @return string
+     * @throws \ReflectionException
      */
     public static function prepareMessage(mixed $mMessage = '', string $sDebug = '') : string
     {
@@ -88,7 +89,7 @@ class Log
         self::$iCount++;
 
         $sReport = '';
-        (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['date'] ?? null)) ? $sReport.= date ("Y-m-d H:i:s") : false;
+        (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['date'] ?? null)) ? $sReport.= C_YELLOW . date ("Y-m-d H:i:s") . C_RESET: false;
         $sReport.= "\t" . getmypid();
         (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['host'] ?? null)) ? $sReport.= "\t" . ((array_key_exists('HTTP_HOST', $_SERVER)) ? $_SERVER['HTTP_HOST'] : '0.0.0.0') : false;
         (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['env'] ?? null)) ? $sReport.= "\t" . ((false !== getenv('MVC_ENV')) ? getenv('MVC_ENV') : '---?---') : false;
@@ -97,7 +98,7 @@ class Log
         (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['sessionid'] ?? null)) ? $sReport.= "\t" . (('' !== session_id ()) ? session_id () : str_pad ('...........no.session', 32, '.')) : false;
         (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['count'] ?? null)) ? $sReport.= "\t" . self::$iCount : false;
         (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['debug'] ?? null)) ? $sReport.= "\t" . print_r ($sDebug, true) : false;
-        (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['message'] ?? null)) ? $sReport.= "\t" . $mMessage : false;
+        (true === (bool) ($GLOBALS['aConfig']['MVC_LOG_DETAIL']['message'] ?? null)) ? $sReport.= "\t" . C_GREEN . $mMessage . C_RESET : false;
         $sReport.= "\n";
 
         return ltrim($sReport, "\t");
