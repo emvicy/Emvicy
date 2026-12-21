@@ -260,6 +260,7 @@ application/library/MVC/Reflex.php
 application/library/MVC/Session.php
 application/library/MVC/ArrDot.php
 application/library/MVC/_ConcreteRoute.php
+application/library/MVC/_Strings.php
 application/library/MVC/Config.php
 application/library/MVC/WorkerTrait.php
 application/library/MVC/Attr.php
