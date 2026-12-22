@@ -4863,3 +4863,6 @@ application/library/MVC/Application.php
 application/library/MVC/Route.php
 application/library/MVC/Convert.php
 application/library/MVC/MVCAbstract/AbstractRouteConcrete.php
+application/library/Log/log-daemon.php
+application/library/Log/Client.php
+application/library/Log/Daemon.php
