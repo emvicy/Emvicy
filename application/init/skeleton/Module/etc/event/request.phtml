@@ -14,12 +14,10 @@
          */
         function(\MVC\DataType\DTRequestIn $oDTRequestIn, \MVC\DataType\DTEventContext $oDTEventContext) {
 
-            if (false === \MVC\Config::get_MVC_LOG_REQUEST_IN())
+            if (true === \MVC\Config::get_MVC_LOG_REQUEST_IN())
             {
-                return false;
+                \MVC\Log::write($oDTRequestIn, \MVC\Config::get_MVC_LOG_FILE_REQUEST_IN());
             }
-
-            \MVC\Log::write($oDTRequestIn, \MVC\Config::get_MVC_LOG_FILE_REQUEST_IN());
         },
     ],
     'mvc.request.out.before' => [
@@ -28,12 +26,10 @@
          */
         function(\MVC\DataType\DTRequestOut $oDTRequestOut, \MVC\DataType\DTEventContext $oDTEventContext) {
 
-            if (false === \MVC\Config::get_MVC_LOG_REQUEST_OUT())
+            if (true === \MVC\Config::get_MVC_LOG_REQUEST_OUT())
             {
-                return false;
+                \MVC\Log::write($oDTRequestOut, \MVC\Config::get_MVC_LOG_FILE_REQUEST_OUT());
             }
-
-            \MVC\Log::write($oDTRequestOut, \MVC\Config::get_MVC_LOG_FILE_REQUEST_OUT());
         },
     ],
 ]);
