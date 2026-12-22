@@ -301,15 +301,17 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('log')
-    ->setDescription(C_CYAN . "php emvicy log 2023070711413964a7ddd36254a" . C_RESET . " => aggregates a unique log extract on STDOUT from all existing logfiles (*.log) matching to given logId `2023070711413964a7ddd36254a`")
+    ->setDescription(
+        C_CYAN . "php emvicy log 202612221135096b2a525d097ce" . C_RESET . " => aggregates log extract from all logfiles matching to logId `202612221135096b2a525d097ce`; "
+        . "add 2nd param " . C_CYAN . "n" . C_RESET . " to interpret existing newlines (\\n) (requires: grep,awk,sort,sed)"
+    )
     ->addArgument('id', InputArgument::REQUIRED)
     ->addArgument('nl', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::log(
             $oInputInterface->getArgument('id'),
-            ((true === is_bool($oInputInterface->getArgument('nl')) ? $oInputInterface->getArgument('nl') : false))
+            ((false === empty($oInputInterface->getArgument('nl')) ? true : false))
         );
-
         return Command::SUCCESS;
     });
 
