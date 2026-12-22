@@ -1107,10 +1107,10 @@ class Emvicy
             ;
         }
 
-        // sort with awk on 8. field (Emvicy Log increment number)
+        // sort with awk on 9. field (Emvicy Log increment number)
         $sCmd = "cd " . Config::get_MVC_LOG_FILE_DIR() . "; "
                 . which('grep') .  " " . $sLogId . " *.log "
-                . "| " . which('awk') . " '{ print $0 | \"" . which('sort') . " -nk8\"}'";
+                . "| " . which('awk') . " '{ print $0 | \"" . which('sort') . " -nk9\"}'";
 
         // replace string \n in output by a real linebreak
         (true === $bNewline) ? $sCmd.= " | " . which('sed') . " -E 's/" . '\\\n' . "/" . '\n' . "/g'" : false;
