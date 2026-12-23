@@ -1,6 +1,6 @@
 <?php
 
-namespace Foo\Test\Unit;
+namespace Test\Unit;
 
 use MVC\Convert;
 use PHPUnit\Framework\TestCase;

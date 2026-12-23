@@ -1,6 +1,6 @@
 <?php
 
-namespace Foo\Test\Unit;
+namespace Test\Unit;
 
 use MVC\DB\DataType\DB\Constraint;
 use MVC\DB\DataType\DB\Field;

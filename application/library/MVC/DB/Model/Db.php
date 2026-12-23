@@ -33,9 +33,13 @@ use MVC\Strings;
 /**
  * Class Db
  * @package DB\Model
+ * @property array $aField
  */
 class Db
 {
+    /**
+     * @var string
+     */
     public static $sRegistryKeyDbPDO = 'DbPDO';
 
     /**

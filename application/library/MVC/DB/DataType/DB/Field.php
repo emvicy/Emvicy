@@ -38,7 +38,7 @@ class Field
 
 	/**
 	 * @required false
-	 * @var \DB\DataType\SQL\FieldTypeConcrete
+	 * @var \MVC\DB\DataType\SQL\FieldTypeConcrete
 	 */
 	protected $oType;
 
@@ -158,11 +158,11 @@ class Field
 	}
 
 	/**
-	 * @param \DB\DataType\SQL\FieldTypeConcrete $mValue 
+	 * @param \MVC\DB\DataType\SQL\FieldTypeConcrete $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
-	public function set_oType(\DB\DataType\SQL\FieldTypeConcrete $mValue)
+	public function set_oType(\MVC\DB\DataType\SQL\FieldTypeConcrete $mValue)
 	{
 		$oDTValue = DTValue::create()->set_mValue($mValue); 
 		\MVC\Event::run('Field.set_oType.before', $oDTValue);
@@ -264,10 +264,10 @@ class Field
 	}
 
 	/**
-	 * @return \DB\DataType\SQL\FieldTypeConcrete
+	 * @return \MVC\DB\DataType\SQL\FieldTypeConcrete
 	 * @throws \ReflectionException
 	 */
-	public function get_oType() : \DB\DataType\SQL\FieldTypeConcrete
+	public function get_oType() : \MVC\DB\DataType\SQL\FieldTypeConcrete
 	{
 		$oDTValue = DTValue::create()->set_mValue($this->oType); 
 		\MVC\Event::run('Field.get_oType.before', $oDTValue);

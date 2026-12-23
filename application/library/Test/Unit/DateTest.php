@@ -1,6 +1,6 @@
 <?php
 
-namespace Foo\Test\Unit;
+namespace Test\Unit;
 
 use MVC\Date;
 use PHPUnit\Framework\TestCase;

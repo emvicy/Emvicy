@@ -1,6 +1,6 @@
 <?php
 
-namespace Foo\Test\Unit;
+namespace Test\Unit;
 
 use MVC\Http\Status_Created_201;
 use MVC\Http\Status_Not_Found_404;

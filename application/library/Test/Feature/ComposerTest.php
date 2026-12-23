@@ -1,5 +1,7 @@
 <?php
 
+namespace Test\Feature;
+
 use Emvicy\Emvicy;
 use MVC\Config;
 use PHPUnit\Framework\TestCase;

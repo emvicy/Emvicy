@@ -28,6 +28,29 @@ class DataType
     protected $bCreateEvents = false;
 
     /**
+     * @var string
+     */
+    protected $sClassName = '';
+    /**
+     * @var string
+     */
+    protected $sClassNamespace = '';
+    /**
+     * @var string
+     */
+    protected $sClassFileName = '';
+
+    /**
+     * @var string
+     */
+    protected $sClassExtends = '';
+
+    /**
+     * @var array
+     */
+    protected $aProperty = array();
+
+    /**
      * @var array
      */
     protected $aType = array(

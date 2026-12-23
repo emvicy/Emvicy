@@ -1,5 +1,7 @@
 <?php
 
+namespace Test\Unit;
+
 use MVC\Xml;
 use PHPUnit\Framework\TestCase;
 

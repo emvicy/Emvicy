@@ -16,6 +16,10 @@ parameters:
             - application/*/*/*/vendor
             - application/*/*/*/*/vendor
             - application/vendor
+            - application/library/MVC/_Config.php
+            - application/library/MVC/_Strings.php
+            - application/library/MVC/DB/Model/_Db.php
+            - application/library/MVC/Generator/_DataType.php
 
     # Cache-Verzeichnis
     tmpDir: /tmp/phpstan

@@ -84,6 +84,7 @@ class Menu
      */
     public static function buildBootstrap5Menu($aMenu, bool $bIsSub = false, bool $bGetProptertiesFromRouteOnTag = false): string
     {
+        $sText = $a_Attribute = $a_Class = null;
         $sAttribute = (!$bIsSub)
             ? ' class="navbar-nav me-auto mb-2 mb-md-0"'
             : ' class="dropdown-menu shadow"';

@@ -1,6 +1,6 @@
 <?php
 
-namespace Foo\Test\Unit;
+namespace Test\Unit;
 
 use MVC\DataType\DTArrayObject;
 use MVC\DataType\DTEventContext;

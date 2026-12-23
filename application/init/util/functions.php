@@ -397,7 +397,7 @@ function phpinfo_array()
         }
     }
 
-    return \MVC\Arr::changeKeyCaseRecursively($aInfo);
+    return \MVC\Arr::changeKeyCase($aInfo);
 }
 
 /**

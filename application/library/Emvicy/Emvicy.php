@@ -18,25 +18,11 @@ use MVC\Process;
 use MVC\Route;
 use MVC\Strings;
 
+/**
+ *
+ */
 class Emvicy
 {
-    /**
-     * @return void
-     */
-    public static function init(): void
-    {
-        self::argToGet();
-        $sCmd1 = current(array_keys($_GET));
-
-        if (method_exists('\Emvicy\Emvicy', $sCmd1))
-        {
-            self::$sCmd1();
-            exit();
-        }
-
-        self::help();
-    }
-
     /**
      * @param string $sCmd
      * @param bool   $bEcho
@@ -985,20 +971,18 @@ class Emvicy
      */
     public static function lint(string $sModule = '', bool $bVerbose = false, bool $bVendor = false): void
     {
-        function getMessage(array $aData): array
-        {
+        // Closure
+        $cGetMessage = function (array $aData): array {
             $aResult = [];
-            foreach ($aData as $sValue)
-            {
+            foreach ($aData as $sValue) {
                 $iPos = strpos($sValue, ':');
                 if ($iPos === false) {continue;}
                 $sKey = trim(str_replace('PHP', '', trim(substr($sValue, 0, $iPos))));
                 $sValue = trim(substr($sValue, $iPos + 1));
                 if (!in_array($sValue, $aResult[$sKey] ?? [], true)) {$aResult[$sKey][] = $sValue;}
             }
-
             return $aResult;
-        }
+        };
 
         $sPath = Config::get_MVC_BASE_PATH();
 
@@ -1006,6 +990,7 @@ class Emvicy
         {
             $sPath = Config::get_MVC_MODULES_DIR() . '/' . $sModule;
         }
+
         if (false === empty(self::get_module()))
         {
             $sPath = Config::get_MVC_MODULES_DIR() . '/' . self::get_module();
@@ -1024,7 +1009,7 @@ class Emvicy
         $sCmd.= " 2>&1";
         $sCmd.= ' | (! ' . which('grep') . ' -v "No syntax errors detected")'; # skip these
         $sResult = self::shellExecute($sCmd, $bVerbose);
-        $aMessage = getMessage(preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY));
+        $aMessage = $cGetMessage(preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY));
 
         if (false === $bVerbose)
         {
@@ -1176,7 +1161,8 @@ class Emvicy
     }
 
     /**
-     * @return void
+     * @param bool $bReturn
+     * @return array|mixed|void
      */
     public static function modules(bool $bReturn = false)
     {

@@ -10,7 +10,7 @@ namespace MVC\Http {
     }
 }
 
-namespace Foo\Test\Unit {
+namespace Test\Unit {
     use MVC\Enum\EnumHttpHeaderCacheControl;
     use MVC\Enum\EnumHttpHeaderRetryAfter;
     use MVC\Http\Header;
