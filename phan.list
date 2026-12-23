@@ -1772,6 +1772,7 @@ application/library/MVC/Media/.bak/Type_Application_vnd_ims_imsccv1p3.php
 application/library/MVC/Media/.bak/Type_Application_mods_xml.php
 application/library/MVC/Media/.bak/Type_Application_vnd_openxmlformats_package_digital_signature_xmlsignature_xml.php
 application/library/MVC/Media/.bak/Type_Application_vnd_truedoc.php
+application/library/MVC/Media/.bak/Type_Image_vnd_fabrictd_fraw.php
 application/library/MVC/Media/.bak/Type_Application_vnd_accpac_simply_aso.php
 application/library/MVC/Media/.bak/Type_Application_vnd_sealed_csf.php
 application/library/MVC/Media/.bak/Type_Application_vnd_afpc_modca.php
@@ -3569,6 +3570,7 @@ application/library/MVC/Media/Type_Application_pkcs8_encrypted.php
 application/library/MVC/Media/Type_Application_vnd_dvb_iptv_alfec_enhancement.php
 application/library/MVC/Media/Type_Application_hyperstudio.php
 application/library/MVC/Media/Type_Audio_vnd_ms_playready_media_pya.php
+application/library/MVC/Media/Type_Application_rpki_aspa.php
 application/library/MVC/Media/Type_Application_vnd_llamagraphics_life_balance_exchange_xml.php
 application/library/MVC/Media/Type_Font_ttf.php
 application/library/MVC/Media/Type_Application_vnd_cncf_helm_chart_provenance_v1_prov.php
