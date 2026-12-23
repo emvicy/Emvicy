@@ -33,6 +33,7 @@ application/library/MVC/*.tar.gz
 application/vendor
 application/library/MVC/_configbase.php
 
+application/bin
 application/library/Log
 
 _shrink.php
