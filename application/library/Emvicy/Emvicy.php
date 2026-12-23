@@ -207,6 +207,7 @@ class Emvicy
 
     /**
      * @return void
+     * @throws \DOMException
      * @throws \ReflectionException
      */
     public static function queueList(): void
@@ -976,11 +977,29 @@ class Emvicy
     }
 
     /**
+     * @param string $sModule
+     * @param bool   $bVerbose
+     * @param bool   $bVendor
      * @return void
      * @throws \ReflectionException
      */
-    public static function lint(string $sModule = ''): void
+    public static function lint(string $sModule = '', bool $bVerbose = false, bool $bVendor = false): void
     {
+        function getMessage(array $aData): array
+        {
+            $aResult = [];
+            foreach ($aData as $sValue)
+            {
+                $iPos = strpos($sValue, ':');
+                if ($iPos === false) {continue;}
+                $sKey = trim(str_replace('PHP', '', trim(substr($sValue, 0, $iPos))));
+                $sValue = trim(substr($sValue, $iPos + 1));
+                if (!in_array($sValue, $aResult[$sKey] ?? [], true)) {$aResult[$sKey][] = $sValue;}
+            }
+
+            return $aResult;
+        }
+
         $sPath = Config::get_MVC_BASE_PATH();
 
         if (false === empty($sModule))
@@ -998,22 +1017,25 @@ class Emvicy
             exit();
         }
 
-        $sCmd = which('find') . ' ' . $sPath . ' -type f -name "*.php" '
-                . ' -exec ' . PHP_BINARY . ' -l {} \;'
-                .' 2>&1 '
-                #. '| (! ' . which('grep') . ' -v "errors detected")'
-        ;
-        $sResult = self::shellExecute($sCmd, false);
-        $aMessage = preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY);
-        $aMessage = preg_grep("/error\:/i", $aMessage); # , PREG_GREP_INVERT);
+        $sCmd = which('find') . " " . $sPath;
+        (false === $bVendor) && $sCmd.= " -type d -name vendor -prune -o"; # vendor libs
+        $sCmd.= " -type f -name '*.php'";              # php-files
+        $sCmd.= " -exec " . PHP_BINARY . " -l {} \;";   # lint
+        $sCmd.= " 2>&1";
+        $sCmd.= ' | (! ' . which('grep') . ' -v "No syntax errors detected")'; # skip these
+        $sResult = self::shellExecute($sCmd, $bVerbose);
+        $aMessage = getMessage(preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY));
 
-        if (true === empty($aMessage))
+        if (false === $bVerbose)
         {
-            self::response(true);
-        }
-        else
-        {
-            self::response(false, $aMessage);
+            if (true === empty($aMessage))
+            {
+                self::response(true);
+            }
+            else
+            {
+                self::response(false, $aMessage);
+            }
         }
     }
 
@@ -1034,10 +1056,8 @@ class Emvicy
      */
     public static function response(bool $bSuccess = false, array $aMessage = array()): void
     {
-        $aResponse = array(
-            'bSuccess' => $bSuccess,
-            'aMessage' => $aMessage,
-        );
+        $aResponse['bSuccess'] = $bSuccess;
+        (false === empty($aMessage)) && $aResponse['aMessage'] = $aMessage;
 
         echo json_encode($aResponse);
     }
@@ -1237,15 +1257,30 @@ class Emvicy
      * @example php emvicy test:module modules/Foo/Test/
      *          php /var/www/html/application/vendor/bin/phpunit -c modules/Foo/Test/
      * @param string $sModule
+     * @param bool   $bReturnBool
      * @return void
      * @throws \ReflectionException
      */
-    public static function test(string $sModule = ''): void
+    public static function test(string $sModule = '', bool $bReturnBool = false): void
     {
         array_shift($GLOBALS['argv']);
         $sArg = (true === empty($sModule)) ? implode(' ', $GLOBALS['argv']) : $sModule;
         $sCmd = Config::get_MVC_BIN_PHP_BINARY() . ' ' . Config::get_MVC_APPLICATION_PATH() . "/vendor/bin/phpunit" . ' ' . $sArg;
-        self::shellExecute($sCmd, true);
+        $sResult = self::shellExecute($sCmd, !$bReturnBool);
+
+        $sLastLine = trim(array_first(array_reverse(explode("\n", $sResult))));
+        // Remove ANSI escape sequences (colors, styles) from string
+        $sLastLine = preg_replace('/\x1b\[[0-9;]*m/', '', $sLastLine);
+        $bSuccess = str_starts_with(strtolower($sLastLine), 'ok');
+
+        if (true === $bReturnBool)
+        {
+            self::response($bSuccess, array('✅ All tests passed.'));
+        }
+        else
+        {
+            self::response($bSuccess, array('❌ Some tests failed.'));
+        }
     }
 
     /**

@@ -390,3 +390,6 @@ MVC_CACHE: {
         'iDeleteAfterMinutes' => 1440
     );
 }
+
+// make sure config is available globally
+$GLOBALS['aConfig'] = $aConfig;

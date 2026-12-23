@@ -1,6 +1,4 @@
-# <img src="https://emvicy.com/myMVC.png" width="60" align="left"> Emvicy 3
-
-PHP Framework
+# <img src="public/emvicy.png" width="60" align="left"> <b>Emvicy 3</b> <br><small style="color: gray; font-size: 20px">PHP Framework</small>
 
 | Feature| Emvicy 3|
 |---|---|
@@ -9,18 +7,18 @@ PHP Framework
 | Events | Built-in |
 | Policies | Built-in |
 | ORM | Built-in |
-| DataType generation | Built-in; Generator for typed data classes (DTO)|
-| Queues | Built-in; via Database |
-| Logging | Built-in; Default: File / buffered; customizable |
-| Testing | Built-in (PHPUnit) |
+| Migrations | Built-in | 
+| DataType generation | Built-in|
+| Queues | Built-in |
 | Caching | Built-in |
-| Process Monitoring | Built-in |
 | Routing | Built-in |
 | Error Handling | Built-in |
 | Maintenance | Built-in |
 | InfoTool | Built-in |
-| Migrations | via `emvicy`| 
-| CLI tooling | `emvicy` (scaffolding, migrations, cache, etc.)| 
+| Process Monitoring | Built-in |
+| Logging | Built-in (File; buffered)|
+| Testing | Built-in (PHPUnit) |
+| CLI tooling | `emvicy` (scaffolding, info, cache, etc.)| 
 | Templating | [Smarty](https://www.smarty.net/) |
 | Form validation | [Phormix](https://github.com/emvicy/Phormix) |
 | Real-time / WebSockets | [Ws](https://github.com/emvicy/Ws) |

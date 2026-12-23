@@ -321,38 +321,66 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('lint:all')
     ->setAliases(['la'])
-    ->setDescription(C_CYAN . "php emvicy lint:all" . C_RESET . ' => checks the whole application on errors and returns a parsable JSON containing bool `bSuccess` and array `aMessage`.')
+    ->setDescription(C_CYAN . "php emvicy lint:all" . C_RESET . ' => checks the whole application on errors. '
+                     . 'Add parameter ' . C_CYAN . 'verbose' . C_RESET . ' for output. '
+                     . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders.'
+                     . ' Returns: ' . C_CYAN . 'JSON' . C_RESET . '  {"bSuccess":bool,"aMessage":[]}}.')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::lint();
-
+        Emvicy::lint(
+            '',
+            in_array('verbose', $oInputInterface->getArguments()),
+            in_array('vendor', $oInputInterface->getArguments())
+        );
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
     ->register('lint:module')
     ->setAliases(['lm'])
-    ->setDescription(C_CYAN . "php emvicy lint:module Foo" . C_RESET . " => checks module `Foo` on errors and returns a parsable JSON containing bool `bSuccess` and array `aMessage`.")
+    ->setDescription(C_CYAN . "php emvicy lint:module Foo" . C_RESET . ' => checks module `Foo` on errors. '
+                     . 'Add parameter ' . C_CYAN . 'verbose' . C_RESET . ' for output. '
+                     . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders.'
+                     . ' Returns: ' . C_CYAN . 'JSON' . C_RESET . '  {"bSuccess":bool,"aMessage":[]}}.')
     ->addArgument('module', InputArgument::REQUIRED)
+    ->addArgument('verbose', InputArgument::OPTIONAL)
+    ->addArgument('vendor', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::lint(
-            $oInputInterface->getArgument('module')
+            $oInputInterface->getArgument('module'),
+            in_array('verbose', $oInputInterface->getArguments()),
+            in_array('vendor', $oInputInterface->getArguments())
         );
-
         return Command::SUCCESS;
     });
 
 #-----------------------------------------------------------------------------------------------------------------------
 # test
+$oSymfonyComponentConsoleApplication
+    ->register('test:emvicy')
+    ->setAliases(['te'])
+    ->setDescription(C_CYAN . "php emvicy test:emvicy" . C_RESET . ' => performs an update dry-run on all `composer.json` files (modules included) && runs Emvicy PHPUnit self-tests. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' {"bSuccess":bool,"aMessage":[]}}.')
+    ->addArgument('json', InputArgument::OPTIONAL)
+    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        Emvicy::test(
+            '-c application/library/Test/phpunit.xml',
+            in_array('json', $oInputInterface->getArguments())
+        );
+
+        return Command::SUCCESS;
+    });
 
 $oSymfonyComponentConsoleApplication
     ->register('test:module')
-    ->setAliases(['t'])
-    ->setDescription(C_CYAN . "php emvicy test:module modules/Foo/Test/" . C_RESET . ' => runs modules phpunit test in module `Foo`')
+    ->setAliases(['tm'])
+    ->setDescription(C_CYAN . "php emvicy test:module Foo" . C_RESET . ' => runs modules PHPUnit test in module `Foo`. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' {"bSuccess":bool,"aMessage":[]}}.')
     ->addArgument('module', InputArgument::REQUIRED)
+    ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::test(
-            '-c ' . $oInputInterface->getArgument('module')
+            '-c modules/' . $oInputInterface->getArgument('module') . '/Test/phpunit.xml',
+            in_array('json', $oInputInterface->getArguments())
         );
-
         return Command::SUCCESS;
     });
 

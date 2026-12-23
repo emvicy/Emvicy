@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="../../vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="../../init/util/loader.php"
+         colors="true"
+         recordTestRunHistory="false"
+>
+    <testsuites>
+        <testsuite name="Feature">
+            <directory>Feature</directory>
+        </testsuite>
+        <testsuite name="Unit">
+            <directory>Unit</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory>../../library/App/</directory>
+            <directory>../../library/Emvicy/</directory>
+            <directory>../../library/MVC/</directory>
+        </include>
+    </source>
+
+    <php>
+        <env name="MVC_ENV" value="Emvicy"/>
+    </php>
+</phpunit>

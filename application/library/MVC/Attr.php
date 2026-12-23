@@ -9,14 +9,13 @@ class Attr
 {
     /**
      * @see https://www.php.net/manual/de/language.attributes.reflection.php
-     * @example Attr::getData( new ReflectionClass(MyClass::class) )
      * @param \Reflector  $oReflectionObject
      * @param string|null $sClassName
-     * @param int|null    $iFlag
+     * @param int         $iFlag
      * @param string|null $sScope
      * @return array|false|mixed
      */
-    public static function getData(\Reflector $oReflectionObject, ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = '')
+    public static function getData(\Reflector $oReflectionObject, ?string $sClassName = null, int $iFlag = 0, ?string $sScope = '')
     {
         $aReflectionAttribute = $oReflectionObject->getAttributes($sClassName, $iFlag);
         $aResult = array();
