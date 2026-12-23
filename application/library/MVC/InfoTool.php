@@ -13,7 +13,6 @@ namespace MVC;
 use Emvicy\Emvicy;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
-use Smarty;
 
 /**
  * InfoTool
@@ -24,10 +23,10 @@ class InfoTool
      * Index constructor.
      * adds Event Listener to 'mvc.view.render.before'
      * starts collecting Infos and save it to Registry
-     * @param \Smarty $oView
+     * @param View $oView
      * @throws \ReflectionException
      */
-    public function __construct(Smarty $oView)
+    public function __construct(View $oView)
     {
         $oDTRoutingAdditional = Route::getCurrent()->get_additional();
 
@@ -47,7 +46,7 @@ class InfoTool
 
         // add toolbar at the right time
         Event::bind('mvc.view.render.before', function() use ($oView) {
-            $oView->setCaching(false);
+            $oView->setCaching(0);
             InfoTool::injectToolbar($oView);
             Emvicy::cleartemp();
         });
@@ -58,13 +57,13 @@ class InfoTool
 
     /**
      * adds the toolbar to the html dom before closing body tag
-     * @param \Smarty $oView
+     * @param View $oView
      * @return void
      * @throws \DOMException
      * @throws \ReflectionException
      * @throws \SmartyException
      */
-    public static function injectToolbar(Smarty $oView): void
+    public static function injectToolbar(View $oView): void
     {
         if (false === Registry::isRegistered('aToolbar'))
         {
@@ -133,12 +132,12 @@ class InfoTool
 
     /**
      * collects all Info for being displayed by the Toolbar
-     * @param \Smarty $oView
+     * @param View $oView
      * @return array
      * @throws \ReflectionException
      * @throws \Exception
      */
-    protected function collectInfo(Smarty $oView) : array
+    protected function collectInfo(View $oView) : array
     {
         $aToolbar = array ();
         $aGetEnv = getenv();
@@ -146,18 +145,21 @@ class InfoTool
         $aRegistry = Registry::getStorageArray();
         $a_MVC_SESSION_OPTIONS = Config::get_MVC_SESSION_OPTIONS();
 
-        $_POST = ($_POST ?? []);
-        (is_array($aConstants['user'])) ? ksort($aConstants['user'], SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($aGetEnv)) ? ksort($aGetEnv, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_SERVER)) ? ksort($_SERVER, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_REQUEST)) ? ksort($_REQUEST, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_COOKIE)) ? ksort($_COOKIE, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_POST)) ? ksort($_POST, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_GET)) ? ksort($_GET, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_SESSION)) ? ksort($_SESSION, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($_ENV)) ? ksort($_ENV, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($aRegistry)) ? ksort($aRegistry, SORT_STRING|SORT_FLAG_CASE) : false;
-        (is_array($a_MVC_SESSION_OPTIONS)) ? ksort($a_MVC_SESSION_OPTIONS, SORT_STRING|SORT_FLAG_CASE) : false;
+        $aConstants['user'] ??= array();
+        ksort($aConstants['user'], SORT_STRING|SORT_FLAG_CASE);
+        ksort($aGetEnv, SORT_STRING|SORT_FLAG_CASE);
+        ksort($_SERVER, SORT_STRING|SORT_FLAG_CASE);
+        ksort($_REQUEST, SORT_STRING|SORT_FLAG_CASE);
+        ksort($_COOKIE, SORT_STRING|SORT_FLAG_CASE);
+        ksort($_POST, SORT_STRING|SORT_FLAG_CASE);
+        ksort($_GET, SORT_STRING|SORT_FLAG_CASE);
+        if (isset($_SESSION))
+        {
+            ksort($_SESSION, SORT_STRING|SORT_FLAG_CASE);
+        }
+        ksort($_ENV, SORT_STRING|SORT_FLAG_CASE);
+        ksort($aRegistry, SORT_STRING|SORT_FLAG_CASE);
+        ksort($a_MVC_SESSION_OPTIONS, SORT_STRING|SORT_FLAG_CASE);
 
         $aMethod = get_class_methods('MVC\Config');
         $aTmp = array();
@@ -254,7 +256,7 @@ class InfoTool
         $aToolbar['aPolicy']['aApplied'] = self::buildMarkupListTree($aTmpPolicy);
 
         $aToolbar['sTemplate'] = $oView->sTemplate;
-        $aToolbar['sTemplateContent'] = (null !== ($aToolbar['sTemplate'] ?? null) && true === is_file($oView->sTemplate)) ? file_get_contents ($aToolbar['sTemplate'], true) : '';
+        $aToolbar['sTemplateContent'] = (true === is_file($oView->sTemplate)) ? file_get_contents ($aToolbar['sTemplate'], true) : '';
         $aToolbar['sTemplateContent'] = Strings::highlight_html($aToolbar['sTemplateContent']);
         $aToolbar['aFilesIncluded'] = get_required_files();
         $aToolbar['aMemory'] = array(

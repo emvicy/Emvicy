@@ -141,7 +141,6 @@ class Application
         (!array_key_exists (1, $GLOBALS['argv'])) ? $GLOBALS['argv'][1] = '' : false;
         $aParseUrl = parse_url(($GLOBALS['argv'][1] ?? ''));
 
-        (false === is_array($_SERVER)) ? $_SERVER = array () : false;
         $_SERVER['REQUEST_METHOD'] = ($_SERVER['REQUEST_METHOD'] ?? 'GET');
         $_SERVER['REQUEST_URI'] = ($_SERVER['REQUEST_URI'] ?? $GLOBALS['argv'][1]);
         $_SERVER['REMOTE_ADDR'] = ($_SERVER['REMOTE_ADDR'] ?? '0.0.0.0');

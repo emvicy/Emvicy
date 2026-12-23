@@ -139,12 +139,7 @@ class Queue extends Db
         }
 
         $this->expire();
-        $aDTDBWhere = array();
-
-        if (false === empty($sKey))
-        {
-            $aDTDBWhere = [DTDBWhere::create()->set_sKey(DTAppTableQueue::getPropertyName_key())->set_sValue($sKey)];
-        }
+        $aDTDBWhere = [DTDBWhere::create()->set_sKey(DTAppTableQueue::getPropertyName_key())->set_sValue($sKey)];
 
         // Jobs mit ältesten change datum zuerst
         $aDTDBOption = [DTDBOption::create()->set_sValue("ORDER BY `stampChange` ASC LIMIT 0, 1")];
@@ -309,7 +304,7 @@ class Queue extends Db
     {
         $iTime = time();
         $iAmount = $this->count([
-            DTDBWhere::create()->set_sKey(DTAppTableQueue::getPropertyName_expiryStamp())->set_sRelation(DTDBWhereRelation::smallerThan)->set_sValue($iTime),
+            DTDBWhere::create()->set_sKey(DTAppTableQueue::getPropertyName_expiryStamp())->set_sRelation(DTDBWhereRelation::smallerThan)->set_sValue((string) $iTime),
         ]);
 
         // nothing to do

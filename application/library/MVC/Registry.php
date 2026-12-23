@@ -25,7 +25,7 @@ class Registry
 
 	/**
 	 * Storage
-	 * @var array
+	 * @var array<mixed>
 	 */
     protected static array $_aStorage = array();
 
@@ -134,7 +134,7 @@ class Registry
 
 	/**
 	 * gets the storage array
-     * @return array
+     * @return array<mixed>
      */
 	public static function getStorageArray() : array
 	{
@@ -143,7 +143,7 @@ class Registry
 
     /**
      * sets the storage array
-     * @param array $aStorage
+     * @param array<mixed> $aStorage
      * @return void
      */
     public static function setStorageArray(array $aStorage) :void
@@ -159,10 +159,7 @@ class Registry
      */
 	public static function isRegistered(string $sIndex = '') : bool
 	{
-		if (null === self::getInstance())
-		{
-			return false;
-		}
+		self::getInstance();
 
 		return array_key_exists($sIndex, self::$_aStorage);
 	}

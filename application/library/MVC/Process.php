@@ -75,7 +75,7 @@ class Process
     /**
      * @param object $oObject
      * @param string $sMethod
-     * @param array  $aArgument
+     * @param array<mixed> $aArgument
      * @return void
      * @throws \ReflectionException
      */

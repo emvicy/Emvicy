@@ -20,7 +20,7 @@ use Respect\Validation\Validator;
 class Header
 {
     /**
-     * @var null
+     * @var self|null
      */
     protected static $_oInstance = null;
 
@@ -362,7 +362,7 @@ class Header
 
     /**
      * sets CSP ("Content Security Policy") HTTP Header
-     * @param array $aCSPpublic function ContentSecurityPolicy(array $aCSP = array()) : Header
+     * @param array $aCSP
      * @return $this
      * @throws \ReflectionException
      */

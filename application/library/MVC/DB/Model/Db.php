@@ -32,8 +32,6 @@ use MVC\Strings;
 
 /**
  * Class Db
- * @package DB\Model
- * @property array $aField
  */
 class Db
 {
@@ -158,7 +156,7 @@ class Db
         $this->aFieldArrayComplete = $aFields;
         $this->aConfig = $aDbConfig;
         $this->sCacheKeyTableName = __CLASS__ . '.' . $this->sTableName;
-        $this->sCacheValueTableName = func_get_args();
+        $this->sCacheValueTableName = serialize(func_get_args());
 
         // identify database
         self::$sRegistryKeyDbPDO = self::createDbIdentStringOnConfig($aDbConfig);
@@ -451,7 +449,6 @@ class Db
 
     /**
      * @usage \MVC\DB\Model\Db::databaseExists()
-     * @param string $sDatabase
      * @param array  $aConfig
      * @return bool
      * @throws \ReflectionException
@@ -483,7 +480,6 @@ class Db
 
     /**
      * @usage \MVC\DB\Model\Db::createDatabase()
-     * @param string $sDatabase
      * @param array  $aConfig
      * @return bool success
      * @throws \ReflectionException
@@ -667,7 +663,7 @@ class Db
         $sPredecessor = end($aResult);
         (false === $sPredecessor) ? $sPredecessor = 'id' : false;
 
-        foreach ($this->aField as $sFieldName => $sFieldSetting)
+        foreach ($this->getFieldArray() as $sFieldName => $sFieldSetting)
         {
             $sSql = "ALTER TABLE " . $this->sTableName . " MODIFY `" . $sFieldName . "` " . Strings::tidy($sFieldSetting) . " AFTER `" . $sPredecessor . "`";
 
@@ -781,7 +777,7 @@ class Db
         Cache::saveCache($sCacheKey, $sCacheSyncValue);
 
         $aTableNoForeignKeys = array_diff(array_keys($this->getFieldInfo()), array_filter(array_keys($this->aForeign)));
-        $aTableFieldDef = array_keys(($this->aFieldArrayComplete ?? []));
+        $aTableFieldDef = array_keys($this->aFieldArrayComplete);
 
         // Delete
         $aDelete = array_diff($aTableNoForeignKeys, $aTableFieldDef);
@@ -795,7 +791,7 @@ class Db
         // DELETE
         foreach ($aDelete as $sFieldName)
         {
-            $oDTDBConstraint = $this->getConstraintInfo(($sFieldName ?? ''));
+            $oDTDBConstraint = $this->getConstraintInfo($sFieldName);
             $sSql = '';
 
             if ('' !== $oDTDBConstraint->get_CONSTRAINT_NAME())
@@ -806,21 +802,18 @@ class Db
 
             $sSql.= "ALTER TABLE  `" . $sTableName  . "` DROP  `" . $sFieldName . "`; \n";
 
-            if (false === empty($sSql))
+            Event::run('mvc.db.model.db.delete.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
+
+            try
             {
-                Event::run('mvc.db.model.db.delete.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
+                $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
+                $oStmt->closeCursor();
+            }
+            catch (\Exception $oException)
+            {
+                \MVC\Error::exception($oException);
 
-                try
-                {
-                    $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
-                    $oStmt->closeCursor();
-                }
-                catch (\Exception $oException)
-                {
-                    \MVC\Error::exception($oException);
-
-                    return false;
-                }
+                return false;
             }
         }
 
@@ -951,8 +944,6 @@ class Db
         $aFieldName = $oStmt->fetchAll(\PDO::FETCH_ASSOC);
         $oStmt->closeCursor();
 
-        (false === $aFieldName) ? $aFieldName = [] : false;
-
         foreach ($aFieldName as $aValue)
         {
             if (true === $bAvoidReserved && in_array($aValue['Field'], $this->aReservedFieldName))
@@ -994,11 +985,11 @@ class Db
 
                 if (in_array($sType, array('char','varchar','int','tinyint','smallint','mediumint','bigint')))
                 {
-                    $mValueType = self::getIntegerFromType(($sDefString ?? ''), $sType);
+                    $mValueType = self::getIntegerFromType($sDefString, $sType);
                 }
                 elseif ('enum' === $sType)
                 {
-                    $mValueType = self::getArrayFromEnum(($sDefString ?? ''));
+                    $mValueType = self::getArrayFromEnum($sDefString);
                 }
                 elseif ('tinytext' === $sType)
                 {
@@ -1219,7 +1210,7 @@ class Db
 
             ('boolean' === $sType) ? $sDataType = \PDO::PARAM_BOOL : false;
             ('integer' === $sType) ? $sDataType = \PDO::PARAM_INT : false;
-            ('null' === $sType) ? $sDataType = \PDO::PARAM_NULL : false;
+            ('NULL' === $sType) ? $sDataType = \PDO::PARAM_NULL : false;
             ('string' === $sType) ? $sDataType = \PDO::PARAM_STR : false;
             (false === isset($sDataType)) ? $sDataType = \PDO::PARAM_STR : false;
 
@@ -1241,7 +1232,7 @@ class Db
             // Create DB Entries
             $oStmt->execute();
             $iId = self::getDbPdo(sMode: 'write')->lastInsertId();
-            $oTableDataType->set_id($iId);
+            $oTableDataType->set_id((int) $iId);
             $oStmt->closeCursor();
         }
         catch (\Exception $oExc)
@@ -1288,7 +1279,7 @@ class Db
 
         if (0 === $oTableDataType->get_id())
         {
-            $sTableDataType = get_class($oTableDataType);
+            $sTableDataType = $oTableDataType::class;
             return $sTableDataType::create();
         }
 
@@ -1296,7 +1287,7 @@ class Db
         $aDTDBWhere[] = DTDBWhere::create()
             ->set_sKey(TableDataType::getPropertyName_id())
             ->set_sRelation('=')
-            ->set_sValue($oTableDataType->get_id());
+            ->set_sValue((string) $oTableDataType->get_id());
 
         $aResult = $this->retrieve(
             $aDTDBWhere
@@ -1304,7 +1295,7 @@ class Db
 
         if (true === empty($aResult))
         {
-            $sTableDataType = get_class($oTableDataType);
+            $sTableDataType = $oTableDataType::class;
             return $sTableDataType::create();
         }
 
@@ -1420,12 +1411,7 @@ class Db
                 continue;
             }
 
-            $iPdoParam = 0;
-            ('integer' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_INT : false;
-            ('string' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR : false;
-            ('object' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR: false;
-            ('boolean' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_BOOL : false;
-            ('null' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
+            $iPdoParam = \PDO::PARAM_STR;
 
             $oStmt->bindValue(
                 ':' . $oDTDBWhere->get_sKey() . $iKey,
@@ -1443,6 +1429,7 @@ class Db
         catch (\Exception $oException)
         {
             Error::exception($oException);
+            throw $oException;
         }
 
         $sDataTypeClass = strtok(get_class($this), '\\') . '\\DataType\\' . $this->getGenerateDataTypeClassName();
@@ -1510,12 +1497,7 @@ class Db
         /** @var \MVC\DataType\DTDBWhere $oDTDBWhere */
         foreach ($aDTDBWhere as $oDTDBWhere)
         {
-            $iPdoParam = 0;
-            ('integer' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_INT : false;
-            ('string' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR : false;
-            ('object' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR: false;
-            ('boolean' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_BOOL : false;
-            ('null' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
+            $iPdoParam = \PDO::PARAM_STR;
 
             $oStmt->bindValue(
                 ':' . $oDTDBWhere->get_sKey(),
@@ -1573,7 +1555,7 @@ class Db
     }
 
     /**
-     * @param \MVC\DataType\DTDBSet[] $aDTKeyValue
+     * @param \MVC\DataType\DTDBSet[] $aDTDBSet
      * @param \MVC\DataType\DTDBWhere[] $aDTDBWhere
      * @return bool
      * @throws \ReflectionException
@@ -1655,7 +1637,7 @@ class Db
             ('string' === gettype($oDTDBSet->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR : false;
             ('object' === gettype($oDTDBSet->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR: false;
             ('boolean' === gettype($oDTDBSet->get_sValue())) ? $iPdoParam = \PDO::PARAM_BOOL : false;
-            ('null' === gettype($oDTDBSet->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
+            ('NULL' === gettype($oDTDBSet->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
 
             $oStmt->bindValue(
                 ':set_' . $oDTDBSet->get_sKey() . $iKey,
@@ -1664,7 +1646,7 @@ class Db
             );
         }
 
-        /** @var \MVC\DataType\DTDBSet $oDTDBSet */
+        /** @var \MVC\DataType\DTDBWhere $oDTDBWhere */
         foreach ($aDTDBWhere as $iKey => $oDTDBWhere)
         {
             // convert `IN` into series of `OR` commands
@@ -1673,12 +1655,7 @@ class Db
                 continue;
             }
 
-            $iPdoParam = 0;
-            ('integer' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_INT : false;
-            ('string' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR : false;
-            ('object' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR: false;
-            ('boolean' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_BOOL : false;
-            ('null' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
+            $iPdoParam = \PDO::PARAM_STR;
 
             $oStmt->bindValue(
                 ':where_' . $oDTDBWhere->get_sKey() . $iKey,
@@ -1727,7 +1704,7 @@ class Db
         $aDTDBWhere[] = DTDBWhere::create()
             ->set_sKey(TableDataType::getPropertyName_id())
             ->set_sRelation('=')
-            ->set_sValue($oTableDataType->get_id());
+            ->set_sValue((string) $oTableDataType->get_id());
 
         $bUpdate = $this->update(
             $aDTDBSet,
@@ -1762,7 +1739,7 @@ class Db
         $aDTDBWhere = array(
             DTDBWhere::create()
                 ->set_sKey($oTableDataType::getPropertyName_id())
-                ->set_sValue($oTableDataType->get_id()),
+                ->set_sValue((string) $oTableDataType->get_id()),
         );
 
         $bDelete = $this->delete($aDTDBWhere);
@@ -1841,7 +1818,6 @@ class Db
         if (true === $bReturnDatatypeArray)
         {
             $sDataTypeClass = strtok(get_class($this), '\\') . '\\DataType\\' . $this->getGenerateDataTypeClassName();
-            (false === $mResult) ? $mResult = array() : false;
             $mResult = array_map(
                 function($aData) use ($sDataTypeClass){
                     return $sDataTypeClass::create($aData);
@@ -1893,12 +1869,7 @@ class Db
         /** @var \MVC\DataType\DTDBWhere $oDTDBWhere */
         foreach ($aDTDBWhere as $iKey => $oDTDBWhere)
         {
-            $iPdoParam = 0;
-            ('integer' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_INT : false;
-            ('string' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR : false;
-            ('object' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_STR: false;
-            ('boolean' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_BOOL : false;
-            ('null' === gettype($oDTDBWhere->get_sValue())) ? $iPdoParam = \PDO::PARAM_NULL : false;
+            $iPdoParam = \PDO::PARAM_STR;
 
             $oStmt->bindValue(
                 ':' . $oDTDBWhere->get_sKey() . $iKey,

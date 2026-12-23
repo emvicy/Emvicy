@@ -93,8 +93,8 @@ function pr($mData, string $sSeparator = "\n")
     else
     {
         echo ('cli' === php_sapi_name())
-            ? print_r($mData) . "\n"
-            : '<pre>' . print_r($mData) . '</pre><hr>';
+            ? print_r($mData, true) . "\n"
+            : '<pre>' . print_r($mData, true) . '</pre><hr>';
     }
 }
 
@@ -165,9 +165,9 @@ function mvcConfigLoader(array $aConfig = array())
         exit(1);
     }
 
-    $aConfig['MVC_MODULE_SECONDARY'] = array_diff(array_filter(array_map(function ($sValue) use ($aConfig){
+    $aConfig['MVC_MODULE_SECONDARY'] = array_diff(array_filter(array_map(function (string $sValue) use ($aConfig): string {
         return str_replace($aConfig['MVC_MODULES_DIR'] . '/', '', $sValue);
-    }, glob($aConfig['MVC_MODULES_DIR'] . '/*', GLOB_ONLYDIR)), 'trim'), $aConfig['MVC_MODULE_PRIMARY']);
+    }, glob($aConfig['MVC_MODULES_DIR'] . '/*', GLOB_ONLYDIR) ?: []), function (string $sValue): bool { return (bool) trim($sValue); }), $aConfig['MVC_MODULE_PRIMARY']);
 
     $aConfig['MVC_MODULE_SET'] = array(
         'SECONDARY' => $aConfig['MVC_MODULE_SECONDARY'],    # handle 'SECONDARY' first
@@ -349,7 +349,7 @@ function PSCsanitizeKeys(&$aArray, $sQueryString)
  * leaves key names preserved
  * @param $querystr
  * @param $arr
- * @return array|null
+ * @return array
  */
 function parse_str_clean($querystr, &$arr): array
 {

@@ -23,7 +23,7 @@ class Session
 
     /**
      * Options
-     * @var array
+     * @var array<mixed>
      */
     protected array $_aOption = array();
 

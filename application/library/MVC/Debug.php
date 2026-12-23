@@ -326,7 +326,7 @@ class Debug
             $sTokenLeft = (true === $bShortArraySyntax) ? '[' : 'array(';
             $sTokenRight = (true === $bShortArraySyntax) ? ']' : ')';
             $aData = preg_replace(["/\s*array\s\($/", "/\)(,)?$/", "/\s=>\s$/"], [
-                null,
+                '',
                 $sTokenRight . '$1',
                 ' => ' . $sTokenLeft,
             ], $aData);
@@ -359,7 +359,7 @@ class Debug
             ? Session::is('Emvicy')
                 ->get('startDateTime')
             : new \DateTime (date('Y-m-d H:i:s.' . $sMicrotime));
-        $fEnd = round((date_format ($oDateTime, "s.u") - date_format (($oStart ?? null), "s.u")), 3);
+        $fEnd = round((date_format ($oDateTime, "s.u") - date_format ($oStart, "s.u")), 3);
 
         return $fEnd;
     }

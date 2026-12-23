@@ -12,6 +12,13 @@
  */
 function smarty_modifier_filesize(string $sByte, int $iDecimals = 2) : string
 {
+    if (!is_numeric($sByte))
+    {
+        \MVC\Error::notice('Byte value is not numeric: ' . $sByte);
+
+        return $sByte;
+    }
+
     $sKey = 'BKMGTP';
     $iFactor = (int) floor((strlen($sByte) - 1) / 3);
     return sprintf(

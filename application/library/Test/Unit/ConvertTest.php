@@ -18,12 +18,18 @@ class ConvertTest extends TestCase
     public function testObjectToArrayNormalizesPropertyNamesAndAppliesCustomPatternRecursively(): void
     {
         $object = new class {
-            protected $hidden = 'protected';
-            private $secret = 'private';
+            protected string $hidden = 'protected';
+            private string $secret = 'private';
+
+            public function getSecret(): string
+            {
+                return $this->secret;
+            }
         };
         $converted = Convert::objectToArray($object);
         self::assertSame('protected', $converted['hidden']);
-        self::assertContains('private', $converted);
+        self::assertSame('private', $object->getSecret());
+        self::assertContains($object->getSecret(), $converted);
         self::assertSame(['ab' => ['cd' => 1]], Convert::objectToArray(['a-b' => ['c-d' => 1]], '/-/'));
         self::assertSame(['name' => 1, '*' => 2], Convert::objectToArray([' * name ' => 1, '*' => 2]));
     }

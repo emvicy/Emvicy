@@ -222,9 +222,9 @@ class DataType
             : md5(base64_encode(Convert::serialize($oDTDataTypeGeneratorConfig)))
         ;
         $sCacheKey = preg_replace('/[^a-zA-Z0-9\.]+/', '_', trim(__CLASS__) . '.' . $sMd5);
-        $bUnlinkDir = ('' !== $oDTDataTypeGeneratorConfig->get_unlinkDir())
-            ? (bool) $oDTDataTypeGeneratorConfig->get_unlinkDir()
-            : false;
+        // Both reads dispatch an event; preserve the original two-read behavior.
+        $oDTDataTypeGeneratorConfig->get_unlinkDir();
+        $bUnlinkDir = $oDTDataTypeGeneratorConfig->get_unlinkDir();
 
         if ($sCacheKey != Cache::getCache($sCacheKey))
         {
@@ -280,100 +280,6 @@ class DataType
         {
             return null;
         }
-
-        return $this;
-    }
-
-    /**
-     * @param string $sClassname
-     * @return $this|null
-     */
-    private function setClassName(string $sClassname = '')
-    {
-        if (empty($sClassname))
-        {
-            return null;
-        }
-
-        $this->sClassName = ucwords($sClassname);
-        $this->sClassFileName = $this->sClassName . '.php';
-
-        return $this;
-    }
-
-    /**
-     * @param string $sClassFileName
-     * @return $this|null
-     */
-    private function setClassFileName(string $sClassFileName = '')
-    {
-        if (empty($sClassFileName))
-        {
-            return null;
-        }
-
-        $this->sClassFileName = $sClassFileName;
-
-        return $this;
-    }
-
-    /**
-     * @param string $sClassNameSpace
-     * @return $this|null
-     */
-    private function setClassNameSpace(string $sClassNameSpace = '')
-    {
-        if (empty($sClassNameSpace))
-        {
-            return null;
-        }
-
-        $this->sClassNamespace = $sClassNameSpace;
-
-        return $this;
-    }
-
-    /**
-     * @param string $sClassExtends
-     * @return $this|null
-     */
-    private function setClassExtends(string $sClassExtends = '')
-    {
-        if (empty($sClassExtends))
-        {
-            return null;
-        }
-
-        $this->sClassExtends = $sClassExtends;
-
-        return $this;
-    }
-
-    /**
-     * @param string $sPropertyName
-     * @param string $sVarType
-     * @param null   $mValue
-     * @param string $sVisibility
-     * @return $this|null
-     */
-    private function setProperty(string $sPropertyName = '', string $sVarType = 'string', $mValue = null, string $sVisibility = 'protected')
-    {
-        if (0 == strlen($sPropertyName) || 0 == strlen($sVarType))
-        {
-            return null;
-        }
-
-        $aTmp = array();
-        $aTmp['key'] = $sPropertyName;
-        $aTmp['var'] = $sVarType;
-        (null !== $mValue)
-            ? $aTmp['value'] = $mValue
-            : false;
-        (false === empty($sVisibility))
-            ? $aTmp['visibility'] = $sVisibility
-            : false;
-
-        $this->aProperty[] = $aTmp;
 
         return $this;
     }
@@ -643,7 +549,7 @@ class DataType
             // regular Types
             if (in_array($oProperty->get_var(), $this->aType))
             {
-                if (is_null($oProperty->get_value()) || 'null' === $oProperty->get_value() || true === $oProperty->get_nullable())
+                if (is_null($this->getPropertyValue($oProperty)) || 'null' === $this->getPropertyValue($oProperty) || true === $oProperty->get_nullable())
                 {
                     $sContent.= 'null;'. "\n";
                 }
@@ -658,7 +564,7 @@ class DataType
 
                     if ('int' == substr(strtolower($oProperty->get_var()), 0, 3))
                     {
-                        $sContent.= (is_null($oProperty->get_value()) || 'null' === $oProperty->get_value())
+                        $sContent.= (is_null($this->getPropertyValue($oProperty)) || 'null' === $this->getPropertyValue($oProperty))
                             ? 'null;' . "\n"
                             : (int) $oProperty->get_value() . ';' . "\n";
                     }
@@ -679,14 +585,14 @@ class DataType
 
                     if ('float' == strtolower($oProperty->get_var()))
                     {
-                        $sContent.= (true === is_null($oProperty->get_value()))
+                        $sContent.= (true === is_null($this->getPropertyValue($oProperty)))
                             ? "0;\n"
                             : $oProperty->get_value() . ";\n";
                     }
 
                     if ('double' == strtolower($oProperty->get_var()))
                     {
-                        $sContent.= (true === is_null($oProperty->get_value()))
+                        $sContent.= (true === is_null($this->getPropertyValue($oProperty)))
                             ? "0;\n"
                             : $oProperty->get_value() . ";\n";
                     }
@@ -726,6 +632,18 @@ class DataType
         $sContent.= "\n\t}\n\n";
 
         return $sContent;
+    }
+
+    /**
+     * The getter dispatches an event and can return a different value on each call.
+     *
+     * @param DTProperty $oProperty
+     * @return mixed
+     * @phpstan-impure
+     */
+    private function getPropertyValue(DTProperty $oProperty)
+    {
+        return $oProperty->get_value();
     }
 
     /**

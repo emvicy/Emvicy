@@ -12,7 +12,7 @@
  *      ['b)', '0%', '2%', '20%', '20%', '20%', '219', '95'],
  *      ['c)', '10%', '5%', '3%', '20%', '20%', '19', '115'],
  * )
- * @param $aTableData
+ * @param iterable<iterable<mixed>> $aTableData
  * @return string
  */
 function smarty_modifier_markdowntable($aTableData = array())

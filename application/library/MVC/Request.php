@@ -260,7 +260,7 @@ class Request
 
     /**
      * @param string $sKey
-     * @return array|string
+     * @return array<mixed>|string
      * @throws \ReflectionException
      */
     private static function getThePathParam(string $sKey = '') : array|string
@@ -281,18 +281,11 @@ class Request
     }
 
     /**
-     * @return array
+     * @return array<string, string>
      */
     private static function getTheHeaderArray() : array
     {
-        $aHeader = getallheaders();
-
-        if (false === $aHeader)
-        {
-            return array();
-        }
-
-        return $aHeader;
+        return getallheaders();
     }
 
     /**

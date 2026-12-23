@@ -1,13 +1,11 @@
-
 parameters:
-
-    # Analyse-Level (0-10)
-    level: 0
-
+    # Analyse-Level (0 soft - 10 hard)
+    level: 5
     # Zu analysierendes Verzeichnis
     paths:
         - application
-
+        - config
+        - public
     # Verzeichnisse ausschließen
     excludePaths:
         analyse:
@@ -16,10 +14,30 @@ parameters:
             - application/*/*/*/vendor
             - application/*/*/*/*/vendor
             - application/vendor
+            - application/cache
+            - application/log
+            - application/pid
+            - application/session
+            - application/templates_c
+            # shrinks
             - application/library/MVC/_Config.php
             - application/library/MVC/_Strings.php
             - application/library/MVC/DB/Model/_Db.php
             - application/library/MVC/Generator/_DataType.php
+            # false positives
+            - application/library/Test/Unit/AttrTest.php
+            - application/library/MVC/DataType/DTProperty.php
+            - application/library/MVC/DataType/DTContainer.php
+            - application/library/MVC/DataType/DTArrayObject.php
+
+            - application/library/MVC/DataType/DTClass.php
+            - application/library/MVC/DataType/DTConfig.php
+            - application/library/MVC/DataType/DTConstant.php
+
+            - application/library/MVC/DB/DataType/DB/Field.php
+            - application/library/MVC/DataType/DTEventContext.php
+            - application/library/MVC/DataType/DTRequestOut.php
+            - application/library/MVC/DataType/*
 
     # Cache-Verzeichnis
     tmpDir: /tmp/phpstan

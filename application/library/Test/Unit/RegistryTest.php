@@ -7,6 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class RegistryTest extends TestCase
 {
+    /** @var array<mixed> */
     private array $storage;
 
     protected function setUp(): void

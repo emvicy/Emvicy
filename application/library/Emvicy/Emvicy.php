@@ -9,7 +9,6 @@ use MVC\Convert;
 use MVC\DataType\DTRoute;
 use MVC\Debug;
 use MVC\Dir;
-use MVC\Env;
 use MVC\Event;
 use MVC\File;
 use MVC\Generator\DataType;
@@ -1114,13 +1113,13 @@ class Emvicy
     {
         if (true === empty($sLogId))
         {
-            $sLogId = (false === empty(($_GET['id'] ?? null)))? ($_GET['id'] ?? null) : Config::get_MVC_UNIQUE_ID();
+            $sLogId = (false === empty(($_GET['id'] ?? null)))? $_GET['id'] : Config::get_MVC_UNIQUE_ID();
         }
 
         if (true === empty($bNewline))
         {
             $bNewline = (false === empty(($_GET['nl'] ?? null)))
-                ? (bool) ($_GET['nl'] ?? null)
+                ? (bool) $_GET['nl']
                 : false
             ;
         }
@@ -1216,10 +1215,11 @@ class Emvicy
                 if (true === file_exists($sDataTypeConfigFile))
                 {
                     (false === isset($aConfig)) ? $aConfig = $GLOBALS['aConfig'] : false;
+                    unset($aDataType);
                     require $sDataTypeConfigFile;
                     (true === isset($aDataType)) ? $GLOBALS['aConfig']['MODULE'][$sModule]['DATATYPE'] = $aDataType : false;
 
-                    if (true === is_array($aDataType))
+                    if (true === is_array($aDataType ?? null))
                     {
                         echo '- generating Datatype Classes for module: `' . $sModule . '`, ';
                         echo 'directory: `' . ($aDataType['dir'] ?? null) . '` ... ';
@@ -1286,6 +1286,8 @@ class Emvicy
      */
     public static function routes(string $sOption = '', bool $bReturn = false)
     {
+        $sArg = '';
+
         if (false === empty($sOption))
         {
             $sArg = $sOption;
@@ -1324,7 +1326,7 @@ class Emvicy
 
             foreach ($aIndex as $sMethod => $aRoute)
             {
-                /** @var DTRoute $oDTRoute */
+                /** @var DTRoute|null $oDTRoute */
                 foreach ($aRoute as $sRoute => $oDTRoute)
                 {
                     // skip faulty ones

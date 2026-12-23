@@ -15,17 +15,11 @@ use MVC\Error;
 /**
  * @experimental
  */
-#[experimental]
 trait TraitAttribute
 {
     public function trait_getAttributeClass(?string $sClassName = null, ?int $iFlag = null, ?string $sScope = '')
     {
-        try {
-            $oReflectionClass = new \ReflectionClass($this::class);
-        } catch (\ReflectionException $oReflectionException) {
-            Error::exception($oReflectionException);
-            return $oReflectionException->getMessage();
-        }
+        $oReflectionClass = new \ReflectionClass($this::class);
 
         return Attr::getData($oReflectionClass, $sClassName, $iFlag, $sScope);
     }

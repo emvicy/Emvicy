@@ -15,7 +15,6 @@ use Adbar\Dot;
 
 /**
  * Arrays
- * @extends \Adbar\Dot
  * @see https://github.com/adbario/php-dot-notation
  */
 class ArrDot extends Dot

@@ -74,7 +74,7 @@ class Queue
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      * @throws \ReflectionException
      */
     public static function getAllKeys(): array

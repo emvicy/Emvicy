@@ -38,7 +38,7 @@ class Xml
      * converts an XML String in to an assoc array
      * @param string   $sXml
      * @param int|null $iKeyCase default=null (unchanged); use CASE_LOWER|CASE_UPPER
-     * @return array
+     * @return array<mixed>
      */
     public static function toArray(string $sXml = '', ?int $iKeyCase = null): array
     {

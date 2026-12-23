@@ -31,7 +31,7 @@ function smarty_modifier_centToEuro(mixed $iValue = 0, bool $bShowEuroSymbol = t
     // Euro value
     $iEuro = $aValue[0];
     // Cent value; Ensure that there are 2 decimal places.
-    $iCent = str_pad((count($aValue) >= 2 ? $aValue[1] : '00'), 2, 0);
+    $iCent = str_pad((count($aValue) >= 2 ? $aValue[1] : '00'), 2, '0');
 
     // recreate
     $sValue = $iEuro . ',' . $iCent;

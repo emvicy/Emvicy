@@ -89,11 +89,6 @@ class Strings
      */
     public static function isJson(string $sString = '') : bool
     {
-        if (false === is_string($sString))
-        {
-            return false;
-        }
-
         return json_validate($sString);
     }
 
@@ -201,10 +196,8 @@ class Strings
         {
             $aJson = array_filter(
                 $aJson,
-                function($sJson) {
-                    if (true === json_validate($sJson)) {
-                        return $sJson;
-                    }
+                function($sJson): bool {
+                    return json_validate($sJson);
                 }
             );
         }
@@ -564,10 +557,10 @@ class Strings
         $sMarkup = preg_replace_callback('~&lt;\?(.*?)\?&gt;~is', '\MVC\Strings::hlh_htmlphp', $sMarkup);
         $sMarkup = preg_replace_callback('~&lt;script(.*?)&gt;(.*?)&lt;/script&gt;~is', '\MVC\Strings::hlh_htmljs', $sMarkup);
         $sMarkup = preg_replace_callback('~&lt;!--(.*?)--&gt;~is', '\MVC\Strings::hlh_htmlcomm', $sMarkup);
-        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
+        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup);
         $sMarkup = preg_replace_callback('~&lt;([a-z!]{1}[a-z0-9]{0,})&nbsp;(.*?)&gt;~is', '\MVC\Strings::hlh_htmltag', $sMarkup);
-        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . HLH_TAG . '">$1</span>&gt;', $sMarkup);
-        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . HLH_ENT . '">&amp;$1;</span>', $sMarkup);
+        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup);
+        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . constant('HLH_ENT') . '">&amp;$1;</span>', $sMarkup);
         $sMarkup = nl2br($sMarkup);
 
         return '<' . $sTag . '>' . $sMarkup . '</' . $sTag . '>';
@@ -586,7 +579,7 @@ class Strings
         $aPhpCode = str_replace('&quot;', '&#34;', $aPhpCode);
         $aPhpCode = str_replace("'", '&#39;', $aPhpCode);
 
-        return '<span style="color:' . HLH_PHP . '">&#60;?' . $aPhpCode . '?&#62;</span>';
+        return '<span style="color:' . constant('HLH_PHP') . '">&#60;?' . $aPhpCode . '?&#62;</span>';
     }
 
     /**
@@ -600,7 +593,7 @@ class Strings
         $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
         $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
 
-        return '<span style="color:' . HLH_COMM . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
+        return '<span style="color:' . constant('HLH_COMM') . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
     }
 
     /**
@@ -611,7 +604,7 @@ class Strings
     {
         $sTagName = $aCode[1];
         $sTagFill = $aCode[2];
-        $sTmpTtag = '&lt;<span style="color:' . HLH_TAG . '">' . $sTagName . '</span>&nbsp;';
+        $sTmpTtag = '&lt;<span style="color:' . constant('HLH_TAG') . '">' . $sTagName . '</span>&nbsp;';
         $sTmpTtag .= preg_replace_callback('~([a-z-]+)&#61;([a-z0-9]{1,}|&quot;(.*?)&quot;|\'(.*?)\')~i', '\MVC\Strings::hlh_htmltagattr', $sTagFill);
         $sTmpTtag .= '&gt;';
 
@@ -627,7 +620,7 @@ class Strings
         $sAttrName = $aCode[1];
         $sAttrValue = $aCode[2];
 
-        return '<span style="color:' . HLH_ATTR . '">' . $sAttrName . '</span>&#61;<span style="color:' . HLH_ATTR_VAL . '">' . $sAttrValue . '</span>';
+        return '<span style="color:' . constant('HLH_ATTR') . '">' . $sAttrName . '</span>&#61;<span style="color:' . constant('HLH_ATTR_VAL') . '">' . $sAttrValue . '</span>';
     }
 
     /**
@@ -642,6 +635,6 @@ class Strings
         $sJsCode = str_replace('&gt;', '&#62;', $sJsCode);
         $sJsCode = str_replace('&amp;', '&#38;', $sJsCode);
 
-        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . HLH_JS . '">' . $sJsCode . '</span>&lt;/script&gt;';
+        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . constant('HLH_JS') . '">' . $sJsCode . '</span>&lt;/script&gt;';
     }
 }

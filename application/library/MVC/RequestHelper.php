@@ -12,7 +12,7 @@ class RequestHelper
     /**
      * @param string $sUrl
      * @param bool   $bReverse
-     * @return array
+     * @return list<string>
      * @example '/foo/bar/baz/'
      *          array(3) {[0]=> string(3) "foo" [1]=> string(3) "bar" [2]=> string(3) "baz"}
      */
@@ -32,7 +32,7 @@ class RequestHelper
             $aPath = array_reverse($aPath);
         }
 
-        /** @var array */
+        /** @var list<string> $aPath */
         return $aPath;
     }
 
@@ -55,9 +55,6 @@ class RequestHelper
         (array_key_exists('line', $aBacktrace[0]))
             ? $sLine = $aBacktrace[0]['line']
             : $sLine = '';
-        (array_key_exists('line', $aBacktrace))
-            ? $sLine = $aBacktrace['line']
-            : false;
 
         // standard
         Log::write(
@@ -118,7 +115,7 @@ class RequestHelper
      * parses e.g. a raw Response Header string and returns an assoc array
      * @param string $sHeader
      * @param bool   $bReturnArrayKeysLowerCase default=true
-     * @return array
+     * @return array<string, string>
      */
     public static function parseRawHeader(string $sHeader = '', bool $bReturnArrayKeysLowerCase = true) : array
     {

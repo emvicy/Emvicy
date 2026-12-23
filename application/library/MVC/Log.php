@@ -129,7 +129,7 @@ class Log
         if ($sLogfile === Config::get_MVC_LOG_FILE_POLICY() && false === Config::get_MVC_LOG_POLICY()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_PROCESS() && false === Config::get_MVC_LOG_PROCESS()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_QUEUE() && false === Config::get_MVC_LOG_QUEUE()) {return;}
-        if ($sLogfile === Config::get_MVC_LOG_FILE_CRON() && false === Config::get_MVC_LOG_FILE_CRON()) {return;}
+        if ($sLogfile === Config::get_MVC_LOG_FILE_CRON() && false === Config::get_MVC_LOG_CRON()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT() && false === Config::get_MVC_LOG_EVENT()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_EVENT_RUN() && false === Config::get_MVC_LOG_EVENT_RUN()) {return;}
         if ($sLogfile === Config::get_MVC_LOG_FILE_CACHE() && false === Config::get_MVC_LOG_CACHE()) {return;}

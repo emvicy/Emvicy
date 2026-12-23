@@ -1,5 +1,6 @@
 <?php
 
+/** @var array $aConfig Configuration supplied by the including scope. */
 $sVersionFile = $aConfig['MVC_BASE_PATH'] . '/.version';
 $sVersion = (true === file_exists($sVersionFile)) ?
 current(
@@ -10,7 +11,7 @@ current(
                 array_filter(
                     file($sVersionFile),
                     function ($mVar){return $mVar[0] != '#';})),
-            'strlen')
+            function (string $sValue): bool { return strlen($sValue) > 0; })
     )
 ) : '?';
 

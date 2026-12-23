@@ -1,15 +1,5 @@
 <?php
 
-namespace MVC\Http {
-    function installHttpHeaderBehaviorRecorder(): void
-    {
-        function header(string $header, bool $replace = true, int $response_code = 0): void
-        {
-            $GLOBALS['httpHeaderBehaviorRecorded'][] = [$header, $replace, $response_code];
-        }
-    }
-}
-
 namespace Test\Unit {
     use MVC\Enum\EnumHttpHeaderCacheControl;
     use MVC\Enum\EnumHttpHeaderRetryAfter;
@@ -17,15 +7,24 @@ namespace Test\Unit {
     use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
     use PHPUnit\Framework\TestCase;
 
+    /**
+     *
+     */
     #[RunTestsInSeparateProcesses]
     class HttpHeaderBehaviorTest extends TestCase
     {
+        /**
+         * @return void
+         */
         protected function setUp(): void
         {
-            \MVC\Http\installHttpHeaderBehaviorRecorder();
+            require_once __DIR__ . '/fixtures/HttpHeaderBehaviorRecorder.php';
             $GLOBALS['httpHeaderBehaviorRecorded'] = [];
         }
 
+        /**
+         * @return void
+         */
         public function testContentAndDownloadHeadersAreFluentAndEncoded(): void
         {
             $header = Header::init();
@@ -38,6 +37,9 @@ namespace Test\Unit {
             ], $GLOBALS['httpHeaderBehaviorRecorded']);
         }
 
+        /**
+         * @return void
+         */
         public function testCacheControlAcceptsSingleAndMultipleDirectives(): void
         {
             $header = Header::init();
@@ -51,6 +53,10 @@ namespace Test\Unit {
             ], $GLOBALS['httpHeaderBehaviorRecorded']);
         }
 
+        /**
+         * @return void
+         * @throws \ReflectionException
+         */
         public function testRedirectRefreshAndCookieOptions(): void
         {
             $header = Header::init();
@@ -66,6 +72,10 @@ namespace Test\Unit {
             ], $GLOBALS['httpHeaderBehaviorRecorded']);
         }
 
+        /**
+         * @return void
+         * @throws \ReflectionException
+         */
         public function testDatesAndSecurityPolicyAreFormatted(): void
         {
             $header = Header::init();

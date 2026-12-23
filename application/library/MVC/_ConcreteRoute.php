@@ -56,7 +56,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @param array  $aMethod
+     * @param array<string> $aMethod
      * @param string $sPath
      * @param string $sClassMethod
      * @param mixed  $mOptional
@@ -220,7 +220,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
 
     /**
      * @param bool $bWildcardsOnly
-     * @return array
+     * @return array<int|string>
      */
     public static function getIndices(bool $bWildcardsOnly = false) : array
     {
@@ -235,7 +235,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
         $aIndex = preg_grep("/\/\*/i", $aIndex);
         (false === $aIndex) ? $aIndex = array() : false;
 
-        /** @var array */
+        /** @var array<int|string> $aIndex */
         return $aIndex;
     }
 
@@ -244,7 +244,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
      *          returns [0 => '/403/', 1 => '/404/']
      * @param string $sKey
      * @param string $sValue
-     * @return array
+     * @return array<int|string>
      */
     public static function getRouteIndexArrayOnKey(string $sKey = 'query', string $sValue = '') : array
     {
@@ -347,7 +347,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
 
     /**
      * @param string $sPath
-     * @param array  $aIndex
+     * @param array<string> $aIndex
      * @return string
      * @throws \ReflectionException
      */
@@ -426,8 +426,8 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
             return Registry::get(__METHOD__);
         }
 
-        /** @var DTRoute $oDTRoute */
         $sIndex = current(self::getRouteIndexArrayOnKey('query', Config::get_MVC_ROUTING_FALLBACK()));
+        /** @var DTRoute $oDTRoute */
         $oDTRoute = (self::$aRoute[$sIndex] ?? DTRoute::create());
 
         // no route found
@@ -532,7 +532,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @param array $aPathParam
+     * @param array<mixed> $aPathParam
      * @return void
      * @throws \ReflectionException
      */
@@ -560,7 +560,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      */
     public static function get_aMethod()
     {
@@ -568,7 +568,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      */
     public static function get_aMethodRoute()
     {
@@ -576,7 +576,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @param array $aRoute
+     * @param array<DTRoute> $aRoute
      * @return void
      */
     public static function set_aRoute(array $aRoute = array())
@@ -585,7 +585,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @param array $aMethod
+     * @param array<mixed> $aMethod
      * @return void
      */
     public static function set_aMethod(array $aMethod = array())
@@ -594,7 +594,7 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     }
 
     /**
-     * @param array $aMethodRoute
+     * @param array<mixed> $aMethodRoute
      * @return void
      */
     public static function set_aMethodRoute(array $aMethodRoute = array())

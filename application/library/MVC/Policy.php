@@ -75,7 +75,7 @@ class Policy
 
         (false === is_array($mTarget)) ? $mTarget = array($mTarget) : false;
         $mTarget = array_filter(array_map(
-            function($sTarget){ if (is_callable($sTarget)) { return $sTarget; } },
+            function($sTarget){ if (is_callable($sTarget)) { return $sTarget; } return null; },
             $mTarget
         ));
 
@@ -215,7 +215,7 @@ class Policy
                     // policy fails
                     if (false === is_callable($sPolicy))
                     {
-                        Error::error('Policy is not callable: ' . $sPolicy);
+                        Error::error('Policy is not callable: ' . (is_string($sPolicy) ? $sPolicy : get_debug_type($sPolicy)));
 
                         continue;
                     }
@@ -223,7 +223,7 @@ class Policy
                     // execute policy
                     if (false === call_user_func($sPolicy))
                     {
-                        Error::error('Policy could not be executed: ' . $sPolicy);
+                        Error::error('Policy could not be executed: ' . (is_string($sPolicy) ? $sPolicy : get_debug_type($sPolicy)));
 
                         continue;
                     }

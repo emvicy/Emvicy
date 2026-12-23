@@ -10,8 +10,11 @@ use PHPUnit\Framework\TestCase;
 
 class EventTest extends TestCase
 {
+    /** @var array<mixed> */
     private array $storage;
+    /** @var array<mixed> */
     private array $events;
+    /** @var array<mixed> */
     private array $config;
 
     protected function setUp(): void

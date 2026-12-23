@@ -9,7 +9,9 @@ use PHPUnit\Framework\TestCase;
 
 class MvcCacheBehaviorTest extends TestCase
 {
+    /** @var array<mixed> */
     private array $storage;
+    /** @var array<mixed> */
     private array $events;
     private mixed $cacheConfig;
     private string $directory;

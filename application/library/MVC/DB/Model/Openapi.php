@@ -92,7 +92,7 @@ class Openapi
 
             foreach ($oDtTmp->getPropertyArray() as $sKey => $mValue)
             {
-                $sType = ('NULL' === gettype($mValue) && true === empty($mValue))
+                $sType = (null === $mValue)
                     ? preg_replace('/[^a-z]/', '', strtolower(($aFieldInfo[$sKey]['Type'] ?? '')))
                     : gettype($mValue)
                 ;
@@ -176,14 +176,14 @@ class Openapi
     }
 
     /**
-     * @param string $mType
+     * @param mixed $mType
      * @return bool
      */
     protected static function isNullable(mixed $mType = '')
     {
         $bNullable = false;
 
-        if (true === is_null($mType) || 'null' === strtolower($mType))
+        if (true === is_null($mType) || (true === is_string($mType) && 'null' === strtolower($mType)))
         {
             $bNullable = true;
         }

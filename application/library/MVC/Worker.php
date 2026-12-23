@@ -9,7 +9,7 @@ use MVC\DataType\DTDBWhereRelation;
 class Worker
 {
     /**
-     * @return array
+     * @return array<mixed>
      * @throws \ReflectionException
      */
     public static function getConfig() : array

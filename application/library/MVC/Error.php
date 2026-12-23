@@ -56,7 +56,10 @@ class Error
 	public static function init() : void
 	{
 		register_shutdown_function('\MVC\Error::fatal');
-		set_error_handler('\MVC\Error::errorHandler');
+		set_error_handler(function(int $iCode, string $sMessage, string $sFilename, int $iLineNr) : bool {
+			self::errorHandler($iCode, $sMessage, $sFilename, $iLineNr);
+			return true;
+		});
 		set_exception_handler('\MVC\Error::exception');
 
 		Event::bind ('mvc.error', function(DTArrayObject $oDTArrayObject) {
@@ -148,7 +151,6 @@ class Error
 		$sLogfile = Config::get_MVC_LOG_FILE_ERROR();
 		$sMsg = '';
 
-        /** @var \ErrorException $oErrorException */
         if (method_exists ($oErrorException, 'getSeverity'))
         {
             if (in_array ($oErrorException->getCode(), array (E_WARNING, E_CORE_WARNING, E_COMPILE_WARNING, E_USER_WARNING)))

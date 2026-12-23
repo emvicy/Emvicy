@@ -17,6 +17,11 @@ class Attr
      */
     public static function getData(\Reflector $oReflectionObject, ?string $sClassName = null, int $iFlag = 0, ?string $sScope = '')
     {
+        if (!method_exists($oReflectionObject, 'getAttributes'))
+        {
+            throw new \Error('Reflection object does not support attributes');
+        }
+
         $aReflectionAttribute = $oReflectionObject->getAttributes($sClassName, $iFlag);
         $aResult = array();
 
@@ -38,7 +43,6 @@ class Attr
 
         if (false === empty($sClassName))
         {
-            /** @var get_class($oReflectionAttribute->newInstance()) $oInstance */
             $oInstance = current($aResult);
 
             return $oInstance;

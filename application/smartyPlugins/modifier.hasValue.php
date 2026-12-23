@@ -3,7 +3,7 @@
 
 /**
  * checks whether there is value or not; Everything is a value, except `null` and empty string `''`
- * @param $mValue
+ * @param mixed $mValue
  * @return bool
  * @license   GNU GENERAL PUBLIC LICENSE Version 3. See application/doc/COPYING
  * @package   Emvicy

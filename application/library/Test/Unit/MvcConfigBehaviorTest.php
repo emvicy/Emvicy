@@ -8,7 +8,9 @@ use PHPUnit\Framework\TestCase;
 
 class MvcConfigBehaviorTest extends TestCase
 {
+    /** @var array<mixed> */
     private array $storage;
+    /** @var array<mixed> */
     private array $config;
 
     protected function setUp(): void

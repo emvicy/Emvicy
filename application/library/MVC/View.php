@@ -73,7 +73,7 @@ class View extends Smarty
         $this->iSmartyVersion = (int) preg_replace ('/[^0-9]+/', '', self::SMARTY_VERSION);
         $this->setCompileDir (Config::get_MVC_SMARTY_TEMPLATE_CACHE_DIR());
         $this->setCacheDir (Config::get_MVC_SMARTY_CACHE_DIR());
-        $this->caching = Config::get_MVC_SMARTY_CACHE_STATUS();
+        $this->caching = (int) Config::get_MVC_SMARTY_CACHE_STATUS();
         $aPlugInDir = array(Config::get_MVC_APPLICATION_PATH() . '/vendor/smarty/smarty/libs/plugins/');
         (!empty(Config::get_MVC_SMARTY_PLUGINS_DIR())) ? $aPlugInDir = array_merge ($aPlugInDir, Config::get_MVC_SMARTY_PLUGINS_DIR()) : false;
         $this->setPluginsDir ($aPlugInDir);
@@ -224,7 +224,7 @@ class View extends Smarty
     }
 
     /**
-     * @return array
+     * @return array<mixed>
      * @throws \ReflectionException
      */
     public static function getSmartyPlugInsDir() : array

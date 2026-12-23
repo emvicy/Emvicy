@@ -81,7 +81,7 @@ class Env
         $aEnvContent = array_values(
             array_filter(
                 array: file($sPathEnv),
-                callback: 'trim'
+                callback: fn(string $sLine) : bool => (bool) trim($sLine)
             )
         );
         $aEnvContent = array_filter(

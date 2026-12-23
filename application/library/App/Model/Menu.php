@@ -84,7 +84,6 @@ class Menu
      */
     public static function buildBootstrap5Menu($aMenu, bool $bIsSub = false, bool $bGetProptertiesFromRouteOnTag = false): string
     {
-        $sText = $a_Attribute = $a_Class = null;
         $sAttribute = (!$bIsSub)
             ? ' class="navbar-nav me-auto mb-2 mb-md-0"'
             : ' class="dropdown-menu shadow"';
@@ -92,6 +91,8 @@ class Menu
 
         foreach ($aMenu as $sId => $aProperty)
         {
+            $sUrl = $sId;
+            $sText = $a_Attribute = $a_Class = $mSub = null;
             /*
              * If only the simple notation in the menu config with TAGs is used, then resolve here: get Path and Title from Route
              */
@@ -126,14 +127,14 @@ class Menu
                 }
                 else
                 {
-                    $mSub = null;
-                    $$sKey = $mValue; # <= vars like $sText will be set dynamically here
+                    switch ($sKey)
+                    {
+                        case 'sUrl': $sUrl = $mValue ?? $sId; break;
+                        case 'sText': $sText = $mValue; break;
+                        case 'a_Class': $a_Class = $mValue; break;
+                        case 'a_Attribute': $a_Attribute = $mValue; break;
+                    }
                 }
-            }
-
-            if (!isset($sUrl))
-            {
-                $sUrl = $sId;
             }
 
             // controlling
@@ -142,18 +143,18 @@ class Menu
                 if (true === $bIsSub)
                 {
                     $sMenu .= "\n" . '<li data-isSubmenu="' .   (int) $bIsSub . '">' . "\n";
-                    $sMenu.= "\t" . '<a class="dropdown-item ' . ((true === isset($a_Class) && null !== $a_Class) ? $a_Class : '') . '" href="' . ((null === $mSub) ? $sUrl : '') . '" ' . ((true === isset($a_Attribute) && null !== $a_Attribute) ? $a_Attribute : '') . '>' . "\n";
+                    $sMenu.= "\t" . '<a class="dropdown-item ' . ($a_Class ?? '') . '" href="' . $sUrl . '" ' . ($a_Attribute ?? '') . '>' . "\n";
                 }
                 else
                 {
                     $sMenu .= "\n" . '<li class="nav-item" data-isSubmenu="' .   (int) $bIsSub . '">' . "\n";
-                    $sMenu.= "\t" . '<a class="nav-link ' . ((true === isset($a_Class) && null !== $a_Class) ? $a_Class : '') . '" aria-current="page" href="' . ((null === $mSub) ? $sUrl : '') . '" ' . ((true === isset($a_Attribute) && null !== $a_Attribute) ? $a_Attribute : '') . '>' . "\n";
+                    $sMenu.= "\t" . '<a class="nav-link ' . ($a_Class ?? '') . '" aria-current="page" href="' . $sUrl . '" ' . ($a_Attribute ?? '') . '>' . "\n";
                 }
             }
             else
             {
                 $sMenu .= "\n" . '<li class="nav-item dropdown" data-isDropDown="' .   (bool) $mSub . '" data-isSubmenu="' .   (int) $bIsSub . '">' . "\n";
-                $sMenu.= "\t" . '<a class="nav-link dropdown-toggle ' . ((true === isset($a_Class) && null !== $a_Class) ? $a_Class : '') . '" href="' . ((null === $mSub) ? $sUrl : '') . '" role="button" data-bs-toggle="dropdown" aria-expanded="false" ' . ((true === isset($a_Attribute) && null !== $a_Attribute) ? $a_Attribute : '') . '>' . "\n";
+                $sMenu.= "\t" . '<a class="nav-link dropdown-toggle ' . ($a_Class ?? '') . '" href="" role="button" data-bs-toggle="dropdown" aria-expanded="false" ' . ($a_Attribute ?? '') . '>' . "\n";
             }
 
             $sMenu.= "\t\t" . $sText . "\n";
@@ -161,7 +162,6 @@ class Menu
             $sMenu.= $mSub;
             $sMenu.= '</li>' . "\n";
 
-            unset($sUrl, $sText, $mSub, $a_Class, $a_Attribute);
         }
 
         return $sMenu . "</ul>" . "\n";

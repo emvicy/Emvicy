@@ -148,7 +148,7 @@ class Cache
             ('' !== $sToken) ? $sCmd.= ' | ' . self::$oDTCacheConfig->get_sBinGrep() . ' ' . escapeshellarg(addslashes($sToken)) : false;
             $mFind = trim((string) shell_exec($sCmd));
 
-            if (false === is_null($mFind) && false === empty($mFind))
+            if (false === empty($mFind))
             {
                 $aFile = explode("\n", $mFind);
                 $mRemove = false;

@@ -255,10 +255,10 @@ MODULES: {
     // identify primary module
     $aConfig['MVC_MODULE_PRIMARY'] = array_filter(
         array_map(
-            function ($sValue) use ($aConfig){
+            function (string $sValue) use ($aConfig): string {
                 return str_replace($aConfig['MVC_MODULE_PRIMARY_ESSENTIAL'], '', str_replace($aConfig['MVC_MODULES_DIR'] . '/', '', $sValue));
-            }, glob($aConfig['MVC_MODULES_DIR'] . '/*' . $aConfig['MVC_MODULE_PRIMARY_ESSENTIAL'])),
-        'trim'
+            }, glob($aConfig['MVC_MODULES_DIR'] . '/*' . $aConfig['MVC_MODULE_PRIMARY_ESSENTIAL']) ?: []),
+        function (string $sValue): bool { return (bool) trim($sValue); }
     );
     $aConfig['MVC_MODULE_PRIMARY_NAME'] = current($aConfig['MVC_MODULE_PRIMARY']);
     $aConfig['MVC_MODULE_PRIMARY_DIR'] = $aConfig['MVC_MODULES_DIR'] . '/' . $aConfig['MVC_MODULE_PRIMARY_NAME'];
