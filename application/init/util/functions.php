@@ -61,7 +61,7 @@ function ct()
 
 /**
  * displays the time passed from start until calling this method
- * @return float
+ * @return void
  * @throws \ReflectionException
  */
 function dct()
@@ -124,7 +124,7 @@ if (!function_exists('getallheaders'))
  * and stores them via putenv so that they will be accessible via getenv()
  * returns an array of environment key/values
  * @param string $sEnvFile
- * @return array|null
+ * @return array
  * @throws \ReflectionException
  */
 function mvcStoreEnv(string $sEnvFile = '')

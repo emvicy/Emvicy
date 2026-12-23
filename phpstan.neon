@@ -1,0 +1,21 @@
+
+parameters:
+
+    # Analyse-Level (0-10)
+    level: 0
+
+    # Zu analysierendes Verzeichnis
+    paths:
+        - application
+
+    # Verzeichnisse ausschließen
+    excludePaths:
+        analyse:
+            - application/*/vendor
+            - application/*/*/vendor
+            - application/*/*/*/vendor
+            - application/*/*/*/*/vendor
+            - application/vendor
+
+    # Cache-Verzeichnis
+    tmpDir: /tmp/phpstan
