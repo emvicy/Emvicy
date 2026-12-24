@@ -1243,29 +1243,28 @@ class Emvicy
      * @example php emvicy test:module modules/Foo/Test/
      *          php /var/www/html/application/vendor/bin/phpunit -c modules/Foo/Test/
      * @param string $sModule
-     * @param bool   $bReturnBool
+     * @param bool   $bReturnJson
      * @return void
      * @throws \ReflectionException
      */
-    public static function test(string $sModule = '', bool $bReturnBool = false): void
+    public static function test(string $sModule = '', bool $bReturnJson = false): void
     {
         array_shift($GLOBALS['argv']);
         $sArg = (true === empty($sModule)) ? implode(' ', $GLOBALS['argv']) : $sModule;
         $sCmd = Config::get_MVC_BIN_PHP_BINARY() . ' ' . Config::get_MVC_APPLICATION_PATH() . "/vendor/bin/phpunit" . ' ' . $sArg;
-        $sResult = self::shellExecute($sCmd, !$bReturnBool);
+        $sResult = self::shellExecute($sCmd, !$bReturnJson);
 
         $sLastLine = trim(array_first(array_reverse(explode("\n", $sResult))));
         // Remove ANSI escape sequences (colors, styles) from string
         $sLastLine = preg_replace('/\x1b\[[0-9;]*m/', '', $sLastLine);
         $bSuccess = str_starts_with(strtolower($sLastLine), 'ok');
 
-        if (true === $bReturnBool)
+        if (true === $bReturnJson)
         {
-            self::response($bSuccess, array('✅ All tests passed.'));
-        }
-        else
-        {
-            self::response($bSuccess, array('❌ Some tests failed.'));
+            (true === $bSuccess)
+                ? self::response(true, array('✅ All tests passed.'))
+                : self::response(false, array('❌ Some tests failed.'))
+            ;
         }
     }
 
