@@ -363,7 +363,6 @@ $oSymfonyComponentConsoleApplication
 
         return Command::SUCCESS;
     });
-
 $oSymfonyComponentConsoleApplication
     ->register('check:test:module')
     ->setAliases(['ctm'])
@@ -376,6 +375,22 @@ $oSymfonyComponentConsoleApplication
         Emvicy::test(
             $sXmlConfigPathAbs,
             in_array('json', $oInputInterface->getArguments())
+        );
+        return Command::SUCCESS;
+    });
+$oSymfonyComponentConsoleApplication
+    ->register('check:phpstan:module')
+    ->setAliases(['cpm'])
+    ->setDescription(C_CYAN . "php emvicy check:phpstan:module Foo [?level]" . C_RESET . ' => checks module `Foo` with phpstan. '
+                     . 'Add a check level (0…10) with an int value like ' . C_CYAN . '0' . C_RESET . '.')
+    ->addArgument('module', InputArgument::REQUIRED)
+    ->addArgument('level', InputArgument::OPTIONAL)
+    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        // clamp the value between 0 and 10
+        $iLevel = min(max(((int) $oInputInterface->getArgument('level') ?? 0), 0), 10);
+        Emvicy::phpstan(
+            $oInputInterface->getArgument('module'),
+            $iLevel
         );
         return Command::SUCCESS;
     });

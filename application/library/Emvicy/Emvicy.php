@@ -965,6 +965,30 @@ class Emvicy
 
     /**
      * @param string $sModule
+     * @param int    $iLevel
+     * @return void
+     * @throws \ReflectionException
+     */
+    public static function phpstan(string $sModule = '', int $iLevel = 0)
+    {
+        if (true === empty($sModule))
+        {
+            echo 'a Module Name is required' . "\n";
+            exit();
+        }
+        // clamp the value between 0 and 10
+        $iLevel = min(max(($iLevel ?? 0), 0), 10);
+        $xPhpstanAbs = Config::get_MVC_APPLICATION_PATH() . '/vendor/bin/phpstan';
+        $sModulePathAbs = Config::get_MVC_MODULES_DIR() . '/' . $sModule;
+        $sNeon = $sModulePathAbs . '/etc/config/' . $sModule . '/config/phpstan.neon';
+        $sCmd = $xPhpstanAbs . ' analyze ';
+        (file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
+        $sCmd.= ' --level=' . $iLevel . ' ' . $sModulePathAbs;
+        self::shellExecute($sCmd, true);
+    }
+
+    /**
+     * @param string $sModule
      * @param bool   $bVerbose
      * @param bool   $bVendor
      * @return void
