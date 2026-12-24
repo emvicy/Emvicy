@@ -1,0 +1,13 @@
+parameters:
+    level: 0
+    paths:
+        - ../../../../Controller
+        - ../../../../DataType
+        - ../../../../Model
+        - ../../../../Policy
+        - ../../../../Test
+        - ../../../../View
+    excludePaths:
+        analyse:
+            - ../vendor
+    tmpDir: /tmp/phpstan

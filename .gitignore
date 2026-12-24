@@ -21,7 +21,9 @@ lint.sh
 ._datatype.php
 .phpstorm.meta.php
 .mvc-websocket-run*
-phpstan.neon
+
+./phpstan.neon
+
 phpstan.txt
 env
 application/.composer
