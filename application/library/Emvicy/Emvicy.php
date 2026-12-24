@@ -1240,31 +1240,23 @@ class Emvicy
     }
 
     /**
-     * @example php emvicy test:module modules/Foo/Test/
-     *          php /var/www/html/application/vendor/bin/phpunit -c modules/Foo/Test/
-     * @param string $sModule
+     * @example php emvicy test:emvicy
+     *          php emvicy test:module Foo
+     * @param string $sXmlConfigPathAbs
      * @param bool   $bReturnJson
      * @return void
      * @throws \ReflectionException
      */
-    public static function test(string $sModule = '', bool $bReturnJson = false): void
+    public static function test(string $sXmlConfigPathAbs = '', bool $bReturnJson = false): void
     {
-        array_shift($GLOBALS['argv']);
-        $sArg = (true === empty($sModule)) ? implode(' ', $GLOBALS['argv']) : $sModule;
-        $sCmd = Config::get_MVC_BIN_PHP_BINARY() . ' ' . Config::get_MVC_APPLICATION_PATH() . "/vendor/bin/phpunit" . ' ' . $sArg;
+        $sCmd = Config::get_MVC_BIN_PHP_BINARY() . ' ' . Config::get_MVC_APPLICATION_PATH() . '/vendor/bin/phpunit';
+        (true === $bReturnJson) && $sCmd.= ' --json';
+        $sCmd.= ' -c ' . $sXmlConfigPathAbs;
         $sResult = self::shellExecute($sCmd, !$bReturnJson);
-
-        $sLastLine = trim(array_first(array_reverse(explode("\n", $sResult))));
-        // Remove ANSI escape sequences (colors, styles) from string
-        $sLastLine = preg_replace('/\x1b\[[0-9;]*m/', '', $sLastLine);
-        $bSuccess = str_starts_with(strtolower($sLastLine), 'ok');
 
         if (true === $bReturnJson)
         {
-            (true === $bSuccess)
-                ? self::response(true, array('✅ All tests passed.'))
-                : self::response(false, array('❌ Some tests failed.'))
-            ;
+            echo $sResult;
         }
     }
 

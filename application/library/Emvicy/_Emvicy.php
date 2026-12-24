@@ -361,8 +361,9 @@ $oSymfonyComponentConsoleApplication
                      . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' {"bSuccess":bool,"aMessage":[]}}.')
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        $sXmlConfigPathAbs = Config::get_MVC_BASE_PATH() . '/application/library/Test/phpunit.xml';
         Emvicy::test(
-            '-c application/library/Test/phpunit.xml',
+            $sXmlConfigPathAbs,
             in_array('json', $oInputInterface->getArguments())
         );
 
@@ -377,8 +378,9 @@ $oSymfonyComponentConsoleApplication
     ->addArgument('module', InputArgument::REQUIRED)
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        $sXmlConfigPathAbs = Config::get_MVC_BASE_PATH() . '/modules/' . $oInputInterface->getArgument('module') . '/Test/phpunit.xml';
         Emvicy::test(
-            '-c modules/' . $oInputInterface->getArgument('module') . '/Test/phpunit.xml',
+            $sXmlConfigPathAbs,
             in_array('json', $oInputInterface->getArguments())
         );
         return Command::SUCCESS;
