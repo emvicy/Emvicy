@@ -35,6 +35,8 @@ class Emvicy
             nl();
         }
 
+        // Remove potential ANSI escape sequences
+        $sCmd = preg_replace('/\x1b\[[0-9;]*m/', '', $sCmd);
         $sResult = trim((string) shell_exec($sCmd));
 
         if (true === $bEcho)
@@ -1056,16 +1058,21 @@ class Emvicy
         $sNoBlocking = (true === $bNoBlocking) ? ' --no-blocking ' : '';
         $xGit = which('git');
 
+        hr();echo "# Update";nl(2);
+
         UPDATE_FRAMEWORK: {
 
             if (false === empty($xGit))
             {
+                echo "Emvicy " . getenv('Emvicy');nl();
                 $sCmd = $xGit . ' pull';
-                self::shellExecute($sCmd, true);
+                $sResult = self::shellExecute($sCmd, false);
+                echo $sResult;
             }
 
-            $sCmd = 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update ' . $sNoBlocking . ';';
-            self::shellExecute($sCmd, true);
+            $sCmd = C_YELLOW . 'cd ' . Config::get_MVC_APPLICATION_PATH() . '; ' . PHP_BINARY . ' composer.phar update -q ' . $sNoBlocking . ';' . C_RESET;
+            $sResult = self::shellExecute($sCmd, false);
+            echo $sResult;nl();
         }
 
         UPDATE_MODULES_VENDOR_LIBS: {
@@ -1074,22 +1081,37 @@ class Emvicy
 
             foreach ($aModule as $sModule)
             {
+                nl();echo 'Module: ' . $sModule;nl();
                 $sModuleConfigPathAbs = $GLOBALS['aConfig']['MVC_MODULES_DIR'] . '/' . $sModule . '/etc/config/' . $sModule;
                 $sComposerJson = $sModuleConfigPathAbs . '/composer.json';
 
                 if (false === empty($xGit))
                 {
-                    $sCmd = 'cd ' . $GLOBALS['aConfig']['MVC_MODULES_DIR'] . '/' . $sModule . '; ' . $xGit . ' pull';
-                    self::shellExecute($sCmd, true);
+                    $sCmd = 'cd ' . $GLOBALS['aConfig']['MVC_MODULES_DIR'] . '/' . $sModule . '; ' . $xGit . ' pull;';
+                    $sResult = self::shellExecute($sCmd, false);
+
+                    if (false === empty($sResult))
+                    {
+                        echo $sResult;
+                        nl();
+                    }
                 }
 
                 if (true === file_exists($sComposerJson))
                 {
-                    $sCmd = 'cd ' . $sModuleConfigPathAbs . '; ' . PHP_BINARY . ' ' . Config::get_MVC_APPLICATION_PATH() . '/composer.phar update ' . $sNoBlocking . ';';
-                    self::shellExecute($sCmd, true);
+                    $sCmd = 'cd ' . $sModuleConfigPathAbs . '; ' . PHP_BINARY . ' ' . Config::get_MVC_APPLICATION_PATH() . '/composer.phar update -q ' . $sNoBlocking . ';';
+                    $sResult = self::shellExecute($sCmd, false);
+
+                    if (false === empty($sResult))
+                    {
+                        echo $sResult;
+                        nl();
+                    }
                 }
             }
         }
+
+        nl(2);
     }
 
     /**
@@ -1129,16 +1151,6 @@ class Emvicy
         nl();
         echo $sLog;
         nl(2);
-    }
-
-    /**
-     * @return void
-     * @throws \ReflectionException
-     */
-    public static function version(): void
-    {
-        echo Config::get_MVC_VERSION();
-        nl();
     }
 
     /**
