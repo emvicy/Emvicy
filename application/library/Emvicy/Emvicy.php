@@ -1082,7 +1082,7 @@ class Emvicy
         $sNoBlocking = (true === $bNoBlocking) ? ' --no-blocking ' : '';
         $xGit = which('git');
 
-        hr();echo "# Update";nl(2);
+        echo C_YELLOW . "\n## Update\n" . C_RESET . "\n";
 
         UPDATE_FRAMEWORK: {
 
