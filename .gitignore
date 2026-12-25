@@ -22,7 +22,7 @@ lint.sh
 .phpstorm.meta.php
 .mvc-websocket-run*
 
-./phpstan.neon
+phpstan.neon
 phpstan.txt
 
 env
