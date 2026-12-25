@@ -399,7 +399,8 @@ class Emvicy
         ksort($aPolicy);
 
         echo C_YELLOW . "\n## Policy\n" . C_RESET . "\n";
-        echo C_CYAN . "config: " . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . C_RESET . "\n\n";
+        echo C_CYAN . "config:\n- " . Config::get_MVC_MODULE_PRIMARY_ETC_DIR() . C_RESET . "\n";
+        echo C_CYAN . "- " . Config::get_MVC_MODULE_PRIMARY_POLICY_DIR() . C_RESET . "\n\n";
 
         echo str_pad('| No', 6, ' ')
              . str_pad('| Class ', 50, ' ')
@@ -1218,6 +1219,7 @@ class Emvicy
                 $aModuleSet = array_reverse($aModuleSet);
 
                 echo C_YELLOW . "\n## Module\n" . C_RESET . "\n";
+                echo C_CYAN . "directory: " . Config::get_MVC_MODULES_DIR() . C_RESET . "\n\n";
 
                 echo str_pad('| No', 6, ' ')
                      . str_pad('| PRIMARY ', 50, ' ')
