@@ -285,7 +285,6 @@ function hr(string $sString = '-', int $iLength = 80, $sColor = "\033[0m")
 {
     nl();
     echo $sColor . str_repeat($sString, $iLength) . "\033[0m";
-    nl();
 }
 
 //-----------------------

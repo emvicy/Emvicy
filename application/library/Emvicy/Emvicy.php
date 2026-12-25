@@ -162,10 +162,9 @@ class Emvicy
         $aCron = (Config::MODULE()['cron'] ?? array());
         ksort($aCron);
 
-        echo "\n# Cron List\n";
-        echo '# config: ' . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . "/\n";
+        echo C_YELLOW . "\n## Cron\n" . C_RESET . "\n";
+        echo C_CYAN . "config: " . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . C_RESET . "\n\n";
 
-        echo "\n\n";
         echo str_pad('| No', 6, ' ')
              . str_pad('| Route', 120, ' ')
              . '|'
@@ -202,9 +201,9 @@ class Emvicy
         $aQueue = (Config::MODULE()['queue'] ?? array());
         ksort($aQueue);
 
-        echo "\n# Queue List\n";
-        echo '# config: ' . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . "\n";
-        echo "\n\n";
+        echo C_YELLOW . "\n## Queue\n" . C_RESET . "\n";
+        echo C_CYAN . "config: " . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . C_RESET . "\n\n";
+
         echo str_pad('| No', 6, ' ')
              . str_pad('| Job / Queue key ', 50, ' ')
              . str_pad('| Worker', 80, ' ')
@@ -399,9 +398,9 @@ class Emvicy
         $aPolicy = Policy::getRules();
         ksort($aPolicy);
 
-        echo "\n# Policy List\n";
-        echo '# config: ' . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . "\n";
-        echo "\n\n";
+        echo C_YELLOW . "\n## Policy\n" . C_RESET . "\n";
+        echo C_CYAN . "config: " . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . C_RESET . "\n\n";
+
         echo str_pad('| No', 6, ' ')
              . str_pad('| Class ', 50, ' ')
              . str_pad('| Method ', 30, ' ')
@@ -977,12 +976,13 @@ class Emvicy
             exit();
         }
         // clamp the value between 0 and 10
-        $iLevel = min(max(($iLevel ?? 0), 0), 10);
+        $iLevel = min(max($iLevel, 0), 10);
         $xPhpstanAbs = Config::get_MVC_APPLICATION_PATH() . '/vendor/bin/phpstan';
         $sModulePathAbs = Config::get_MVC_MODULES_DIR() . '/' . $sModule;
         $sNeon = $sModulePathAbs . '/etc/config/' . $sModule . '/config/phpstan.neon';
+
         $sCmd = $xPhpstanAbs . ' analyze ';
-        (file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
+        (true === file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
         $sCmd.= ' --level=' . $iLevel . ' ' . $sModulePathAbs;
         self::shellExecute($sCmd, true);
     }
@@ -1178,15 +1178,6 @@ class Emvicy
     }
 
     /**
-     * @return void
-     * @throws \ReflectionException
-     */
-    public static function v(): void
-    {
-        self::version();
-    }
-
-    /**
      * @param bool $bReturn
      * @return void
      */
@@ -1197,18 +1188,81 @@ class Emvicy
 
     /**
      * @param bool $bReturn
-     * @return array|mixed|void
+     * @param bool $bJson
+     * @return array|false|mixed|string|void
+     * @throws \DOMException
      */
-    public static function modules(bool $bReturn = false)
+    public static function modules(bool $bReturn = false, bool $bJson = false)
     {
         $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
 
         if (true === $bReturn)
         {
-            return $aModuleSet;
+            if (true === $bJson)
+            {
+                return json_encode($aModuleSet);
+            }
+            else
+            {
+                return $aModuleSet;
+            }
         }
+        else
+        {
+            if (true === $bJson)
+            {
+                echo json_encode($aModuleSet) . "\n\n";
+            }
+            else
+            {
+                $aModuleSet = array_reverse($aModuleSet);
 
-        echo json_encode($aModuleSet) . "\n\n";
+                echo C_YELLOW . "\n## Module\n" . C_RESET . "\n";
+
+                echo str_pad('| No', 6, ' ')
+                     . str_pad('| PRIMARY ', 50, ' ')
+                     . str_pad('| SECONDARY ', 50, ' ')
+                     . '|'
+                     . "\n"
+                ;
+                echo str_pad('|', 6, '-')
+                     . str_pad('|', 50, '-')
+                     . str_pad('|', 50, '-')
+                     . '|'
+                     . "\n"
+                ;
+                $iCnt = 1;
+
+                foreach ($aModuleSet as $sType => $aValue)
+                {
+                    if ('primary' === strtolower($sType))
+                    {
+                        echo str_pad('| ' . $iCnt, 6, ' ')
+                             . str_pad('| ' . Strings::cutOff(array_first($aValue), 44), 50, ' ')
+                             . str_pad('|', 50, ' ')
+                             . '|'
+                             . "\n"
+                        ;
+                        $iCnt++;
+                    }
+                    else
+                    {
+                        foreach ($aValue as $sModule)
+                        {
+                            echo str_pad('| ' . $iCnt, 6, ' ')
+                                 . str_pad('|', 50, ' ')
+                                 . str_pad('| ' . Strings::cutOff($sModule, 44), 50, ' ')
+                                 . '|'
+                                 . "\n"
+                            ;
+                            $iCnt++;
+                        }
+                    }
+                }
+
+                echo "\n";
+            }
+        }
     }
 
     /**
@@ -1327,8 +1381,9 @@ class Emvicy
 
         if ('list' === $sOption)
         {
-            echo "\n# Route List\n";
-            echo C_CYAN . 'MVC_ROUTE_CLASS: ' .$GLOBALS['aConfig']['MVC_ROUTE_CLASS'] . C_RESET;
+            echo C_YELLOW . "\n## Route\n" . C_RESET . "\n";
+            echo C_CYAN . "config:  \n- " . implode("\n- ", Config::get_MVC_ROUTING_DIR()) . C_RESET . "\n";
+            echo C_CYAN . "\n" . 'MVC_ROUTE_CLASS: ' .$GLOBALS['aConfig']['MVC_ROUTE_CLASS'] . C_RESET;
         }
 
         Route::init();
@@ -1458,8 +1513,8 @@ class Emvicy
             ob_start();
         }
 
-        echo "\n# Event List";
-        echo "\n\n";
+        echo C_YELLOW . "\n## Event\n" . C_RESET . "\n";
+
         echo str_pad('| No', 6, ' ')
             . str_pad('| Event', 60, ' ')
             . str_pad('| Listener Place (Event bonded at)', 60, ' ')

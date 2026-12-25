@@ -46,7 +46,7 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('list:cron')
     ->setAliases(['crl'])
-    ->setDescription(C_CYAN . "php emvicy list:cron" . C_RESET . ' => list cron configuration')
+    ->setDescription(C_CYAN . "php emvicy list:cron" . C_RESET . ' => list cron configuration in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cronlist();
 
@@ -59,7 +59,7 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('list:queue')
     ->setAliases(['ql'])
-    ->setDescription(C_CYAN . "php emvicy list:queue" . C_RESET . ' => list "Queue Key <=> Worker" configuration')
+    ->setDescription(C_CYAN . "php emvicy list:queue" . C_RESET . ' => list "Queue Key <=> Worker" configuration in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::queueList();
 
@@ -322,6 +322,8 @@ $oSymfonyComponentConsoleApplication
                      . 'Add parameter ' . C_CYAN . 'verbose' . C_RESET . ' for output. '
                      . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders.'
                      . ' Returns: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
+    ->addArgument('verbose', InputArgument::OPTIONAL)
+    ->addArgument('vendor', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::lint(
             '',
@@ -351,7 +353,7 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('check:test:emvicy')
     ->setAliases(['cte'])
-    ->setDescription(C_CYAN . "php emvicy check:test:emvicy" . C_RESET . ' => performs an update dry-run on all `composer.json` files (modules included) && runs Emvicy PHPUnit self-tests. '
+    ->setDescription(C_CYAN . "php emvicy check:test:emvicy" . C_RESET . ' => runs Emvicy PHPUnit self-tests && performs an update dry-run on all `composer.json` files (modules included). '
                      . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -367,7 +369,7 @@ $oSymfonyComponentConsoleApplication
     ->register('check:test:module')
     ->setAliases(['ctm'])
     ->setDescription(C_CYAN . "php emvicy check:test:module Foo" . C_RESET . ' => runs modules PHPUnit test in module `Foo`. '
-                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' {"bSuccess":bool,"aMessage":[]}}.')
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
     ->addArgument('module', InputArgument::REQUIRED)
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -387,7 +389,7 @@ $oSymfonyComponentConsoleApplication
     ->addArgument('level', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         // clamp the value between 0 and 10
-        $iLevel = min(max(((int) $oInputInterface->getArgument('level') ?? 0), 0), 10);
+        $iLevel = min(max((int) $oInputInterface->getArgument('level'), 0), 10);
         Emvicy::phpstan(
             $oInputInterface->getArgument('module'),
             $iLevel
@@ -423,10 +425,14 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('list:module')
     ->setAliases(['mdl'])
-    ->setDescription(C_CYAN . "php emvicy list:module" . C_RESET . ' => lists available modules in JSON format. Example: '
-                     . C_GREEN . '{"SECONDARY":{"0":"Captcha","1":"DB","2":"Email","4":"Idolon","5":"InfoService","6":"OpenApi"},"PRIMARY":["Emvicy"]}' . C_RESET)
+    ->setDescription(C_CYAN . "php emvicy list:module" . C_RESET . ' => lists available modules in a markdown table. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"SECONDARY":{"0":"Captcha","1":"DB","2":"Email","4":"Idolon","5":"InfoService","6":"OpenApi"},"PRIMARY":["Emvicy"]}.' . C_RESET)
+    ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::modules();
+        Emvicy::modules(
+            false,
+            in_array('json', $oInputInterface->getArguments())
+        );
 
         return Command::SUCCESS;
     });
@@ -537,6 +543,22 @@ if (false === empty(($GLOBALS['aConfig']['EMVICY_CONSOLE']) ?? []))
         }
     }
 }
+#-----------------------------------------------------------------------------------------------------------------------
+# list
+
+$oSymfonyComponentConsoleApplication
+    ->register('list:all')
+    ->setAliases(['la'])
+    ->setDescription(C_CYAN . "php emvicy list:all" . C_RESET . ' => lists all configs in markdown tables at once')
+    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        Emvicy::cronlist();
+        Emvicy::eventListener();
+        Emvicy::modules();
+        Emvicy::policyList();
+        Emvicy::queueList();
+        Emvicy::routes('list');
+        return Command::SUCCESS;
+    });
 
 #-----------------------------------------------------------------------------------------------------------------------
 
