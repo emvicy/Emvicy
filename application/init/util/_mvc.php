@@ -1,6 +1,6 @@
 <?php
 
-/** @var array $aConfig Configuration supplied by the including scope. */
+/** @var array<string, mixed> $aConfig Configuration supplied by the including scope. */
 $sVersionFile = $aConfig['MVC_BASE_PATH'] . '/.version';
 $sVersion = (true === file_exists($sVersionFile)) ?
 current(
