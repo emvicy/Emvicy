@@ -21,7 +21,7 @@ lint.sh
 ._datatype.php
 .phpstorm.meta.php
 .mvc-websocket-run*
-
+.codex
 phpstan.neon
 phpstan.txt
 
