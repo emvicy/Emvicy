@@ -23,12 +23,13 @@ lint.sh
 ._datatype2.php
 .phpstorm.meta.php
 .mvc-websocket-run*
+
 .codex
 phpstan.neon
 phpstan.txt
-
 AGENTS.md
 AI_CONTEXT.md
+/doc
 
 env
 application/.composer
