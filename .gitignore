@@ -25,6 +25,9 @@ lint.sh
 phpstan.neon
 phpstan.txt
 
+AGENTS.md
+AI_CONTEXT.md
+
 env
 application/.composer
 application/cache/*
