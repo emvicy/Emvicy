@@ -21,7 +21,7 @@ use MVC\DataType\DTKeyValue;
 class Error
 {
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     public static array $aExceptionTranslation = [
         E_ERROR => "E_ERROR",
@@ -43,7 +43,7 @@ class Error
     ];
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
 	protected static array $_aError = array();
 
@@ -223,7 +223,7 @@ class Error
 
     /**
      * @param bool $bConvertToArray
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function get(bool $bConvertToArray = true): array
     {

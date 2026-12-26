@@ -16,7 +16,7 @@ class Type_Application_vnd_3gpp2_tcap
     use TraitMediaType;
 
     /**
-     * @reference [AC_Mahendran]
+     * @reference [Dongwook_Kim]
      */
     const DESCRIPTION = 'application/vnd.3gpp2.tcap';
 }

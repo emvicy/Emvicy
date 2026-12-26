@@ -24,7 +24,7 @@ class DbPDO extends \PDO
 {
     /**
      * DbPDO constructor.
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      */
     public function __construct(array $aConfig = array())
     {
@@ -61,7 +61,7 @@ class DbPDO extends \PDO
 
     /**
      * @param string $sSql
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function fetchAll(string $sSql = '') : array
@@ -81,11 +81,11 @@ class DbPDO extends \PDO
     }
 
     /**
-     * @param $sSql
+     * @param string $sSql
      * @return mixed
      * @throws \ReflectionException
      */
-    public function fetchRow($sSql = '')
+    public function fetchRow(string $sSql = '')
     {
         Event::run('mvc.db.model.dbpdo.fetchRow.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
         $oStmt = $this->query($sSql);

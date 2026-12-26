@@ -70,7 +70,7 @@ class Constraint
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return Constraint
      * @throws \ReflectionException
      */
@@ -237,7 +237,7 @@ class Constraint
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray(): array
     {
@@ -245,7 +245,7 @@ class Constraint
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
      */
 	public function getConstantArray(): array
     {

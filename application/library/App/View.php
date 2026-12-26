@@ -19,7 +19,7 @@ use MVC\Route;
  */
 class View extends \MVC\View
 {
-    protected static $_oInstance;
+    protected static ?self $_oInstance = null;
 
     /**
      * Index constructor.

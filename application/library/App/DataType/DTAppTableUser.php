@@ -100,7 +100,7 @@ class DTAppTableUser extends \MVC\DB\DataType\DB\TableDataType
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTAppTableUser
      * @throws \ReflectionException
      */
@@ -472,7 +472,7 @@ class DTAppTableUser extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -480,7 +480,7 @@ class DTAppTableUser extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

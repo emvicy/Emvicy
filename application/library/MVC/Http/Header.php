@@ -362,7 +362,7 @@ class Header
 
     /**
      * sets CSP ("Content Security Policy") HTTP Header
-     * @param array $aCSP
+     * @param array<array-key, mixed> $aCSP
      * @return $this
      * @throws \ReflectionException
      */

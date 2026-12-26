@@ -21,6 +21,9 @@ use MVC\MVCInterface\InterfaceController;
  */
 class Controller implements InterfaceController
 {
+    /**
+     * @return void
+     */
     public static function __preconstruct()
     {
         ;

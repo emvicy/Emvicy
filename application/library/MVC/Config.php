@@ -21,7 +21,7 @@ class Config
 {
     /**
      * save config array to registry in key value manner
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @return void
      */
     public static function init (array $aConfig = array ()) : void
@@ -339,7 +339,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_LOG_DETAIL() : array
@@ -353,7 +353,7 @@ class Config
     }
 
     /**
-     * @param array $aLogDetail
+     * @param array<array-key, mixed> $aLogDetail
      * @return void
      */
     public static function set_MVC_LOG_DETAIL(array $aLogDetail = array()) : void
@@ -634,7 +634,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_SESSION_OPTIONS() : array
@@ -738,7 +738,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_VIEW_TEMPLATE_DIR_ARRAY() : array
@@ -752,7 +752,7 @@ class Config
     }
 
     /**
-     * @param array $aDir
+     * @param array<array-key, mixed> $aDir
      * @return void
      */
     public static function set_MVC_VIEW_TEMPLATE_DIR_ARRAY(array $aDir = array()) : void
@@ -790,7 +790,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_SMARTY_PLUGINS_DIR() : array
@@ -805,7 +805,7 @@ class Config
 
     /**
      * gets the policy rules from registry
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_POLICY() : array
@@ -820,7 +820,7 @@ class Config
 
     /**
      * sets policy rules to registry
-     * @param array $aPolicy
+     * @param array<array-key, mixed> $aPolicy
      * @return void
      */
     public static function set_MVC_POLICY(array $aPolicy = array()) : void
@@ -830,7 +830,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_EVENT() : array
@@ -849,7 +849,7 @@ class Config
     }
 
     /**
-     * @param array $aMvcEvent
+     * @param array<array-key, mixed> $aMvcEvent
      * @return void
      */
     public static function set_MVC_EVENT(array $aMvcEvent = array()) : void
@@ -935,7 +935,7 @@ class Config
 
     /**
      * @param string $sModule
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function MODULE(string $sModule = '') : array
@@ -954,7 +954,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_CORE() : array
@@ -993,7 +993,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_CACHE_CONFIG() : array
@@ -1813,7 +1813,7 @@ class Config
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function get_MVC_ROUTING_DIR() : array
@@ -1827,7 +1827,7 @@ class Config
     }
 
     /**
-     * @param array $aDir
+     * @param array<array-key, mixed> $aDir
      * @return void
      */
     public static function set_MVC_ROUTING_DIR(array $aDir = array()) : void

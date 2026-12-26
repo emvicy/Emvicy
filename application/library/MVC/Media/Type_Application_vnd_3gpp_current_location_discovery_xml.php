@@ -16,7 +16,7 @@ class Type_Application_vnd_3gpp_current_location_discovery_xml
     use TraitMediaType;
 
     /**
-     * @reference [Peter_Leis]
+     * @reference [Dongwook_Kim]
      */
     const DESCRIPTION = 'application/vnd.3gpp.current-location-discovery+xml';
 }

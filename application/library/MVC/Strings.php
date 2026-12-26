@@ -97,7 +97,7 @@ class Strings
      * surrounded by spaces)
      * @param string $sString
      * @param bool   $bCast
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getNumeric(string $sString = '', bool $bCast = true) : array
     {
@@ -139,7 +139,7 @@ class Strings
      * returns an array of individual integer values (which are found at the start or end of the string, or are
      * surrounded by spaces)
      * @param string $sString
-     * @return array of integer values
+     * @return array<array-key, mixed> of integer values
      */
     public static function getInt(string $sString = '') : array
     {
@@ -155,7 +155,7 @@ class Strings
      * returns an array of individual float values (which are found at the start or end of the string, or are
      * surrounded by spaces)
      * @param string $sString
-     * @return array of float values
+     * @return array<array-key, mixed> of float values
      */
     public static function getFloat(string $sString = '') : array
     {
@@ -171,7 +171,7 @@ class Strings
      * parse JSON out of a mixed String; returns Array with detected JSON;
      * @param string $sString
      * @param bool   $bReturnValidJsonOnly
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getJson(string $sString = '', bool $bReturnValidJsonOnly = true) : array
     {
@@ -310,11 +310,11 @@ class Strings
 
     /**
      * repairs markup in a string
-     * @param $sMarkup
+     * @param string $sMarkup
      * @return string
      * @throws \DOMException
      */
-    public static function markupRepair($sMarkup) : string
+    public static function markupRepair(string $sMarkup) : string
     {
         libxml_use_internal_errors(true);
         libxml_clear_errors();
@@ -390,7 +390,7 @@ class Strings
     /**
      * creates a markup <ul>/<li> list on given data (string|array)
      * @param mixed $aData string|array
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @return string
      */
     public static function ulli(mixed $aData, array $aConfig = array('ul' => 'list-group', 'li' => 'text-break list-group-item bg-transparent', 'spanPrimary' => 'text-primary', 'spanInfo' => 'text-info', 'allocator' => '=>', 'arrayIdentifier' => 'array(...')) : string
@@ -496,13 +496,13 @@ class Strings
 
     /**
      * Returns a random ASCII string (default range: ASCII 33–126, possible range: ASCII 0–126) of the specified length
-     * @param     $iLength default=16
+     * @param int $iLength default=16
      * @param int $iAsciiStart default=33
      * @param int $iAsciiEnd   default=126
      * @return string
      * @throws \Random\RandomException
      */
-    public static function randomAscii($iLength = 16, int $iAsciiStart = 33, int $iAsciiEnd = 126) : string
+    public static function randomAscii(int $iLength = 16, int $iAsciiStart = 33, int $iAsciiEnd = 126) : string
     {
         $iAsciiStart = max(0, min(abs($iAsciiStart), 126));
         $iAsciiEnd = max(0, min(abs($iAsciiEnd), 126));
@@ -567,7 +567,7 @@ class Strings
     }
 
     /**
-     * @param array $aCode
+     * @param array<array-key, mixed> $aCode
      * @return string
      */
     protected static function hlh_htmlphp(array $aCode = array()) : string
@@ -583,7 +583,7 @@ class Strings
     }
 
     /**
-     * @param array $aCode
+     * @param array<array-key, mixed> $aCode
      * @return string
      */
     protected static function hlh_htmlcomm(array $aCode = array()) : string
@@ -597,7 +597,7 @@ class Strings
     }
 
     /**
-     * @param array $aCode
+     * @param array<array-key, mixed> $aCode
      * @return string
      */
     protected static function hlh_htmltag(array $aCode = array()) : string
@@ -612,7 +612,7 @@ class Strings
     }
 
     /**
-     * @param array $aCode
+     * @param array<array-key, mixed> $aCode
      * @return string
      */
     protected static function hlh_htmltagattr(array $aCode = array()) : string
@@ -624,7 +624,7 @@ class Strings
     }
 
     /**
-     * @param array $aCode
+     * @param array<array-key, mixed> $aCode
      * @return string
      */
     protected static function hlh_htmljs(array $aCode = array()) : string

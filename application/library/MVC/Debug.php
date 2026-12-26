@@ -15,7 +15,7 @@ use MVC\DataType\DTKeyValue;
 
 class Debug
 {
-    protected static $_oInstance;
+    protected static ?self $_oInstance = null;
 
     /**
      * Constructor
@@ -49,7 +49,7 @@ class Debug
     /**
      * Mini OnScreen Debugger
      * @param mixed  $mData
-     * @param array  $aDebugBacktrace
+     * @param array<array-key, mixed>  $aDebugBacktrace
      * @param string $sTitle
      * @return void
      */
@@ -141,7 +141,7 @@ class Debug
      * if you call display more than once, all messages are showed among each other
      * use it to debug a string or array or whatever
      * @param mixed $mData
-     * @param array $aDebugBacktrace
+     * @param array<array-key, mixed> $aDebugBacktrace
      * @return void
      */
     public static function display(mixed $mData = '', array $aDebugBacktrace = array()) : void
@@ -198,7 +198,7 @@ class Debug
      * @param mixed $mData
      * @param bool  $bShowWhereStop
      * @param bool  $bDump
-     * @param array $aBacktrace
+     * @param array<array-key, mixed> $aBacktrace
      * @return void
      * @throws \ReflectionException
      */
@@ -295,8 +295,8 @@ class Debug
      * prepares backtrace array for output
      * @access public
      * @static
-     * @param array $aBacktrace
-     * @return array
+     * @param array<array-key, mixed> $aBacktrace
+     * @return array<array-key, mixed>
      */
     public static function prepareBacktraceArray(array $aBacktrace = array()) : array
     {

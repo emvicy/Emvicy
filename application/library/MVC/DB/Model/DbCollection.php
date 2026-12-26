@@ -34,7 +34,7 @@ class DbCollection
 
     /**
      * Constructor
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @throws \ReflectionException
      */
     protected function __construct(array $aConfig = array())
@@ -109,11 +109,11 @@ class DbCollection
     }
 
     /**
-     * @param $sProperty
+     * @param string $sProperty
      * @return mixed
      * @throws \ReflectionException
      */
-    protected function activate($sProperty)
+    protected function activate(string $sProperty)
     {
         $oReflectionProperty = new \ReflectionProperty($this, $sProperty);
         $sDocComment = $oReflectionProperty->getDocComment();

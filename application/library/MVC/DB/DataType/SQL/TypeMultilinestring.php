@@ -42,7 +42,7 @@ class TypeMultilinestring extends FieldTypeConcrete
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return TypeMultilinestring
      * @throws \ReflectionException
      */
@@ -73,7 +73,7 @@ class TypeMultilinestring extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -81,7 +81,7 @@ class TypeMultilinestring extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

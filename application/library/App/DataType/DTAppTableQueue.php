@@ -79,7 +79,7 @@ class DTAppTableQueue extends \MVC\DB\DataType\DB\TableDataType
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTAppTableQueue
      * @throws \ReflectionException
      */
@@ -349,7 +349,7 @@ class DTAppTableQueue extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -357,7 +357,7 @@ class DTAppTableQueue extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

@@ -23,12 +23,12 @@ $oMyMVCInstaller = new MyMVCInstaller($GLOBALS['aConfig']);
 class MyMVCInstaller
 {
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $_aConfig;
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
 	protected $_aBootstrapperFileInfo;
 
@@ -39,7 +39,7 @@ class MyMVCInstaller
 
 	/**
 	 * Constructor
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @throws \ReflectionException
      */
 	public function __construct (array $aConfig = array())
@@ -217,7 +217,7 @@ class MyMVCInstaller
 	}
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
 	protected function getBootstrapperFileInfo()
 	{

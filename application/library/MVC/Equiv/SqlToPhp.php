@@ -86,7 +86,7 @@ class SqlToPhp
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getMapValuesUnique() : array
     {

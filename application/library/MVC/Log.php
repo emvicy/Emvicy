@@ -22,7 +22,7 @@ class Log
 
     /**
      * prepares debug output string
-     * @param array $aBacktrace
+     * @param array<array-key, mixed> $aBacktrace
      * @return string
      */
     public static function prepareDebug(array $aBacktrace = array()) : string

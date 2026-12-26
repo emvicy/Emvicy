@@ -1061,7 +1061,7 @@ class Emvicy
 
     /**
      * @param bool  $bSuccess
-     * @param array $aMessage
+     * @param array<array-key, mixed> $aMessage
      * @return void
      * @throws \ReflectionException
      */

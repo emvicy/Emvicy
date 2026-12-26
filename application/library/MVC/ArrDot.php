@@ -17,6 +17,7 @@ use Adbar\Dot;
  * Arrays
  * @see https://github.com/adbario/php-dot-notation
  */
+/** @extends Dot<array-key, mixed> */
 class ArrDot extends Dot
 {
     /**
@@ -26,7 +27,7 @@ class ArrDot extends Dot
      *          $oArrDot->getIndexOnValue('john.doe@example.com', $aHaystackArray)
      *          may return 'User.email.form.markup.attr.value'
      * @param string $sNeedle
-     * @param array  $aHaystack
+     * @param array<array-key, mixed>  $aHaystack
      * @param string $sKeyCurrent
      * @return string Bsp.: string(28) "foo.bar.baz" (dot notation address)
      */

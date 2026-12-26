@@ -6,10 +6,11 @@ use MVC\DB\Model\DbCollection;
 
 trait TraitDbInit
 {
+    /** @var self|null */
     protected static $_oInstance = null;
 
     /**
-     * @param array $aConfig
+     * @param array<string, mixed> $aConfig
      * @return self
      * @throws \ReflectionException
      */
@@ -25,7 +26,7 @@ trait TraitDbInit
     }
 
     /**
-     * @param array $aConfig
+     * @param array<string, mixed> $aConfig
      * @return self
      * @throws \ReflectionException
      */

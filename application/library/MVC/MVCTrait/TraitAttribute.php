@@ -17,14 +17,14 @@ use MVC\Error;
  */
 trait TraitAttribute
 {
-    public function trait_getAttributeClass(?string $sClassName = null, ?int $iFlag = null, ?string $sScope = '')
+    public function trait_getAttributeClass(?string $sClassName = null, ?int $iFlag = null, ?string $sScope = ''): mixed
     {
         $oReflectionClass = new \ReflectionClass($this::class);
 
         return Attr::getData($oReflectionClass, $sClassName, $iFlag, $sScope);
     }
 
-    public function trait_getAttributeProperty(string $sAttribute = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = '')
+    public function trait_getAttributeProperty(string $sAttribute = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = ''): mixed
     {
         try {
             $oReflectionProperty = new \ReflectionProperty($this::class, $sAttribute);
@@ -36,7 +36,7 @@ trait TraitAttribute
         return Attr::getData($oReflectionProperty, $sClassName, $iFlag, $sScope);
     }
 
-    public function trait_getAttributeMethod(?string $sMethod = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = '')
+    public function trait_getAttributeMethod(?string $sMethod = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = ''): mixed
     {
         (true === empty($sMethod)) ? $sMethod = (debug_backtrace(limit: 2)[1]['function'] ?? '') : false;
 

@@ -133,7 +133,7 @@ class InfoTool
     /**
      * collects all Info for being displayed by the Toolbar
      * @param View $oView
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      * @throws \Exception
      */
@@ -276,7 +276,7 @@ class InfoTool
 
     /**
      * @param mixed $aData
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @return string
      */
     protected static function buildMarkupListTree(mixed $aData, array $aConfig = array()) : string
@@ -288,7 +288,7 @@ class InfoTool
 
     /**
      * get cachefiles
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     protected function getCaches() : array

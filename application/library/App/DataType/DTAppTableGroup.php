@@ -65,7 +65,7 @@ class DTAppTableGroup extends \MVC\DB\DataType\DB\TableDataType
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTAppTableGroup
      * @throws \ReflectionException
      */
@@ -267,7 +267,7 @@ class DTAppTableGroup extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -275,7 +275,7 @@ class DTAppTableGroup extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

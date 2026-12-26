@@ -16,7 +16,7 @@ class Menu
     protected static string $sRegistryKeyPrefix = __CLASS__ . '.';
 
     /**
-     * @param array  $aMenuConfig                   default=array(); loading from Config::MODULE()['Menu']
+     * @param array<array-key, mixed>  $aMenuConfig                   default=array(); loading from Config::MODULE()['Menu']
      * @param bool   $bGetPropertiesFromRouteOnTag  default=false
      * @param string $sCallback                     default='\App\Model\Menu::buildBootstrap5Menu'
      * @return void
@@ -76,13 +76,13 @@ class Menu
     # menu builder
 
     /**
-     * @param      $aMenu
+     * @param array<array-key, mixed> $aMenu
      * @param bool $bIsSub
      * @param bool $bGetProptertiesFromRouteOnTag
      * @return string
      * @throws \ReflectionException
      */
-    public static function buildBootstrap5Menu($aMenu, bool $bIsSub = false, bool $bGetProptertiesFromRouteOnTag = false): string
+    public static function buildBootstrap5Menu(array $aMenu, bool $bIsSub = false, bool $bGetProptertiesFromRouteOnTag = false): string
     {
         $sAttribute = (!$bIsSub)
             ? ' class="navbar-nav me-auto mb-2 mb-md-0"'

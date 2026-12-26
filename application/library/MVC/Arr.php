@@ -16,11 +16,11 @@ class Arr
     /**
      * @example Arr::recursiveFind(Convert::objectToArray(Route::$aMethodRoute), 'get-404');
      *          returns [0 => 'GET', 1 => '/404/', 2 => 'tag']
-     * @param array $aHaystack
-     * @param       $sNeedle
-     * @return array|int|string
+     * @param array<array-key, mixed> $aHaystack
+     * @param mixed $sNeedle
+     * @return array<array-key, mixed>|int|string
      */
-    public static function recursiveFind(array $aHaystack, $sNeedle): int|array|string
+    public static function recursiveFind(array $aHaystack, mixed $sNeedle): int|array|string
     {
         foreach ($aHaystack as $sFirstLevelKey => $mValue)
         {
@@ -60,9 +60,9 @@ class Arr
 
     /**
      * changes case of keys in an array; multidimensional ones as well
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @param int   $iKeyCase default=CASE_LOWER; use CASE_LOWER|CASE_UPPER;
-     * @return array|array[]
+     * @return array<array-key, mixed>
      */
     public static function changeKeyCase(array $aData = array(), int $iKeyCase = CASE_LOWER)
     {

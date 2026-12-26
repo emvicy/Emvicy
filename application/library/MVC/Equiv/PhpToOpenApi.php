@@ -47,7 +47,7 @@ class PhpToOpenApi
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getMapValuesUnique() : array
     {

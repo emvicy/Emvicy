@@ -24,7 +24,7 @@ class Cache
      * sets configuration; if none is given by param, defaults are set
      * @access public
      * @static
-     * @param array $aCacheConfig array(
+     * @param array<array-key, mixed> $aCacheConfig array(
      *		'bCaching' => true,
      *		'sCacheDir' => '/tmp/',
      *		'iDeleteAfterMinutes' => 1440
@@ -94,11 +94,11 @@ class Cache
     /**
      * saves data into cache on key
      * @param string $sKey
-     * @param        $mData
+     * @param mixed $mData
      * @return bool
      * @throws \ReflectionException
      */
-    public static function saveCache(string $sKey, $mData) : bool
+    public static function saveCache(string $sKey, mixed $mData) : bool
     {
         self::init();
 

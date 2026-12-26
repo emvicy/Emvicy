@@ -26,12 +26,12 @@ abstract class AbstractRouteConcrete implements InterfaceRoute
     protected static array $aRoute = array();
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected static array $aMethod = array();
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected static array $aMethodRoute = array();
 }

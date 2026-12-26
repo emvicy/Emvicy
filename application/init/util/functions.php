@@ -3,7 +3,7 @@
 /**
  * shorthand for `Debug::display()` on userland
  * @param mixed $mData
- * @param array $aDebugBacktrace
+ * @param array<array-key, mixed> $aDebugBacktrace
  * @return void
  */
 function display(mixed $mData = '', array $aDebugBacktrace = array())
@@ -101,7 +101,7 @@ function pr($mData, string $sSeparator = "\n")
 if (!function_exists('getallheaders'))
 {
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     function getallheaders()
     {
@@ -124,7 +124,7 @@ if (!function_exists('getallheaders'))
  * and stores them via putenv so that they will be accessible via getenv()
  * returns an array of environment key/values
  * @param string $sEnvFile
- * @return array
+ * @return array<array-key, mixed>
  * @throws \ReflectionException
  */
 function mvcStoreEnv(string $sEnvFile = '')
@@ -134,8 +134,8 @@ function mvcStoreEnv(string $sEnvFile = '')
 }
 
 /**
- * @param array $aConfig
- * @return array
+ * @param array<array-key, mixed> $aConfig
+ * @return array<array-key, mixed>
  */
 function mvcConfigLoader(array $aConfig = array())
 {
@@ -278,10 +278,10 @@ function nl(int $iAmount = 1)
 /**
  * @param string $sString
  * @param int $iLength
- * @param $sColor
+ * @param string $sColor
  * @return void
  */
-function hr(string $sString = '-', int $iLength = 80, $sColor = "\033[0m")
+function hr(string $sString = '-', int $iLength = 80, string $sColor = "\033[0m")
 {
     nl();
     echo $sColor . str_repeat($sString, $iLength) . "\033[0m";
@@ -294,11 +294,11 @@ const PSCperiod = 'XXXPSCperiodXXX';
 const PSCspace = 'ZZZPSCspaceZZZ';
 
 /**
- * @param $aArray
- * @param $sQueryString
+ * @param array<array-key, mixed> $aArray
+ * @param string $sQueryString
  * @return void
  */
-function PSCsanitizeKeys(&$aArray, $sQueryString)
+function PSCsanitizeKeys(array &$aArray, string $sQueryString): void
 {
     foreach ($aArray as $key => $val)
     {
@@ -346,11 +346,11 @@ function PSCsanitizeKeys(&$aArray, $sQueryString)
 
 /**
  * leaves key names preserved
- * @param $querystr
- * @param $arr
- * @return array
+ * @param string $querystr
+ * @param array<array-key, mixed> $arr
+ * @return array<array-key, mixed>
  */
-function parse_str_clean($querystr, &$arr): array
+function parse_str_clean(string $querystr, array &$arr): array
 {
     // without the converting of spaces and dots etc to underscores.
     $qquerystr = str_ireplace(['.', '%2E', '+', ' ', '%20'], [
@@ -360,7 +360,6 @@ function parse_str_clean($querystr, &$arr): array
         PSCspace,
         PSCspace,
     ], $querystr);
-    $arr = null;
     parse_str($qquerystr, $arr);
     PSCsanitizeKeys($arr, $querystr);
 
@@ -369,7 +368,7 @@ function parse_str_clean($querystr, &$arr): array
 
 /**
  * returns an assoc array based on phpinfo information.
- * @return array
+ * @return array<array-key, mixed>
  */
 function phpinfo_array()
 {

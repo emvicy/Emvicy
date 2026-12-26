@@ -42,7 +42,7 @@ class TypeBinary extends FieldTypeConcrete
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return TypeBinary
      * @throws \ReflectionException
      */
@@ -73,7 +73,7 @@ class TypeBinary extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -81,7 +81,7 @@ class TypeBinary extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

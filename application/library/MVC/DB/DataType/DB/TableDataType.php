@@ -50,7 +50,7 @@ class TableDataType
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return TableDataType
      * @throws \ReflectionException
      */
@@ -184,7 +184,7 @@ class TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -192,7 +192,7 @@ class TableDataType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

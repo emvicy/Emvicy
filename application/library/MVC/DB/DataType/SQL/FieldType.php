@@ -38,7 +38,7 @@ class FieldType
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return FieldType
      * @throws \ReflectionException
      */
@@ -53,7 +53,7 @@ class FieldType
     }
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeChar
      */
     public static function typeChar($mValue = array()) : TypeChar
@@ -64,7 +64,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeVarchar
      */
     public static function typeVarchar($mValue = array()) : TypeVarchar
@@ -75,7 +75,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBinary
      */
     public static function typeBinary($mValue = array()) : TypeBinary
@@ -86,7 +86,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeVarbinary
      */
     public static function typeVarbinary($mValue = array()) : TypeVarbinary
@@ -97,7 +97,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeTinyblob
      */
     public static function typeTinyblob($mValue = array()) : TypeTinyblob
@@ -108,7 +108,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBlob
      */
     public static function typeBlob($mValue = array()) : TypeBlob
@@ -119,7 +119,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMediumblob
      */
     public static function typeMediumblob($mValue = array()) : TypeMediumblob
@@ -130,7 +130,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeLongblob
      */
     public static function typeLongblob($mValue = array()) : TypeLongblob
@@ -141,7 +141,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeTinytext
      */
     public static function typeTinytext($mValue = array()) : TypeTinytext
@@ -152,7 +152,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeText
      */
     public static function typeText($mValue = array()) : TypeText
@@ -163,7 +163,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMediumtext
      */
     public static function typeMediumtext($mValue = array()) : TypeMediumtext
@@ -174,7 +174,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeLongtext
      */
     public static function typeLongtext($mValue = array()) : TypeLongtext
@@ -185,7 +185,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeEnum
      */
     public static function typeEnum($mValue = array()) : TypeEnum
@@ -196,7 +196,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeSet
      */
     public static function typeSet($mValue = array()) : TypeSet
@@ -207,7 +207,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeDate
      */
     public static function typeDate($mValue = array()) : TypeDate
@@ -218,7 +218,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeTime
      */
     public static function typeTime($mValue = array()) : TypeTime
@@ -229,7 +229,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeDatetime
      */
     public static function typeDatetime($mValue = array()) : TypeDatetime
@@ -240,7 +240,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeTimestamp
      */
     public static function typeTimestamp($mValue = array()) : TypeTimestamp
@@ -251,7 +251,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeYear
      */
     public static function typeYear($mValue = array()) : TypeYear
@@ -262,7 +262,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeTinyint
      */
     public static function typeTinyint($mValue = array()) : TypeTinyint
@@ -273,7 +273,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeSmallint
      */
     public static function typeSmallint($mValue = array()) : TypeSmallint
@@ -284,7 +284,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMediumint
      */
     public static function typeMediumint($mValue = array()) : TypeMediumint
@@ -295,7 +295,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeInt
      */
     public static function typeInt($mValue = array()) : TypeInt
@@ -306,7 +306,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBigint
      */
     public static function typeBigint($mValue = array()) : TypeBigint
@@ -317,7 +317,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeFloat
      */
     public static function typeFloat($mValue = array()) : TypeFloat
@@ -328,7 +328,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeDouble
      */
     public static function typeDouble($mValue = array()) : TypeDouble
@@ -339,7 +339,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBit
      */
     public static function typeBit($mValue = array()) : TypeBit
@@ -350,7 +350,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBoolean
      */
     public static function typeBoolean($mValue = array()) : TypeBoolean
@@ -361,7 +361,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeBool
      */
     public static function typeBool($mValue = array()) : TypeBool
@@ -372,7 +372,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeGeometry
      */
     public static function typeGeometry($mValue = array()) : TypeGeometry
@@ -383,7 +383,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypePoint
      */
     public static function typePoint($mValue = array()) : TypePoint
@@ -394,7 +394,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeLinestring
      */
     public static function typeLinestring($mValue = array()) : TypeLinestring
@@ -405,7 +405,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypePolygon
      */
     public static function typePolygon($mValue = array()) : TypePolygon
@@ -416,7 +416,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeGeometrycollection
      */
     public static function typeGeometrycollection($mValue = array()) : TypeGeometrycollection
@@ -427,7 +427,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMultilinestring
      */
     public static function typeMultilinestring($mValue = array()) : TypeMultilinestring
@@ -438,7 +438,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMultipoint
      */
     public static function typeMultipoint($mValue = array()) : TypeMultipoint
@@ -449,7 +449,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeMultipolygon
      */
     public static function typeMultipolygon($mValue = array()) : TypeMultipolygon
@@ -460,7 +460,7 @@ class FieldType
 	}
 
 	/**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return TypeJson
      */
     public static function typeJson($mValue = array()) : TypeJson
@@ -487,7 +487,7 @@ class FieldType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -495,7 +495,7 @@ class FieldType
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

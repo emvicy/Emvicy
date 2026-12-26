@@ -10,7 +10,7 @@ class Install
 {
     /**
      * @param string $sModuleName
-     * @param array  $aConfig
+     * @param array<array-key, mixed>  $aConfig
      * @param bool   $bPrimary
      * @return false|void
      * @throws \ReflectionException
@@ -88,7 +88,7 @@ class Install
 
     /**
      * @param string $sModule
-     * @param array  $aConfig
+     * @param array<array-key, mixed>  $aConfig
      * @return void
      */
     protected static function removePrimaryEssentials(string $sModule = '', array $aConfig = array()): void
@@ -119,7 +119,7 @@ class Install
     /**
      * @param string $sModuleName
      * @param string $sControllerName
-     * @param array  $aConfig
+     * @param array<array-key, mixed>  $aConfig
      * @return void
      * @throws \ReflectionException
      */

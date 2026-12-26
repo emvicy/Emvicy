@@ -54,7 +54,7 @@ class Env
      * and stores them via putenv so that they will be accessible via getenv()
      * returns an array of environment key/values
      * @param string $sPathEnv
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function store(string $sPathEnv = '')
@@ -72,7 +72,7 @@ class Env
     /**
      * returns an array of environment key/values; skips lines starting with `#`
      * @param string $sPathEnv
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function getKeyValueArray(string $sPathEnv = '')

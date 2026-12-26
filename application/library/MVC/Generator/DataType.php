@@ -46,12 +46,12 @@ class DataType
     protected $sClassExtends = '';
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $aProperty = array();
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $aType = array(
         'string',
@@ -78,7 +78,7 @@ class DataType
     }
 
     /**
-     * @param array $aDataType
+     * @param array<array-key, mixed> $aDataType
      * @return bool
      * @throws \ReflectionException
      */
@@ -92,7 +92,7 @@ class DataType
     }
 
     /**
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @return \MVC\DataType\DTConfig
      * @throws \ReflectionException
      */
@@ -495,10 +495,11 @@ class DataType
             return '';
         }
 
+        $sPhpDocType = $this->getPropertyPhpDocType($oProperty);
         $sContent = '';
         $sContent.= "\t/**\n"
                     . "\t * @required " . ($oProperty->get_required() ? 'true' : 'false') . "\n"
-                    . "\t * @var " . $oProperty->get_var() . (true === $oProperty->get_nullable() ? '|null' : '')
+                    . "\t * @var " . $sPhpDocType . (true === $oProperty->get_nullable() ? '|null' : '')
                     . ( ((false === empty($oProperty->get_var())) && (false === $oProperty->get_forceCasting())) ? '|' : '')
                     . ((false === $oProperty->get_forceCasting()) ? 'null' : '') . "\n"
                     . "\t */\n";
@@ -511,6 +512,22 @@ class DataType
         $sContent.= "\n\n";
 
         return $sContent;
+    }
+
+    /**
+     * Return a PHPStan-compatible PHPDoc type for a configured property.
+     *
+     * @param \MVC\DataType\DTProperty $oProperty
+     * @return string
+     * @throws \ReflectionException
+     */
+    private function getPropertyPhpDocType(DTProperty $oProperty): string
+    {
+        $sType = $oProperty->get_var();
+
+        return ('array' === strtolower($sType))
+            ? 'array<array-key, mixed>'
+            : $sType;
     }
 
     /**
@@ -653,7 +670,7 @@ class DataType
     private function createStaticCreator(string $sClassName = '')
     {
         $sContent = "    /**
-     * @param array|null " . '$aData' . "
+     * @param array<array-key, mixed>|null " . '$aData' . "
      * @return " . $sClassName . "
      * @throws \ReflectionException
      */
@@ -681,8 +698,8 @@ class DataType
         }
 
         $sContent = "\t/**
-     * @param array " . '$mValue' . "
-     * @return " . $oProperty->get_var() . "
+     * @param mixed " . '$mValue' . "
+     * @return " . $this->getPropertyPhpDocType($oProperty) . "
      */
     " . $oProperty->get_visibility() . " " . ((true === $oProperty->get_static())
                 ? 'static '
@@ -768,7 +785,7 @@ class DataType
         $sContent.= "\t/**\n\t * @return false|string\n\t */\n\tpublic function getPropertyJson()\n\t{
         return json_encode(" . '\MVC\Convert::objectToArray($this));' . "\n\t}\n\n";
 
-        $sContent.= "\t/**\n\t * @return array\n\t */\n\tpublic function getPropertyArray()\n\t{
+        $sContent.= "\t/**\n\t * @return array<string, mixed>\n\t */\n\tpublic function getPropertyArray()\n\t{
         return " . 'get_object_vars($this);' . "\n\t}\n\n";
 
         return $sContent;
@@ -781,7 +798,7 @@ class DataType
     {
         $sContent = '';
 
-        $sContent.= "\t/**\n\t * @return array\n\t * @throws \ReflectionException\n\t */\n\tpublic function getConstantArray()\n\t{\n\t\t";
+        $sContent.= "\t/**\n\t * @return array<string, mixed>\n\t * @throws \ReflectionException\n\t */\n\tpublic function getConstantArray()\n\t{\n\t\t";
         $sContent.= '$oReflectionClass = new \ReflectionClass($this);' . "\n\t\t";
         $sContent.= '$aConstant = $oReflectionClass->getConstants();' . "\n\n\t\t";
         $sContent.= "return " . '$aConstant;' . "\n\t}\n\n";
@@ -865,7 +882,7 @@ class DataType
         // type is array
         else
         {
-            $sContent.= "\t/**\n" . "\t * @param " . $oProperty->get_var() . (('null' === $oProperty->get_value() || false === $oProperty->get_forceCasting()) ? '|null' : false) . " " . ' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
+            $sContent.= "\t/**\n" . "\t * @param " . $this->getPropertyPhpDocType($oProperty) . (('null' === $oProperty->get_value() || false === $oProperty->get_forceCasting()) ? '|null' : false) . " " . ' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
             $sContent.= "\tpublic function set_" . $oProperty->get_key() . '(';
             $sContent.= ( (false === $oProperty->get_forceCasting()) ? '?' : false );
 
@@ -917,7 +934,7 @@ class DataType
         $sReturnType = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()));
 
         $sContent = '';
-        $sContent.= "\t/**\n" . "\t * @return " . $oProperty->get_var() . ((false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable()) ? '|null' : '') . "\n" . "\t * @throws \ReflectionException\n" . "\t */\n";
+        $sContent.= "\t/**\n" . "\t * @return " . $this->getPropertyPhpDocType($oProperty) . ((false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable()) ? '|null' : '') . "\n" . "\t * @throws \ReflectionException\n" . "\t */\n";
         $sContent.= "\tpublic function get_" . $oProperty->get_key() . '()';
 
         (($sReturnType === $oProperty->get_var()) && ($sVar !== 'mixed'))
@@ -941,8 +958,11 @@ class DataType
     private function createAddFunctionForArray(DTProperty $oProperty, string $sClassName)
     {
         $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()));
+        $sParamType = ('array' === strtolower($sVar))
+            ? 'array<array-key, mixed>'
+            : $sVar;
         $sContent = '';
-        $sContent.= "\t/**\n\t * @param " . $sVar . ' $mValue' . "\n";
+        $sContent.= "\t/**\n\t * @param " . $sParamType . ' $mValue' . "\n";
         $sContent.= "\t * @return " . '$this' . "\n";
         $sContent.= "\t * @throws \ReflectionException " . "\n\t */\n";
         $sContent.= "\tpublic function add_" . $oProperty->get_key() . '(' . $sVar . ' $mValue)';

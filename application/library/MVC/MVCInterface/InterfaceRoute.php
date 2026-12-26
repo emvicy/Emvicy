@@ -23,7 +23,7 @@ interface InterfaceRoute
     public static function any(string $sPath = '', string $sClassMethod = '', mixed $mOptional = '', string $sTag = ''): void;
 
     /**
-     * @param array  $aMethod
+     * @param array<array-key, mixed>  $aMethod
      * @param string $sPath
      * @param string $sClassMethod
      * @param mixed  $mOptional
@@ -106,14 +106,14 @@ interface InterfaceRoute
 
     /**
      * @param bool $bWildcardsOnly
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getIndices(bool $bWildcardsOnly = false): array;
 
     /**
      * @param string $sKey
      * @param string $sValue
-     * @return array
+     * @return array<array-key, mixed>
      * @example Route::getRouteIndexArrayOnKey('query', Config::get_MVC_ROUTING_FALLBACK())
      *          returns [0 => '/403/', 1 => '/404/']
      */
@@ -166,7 +166,7 @@ interface InterfaceRoute
     public static function getTagList(): array;
 
     /**
-     * @param array $aPathParam
+     * @param array<array-key, mixed> $aPathParam
      * @return void
      * @throws \ReflectionException
      */

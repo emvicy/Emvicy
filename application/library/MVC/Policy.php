@@ -22,7 +22,7 @@ use RecursiveIteratorIterator;
 class Policy
 {
     /**
-     * @var array error
+     * @var array<array-key, mixed> error
      */
     private static array $aApplied = array();
 
@@ -246,7 +246,7 @@ class Policy
 
     /**
      * gets the matching policy rules on the current request
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function getPolicyRuleOnCurrentRequest() : array
@@ -278,7 +278,7 @@ class Policy
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public static function getRules() : array
@@ -287,7 +287,7 @@ class Policy
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getRulesApplied() : array
     {

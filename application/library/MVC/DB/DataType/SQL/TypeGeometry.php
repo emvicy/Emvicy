@@ -42,7 +42,7 @@ class TypeGeometry extends FieldTypeConcrete
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return TypeGeometry
      * @throws \ReflectionException
      */
@@ -73,7 +73,7 @@ class TypeGeometry extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -81,7 +81,7 @@ class TypeGeometry extends FieldTypeConcrete
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

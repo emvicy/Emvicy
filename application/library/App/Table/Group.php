@@ -14,12 +14,12 @@ class Group extends Db
     use TraitDbInit;
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected array $aField = array();
 
     /**
-     * @param array $aDbConfig
+     * @param array<array-key, mixed> $aDbConfig
      * @throws \ReflectionException
      */
     public function __construct(array $aDbConfig = array())

@@ -56,7 +56,7 @@ class Db
     public $sCacheValueTableName = '';
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     public $aFieldArrayComplete = array();
 
@@ -67,12 +67,12 @@ class Db
 
     /**
      * @see README.md
-     * @var array
+     * @var array<array-key, mixed>
      */
     public $aConfig = array();
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     public $aForeign = array();
 
@@ -81,7 +81,7 @@ class Db
      * as they will be created and added automatically.
      * You can override this behaviour by using method `setReservedFieldNameArray()` and passing
      * an empty array to it: $oDb->setReservedFieldNameArray(array());
-     * @var array
+     * @var array<array-key, mixed>
      */
     public $aReservedFieldName = array(
         'id',
@@ -91,7 +91,7 @@ class Db
 
     /**
      * array of sql types and their php equivalents
-     * @var array
+     * @var array<array-key, mixed>
      */
     public static $aSqlType = array (
         'bigint' => 'int',
@@ -137,9 +137,9 @@ class Db
 
     /**
      * Db constructor.
-     * @param array $aFields
-     * @param array $aDbConfig
-     * @param array $aAlterTable
+     * @param array<array-key, mixed> $aFields
+     * @param array<array-key, mixed> $aDbConfig
+     * @param array<array-key, mixed> $aAlterTable
      * @throws \ReflectionException
      */
     public function __construct ($aFields = array(), $aDbConfig = array(), $aAlterTable = array())
@@ -183,7 +183,7 @@ class Db
 
     /**
      * creates a string based on (config) host, db name and db port
-     * @param array $aDbConfig
+     * @param array<array-key, mixed> $aDbConfig
      * @return string
      */
     public static function createDbIdentStringOnConfig(array $aDbConfig = array())
@@ -324,7 +324,7 @@ class Db
     }
 
     /**
-     * @param array $aReservedFieldName
+     * @param array<array-key, mixed> $aReservedFieldName
      * @return void
      */
     protected function setReservedFieldNameArray(array $aReservedFieldName = array()) : void
@@ -449,7 +449,7 @@ class Db
 
     /**
      * @usage \MVC\DB\Model\Db::databaseExists()
-     * @param array  $aConfig
+     * @param array<array-key, mixed>  $aConfig
      * @return bool
      * @throws \ReflectionException
      */
@@ -480,7 +480,7 @@ class Db
 
     /**
      * @usage \MVC\DB\Model\Db::createDatabase()
-     * @param array  $aConfig
+     * @param array<array-key, mixed>  $aConfig
      * @return bool success
      * @throws \ReflectionException
      */
@@ -507,7 +507,7 @@ class Db
     }
 
     /**
-     * @param array $aConfig
+     * @param array<array-key, mixed> $aConfig
      * @return bool connected
      * @throws \ReflectionException
      */
@@ -582,8 +582,8 @@ class Db
      *      , 'dateTimeDelivered'   => 'datetime'
      * );
      * @param string $sTable
-     * @param array  $aFields
-     * @param array  $aAlterTable
+     * @param array<array-key, mixed>  $aFields
+     * @param array<array-key, mixed>  $aAlterTable
      * @return false|\PDOStatement
      * @throws \ReflectionException
      */
@@ -868,7 +868,7 @@ class Db
 
     /**
      * returns settings array from extending child class, if set
-     * @return array
+     * @return array<array-key, mixed>
      */
     protected function getFieldArray() : array
     {
@@ -1063,7 +1063,7 @@ class Db
 
     /**
      * @param string $sValue
-     * @return array
+     * @return array<array-key, mixed>
      */
     protected static function getArrayFromEnum(string $sValue = '') : array
     {
@@ -1346,7 +1346,7 @@ class Db
      * @param \MVC\DataType\DTDBWhere[]  $aDTDBWhere
      * @param \MVC\DataType\DTDBOption[] $aDTDBOption
      * @param bool                       $bCacheAtRuntime
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function retrieve(array $aDTDBWhere = array(), array $aDTDBOption = array(), bool $bCacheAtRuntime = true) : array
@@ -1793,7 +1793,7 @@ class Db
      * @param string $sSql
      * @param bool   $bReturnDatatypeArray
      * @param bool   $bCacheAtRuntime
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function fetchAll(string $sSql = '', bool $bReturnDatatypeArray = false, bool $bCacheAtRuntime = false)

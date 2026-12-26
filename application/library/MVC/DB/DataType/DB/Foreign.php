@@ -106,7 +106,7 @@ class Foreign
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return Foreign
      * @throws \ReflectionException
      */
@@ -375,7 +375,7 @@ class Foreign
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -383,7 +383,7 @@ class Foreign
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

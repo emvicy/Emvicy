@@ -16,7 +16,7 @@ class Type_Application_vnd_3gpp_v2x
     use TraitMediaType;
 
     /**
-     * @reference [Sang_Min_Park]
+     * @reference [Dongwook_Kim]
      */
     const DESCRIPTION = 'application/vnd.3gpp.v2x';
 }

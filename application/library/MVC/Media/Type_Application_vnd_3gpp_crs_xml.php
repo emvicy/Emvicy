@@ -16,7 +16,7 @@ class Type_Application_vnd_3gpp_crs_xml
     use TraitMediaType;
 
     /**
-     * @reference [Xu_Chen]
+     * @reference [Dongwook_Kim]
      */
     const DESCRIPTION = 'application/vnd.3gpp.crs+xml';
 }

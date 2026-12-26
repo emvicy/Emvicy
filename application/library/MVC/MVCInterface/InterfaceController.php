@@ -22,6 +22,7 @@ interface InterfaceController
 	 * this method is autom. called by MVC_Application::runTargetClassPreconstruct()
 	 * this methodname is noted in the config:
 	 * $aConfig['MVC_METHODNAME_PRECONSTRUCT']
+	 * @return void
 	 */	
 	public static function __preconstruct();
 

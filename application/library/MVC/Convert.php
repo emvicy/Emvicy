@@ -59,7 +59,7 @@ class Convert
      * gets constant name on its integer value
      * @example $sLevel = Convert::const_value_to_key(1024); # E_USER_NOTICE
      * @param int   $iValue
-     * @param array $aConstant | default: get_defined_constants()
+     * @param array<array-key, mixed> $aConstant | default: get_defined_constants()
      * @return string
      */
     public static function constValueToKey(int $iValue, array $aConstant = array()) : string

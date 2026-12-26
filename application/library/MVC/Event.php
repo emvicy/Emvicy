@@ -26,7 +26,7 @@ use RecursiveIteratorIterator;
 class Event
 {
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     public static array $aEvent = array();
 
@@ -61,7 +61,7 @@ class Event
     /**
      * bind multiple closures to multiple event at once via config array
      * @see      /modules/{module}/etc/event/
-     * @param array $aEvent
+     * @param array<array-key, mixed> $aEvent
      * @return void
      * @throws \ReflectionException
      * @example  $aEvent = ['mvc.reflex.reflect.targetObject.before' => array(
@@ -91,7 +91,7 @@ class Event
      * binds a callback closure to an event
      * @param string   $sEvent
      * @param \Closure $oClosure
-     * @param array    $aDebug
+     * @param array<array-key, mixed>    $aDebug
      * @return void
      * @throws \ReflectionException
      */
@@ -120,7 +120,7 @@ class Event
      * @notice alternative writing to Event::bind()
      * @param string   $sEvent
      * @param \Closure $oClosure
-     * @param array    $aDebug
+     * @param array<array-key, mixed>    $aDebug
      * @return void
      * @throws \ReflectionException
      */
@@ -202,7 +202,7 @@ class Event
 
     /**
      * @param string $sEvent
-     * @return array
+     * @return array<array-key, mixed>
      */
     protected static function getPlaceholderListenerOnEvent(string $sEvent = ''): array
     {
@@ -224,7 +224,7 @@ class Event
     }
 
     /**
-     * @param array      $aBonded
+     * @param array<array-key, mixed>      $aBonded
      * @param mixed|null $mRunPackage
      * @param string     $sRunType
      * @param string     $sPreLog
@@ -323,7 +323,7 @@ class Event
     /**
      * returns array with Listeners of all Events (default), or of the certain event $sEvent
      * @param string $sEvent
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getBonded(string $sEvent = ''): array
     {
@@ -338,7 +338,7 @@ class Event
     /**
      * @notice alternative writing to Event::getBonded()
      * @param string $sEvent
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getListeners(string $sEvent = ''): array
     {

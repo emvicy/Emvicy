@@ -66,7 +66,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @param array  $aMethod
+     * @param array<array-key, mixed>  $aMethod
      * @param string $sPath
      * @param string $sClassMethod
      * @param mixed  $mOptional
@@ -178,7 +178,7 @@ class Route extends AbstractRouteConcrete
 
     /**
      * @param bool $bWildcardsOnly
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getIndices(bool $bWildcardsOnly = false) : array
     {
@@ -190,7 +190,7 @@ class Route extends AbstractRouteConcrete
      *          returns [0 => '/403/', 1 => '/404/']
      * @param string $sKey
      * @param string $sValue
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function getRouteIndexArrayOnKey(string $sKey = 'query', string $sValue = '') : array
     {
@@ -262,7 +262,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @param array $aPathParam
+     * @param array<array-key, mixed> $aPathParam
      * @return void
      * @throws \ReflectionException
      */
@@ -282,7 +282,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function get_aMethod()
     {
@@ -290,7 +290,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public static function get_aMethodRoute()
     {
@@ -298,7 +298,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @param array $aRoute
+     * @param array<array-key, mixed> $aRoute
      * @return void
      */
     public static function set_aRoute(array $aRoute = array())
@@ -307,7 +307,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @param array $aMethod
+     * @param array<array-key, mixed> $aMethod
      * @return void
      */
     public static function set_aMethod(array $aMethod = array())
@@ -316,7 +316,7 @@ class Route extends AbstractRouteConcrete
     }
 
     /**
-     * @param array $aMethodRoute
+     * @param array<array-key, mixed> $aMethodRoute
      * @return void
      */
     public static function set_aMethodRoute(array $aMethodRoute = array())

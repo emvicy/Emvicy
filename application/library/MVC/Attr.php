@@ -25,7 +25,7 @@ class Attr
         $aReflectionAttribute = $oReflectionObject->getAttributes($sClassName, $iFlag);
         $aResult = array();
 
-        /** @var \ReflectionAttribute $oReflectionAttribute */
+        /** @var \ReflectionAttribute<object> $oReflectionAttribute */
         foreach ($aReflectionAttribute as $oReflectionAttribute)
         {
             $aTmp = array();
@@ -48,7 +48,7 @@ class Attr
             return $oInstance;
         }
 
-        /** @var array $aResult */
+        /** @var array<array-key, mixed> $aResult */
         return $aResult;
     }
 }

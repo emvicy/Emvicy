@@ -12,6 +12,7 @@ lint.sh
 .bak
 .trash
 .test
+.test2
 .cache
 .env
 .test*.sql
@@ -19,6 +20,7 @@ lint.sh
 .http-status-codes-1.csv
 .ddev
 ._datatype.php
+._datatype2.php
 .phpstorm.meta.php
 .mvc-websocket-run*
 .codex
