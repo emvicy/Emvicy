@@ -7,7 +7,6 @@
 | Events | Built-in |
 | Policies | Built-in |
 | ORM | Built-in |
-| Migrations | Built-in | 
 | DataType generation | Built-in|
 | Queues | Built-in |
 | Caching | Built-in |

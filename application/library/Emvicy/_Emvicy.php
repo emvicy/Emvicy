@@ -36,7 +36,7 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('run:cron')
-    ->setAliases(['crr'])
+    ->setAliases(['rc'])
     ->setDescription(C_CYAN . "php emvicy run:cron" . C_RESET . ' => runs emvicy cron configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cronrun();
@@ -45,7 +45,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('list:cron')
-    ->setAliases(['crl'])
+    ->setAliases(['lc'])
     ->setDescription(C_CYAN . "php emvicy list:cron" . C_RESET . ' => list cron configuration in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::cronlist();
@@ -57,9 +57,9 @@ $oSymfonyComponentConsoleApplication
 # queue
 
 $oSymfonyComponentConsoleApplication
-    ->register('list:queue')
-    ->setAliases(['ql'])
-    ->setDescription(C_CYAN . "php emvicy list:queue" . C_RESET . ' => list "Queue Key <=> Worker" configuration in a markdown table')
+    ->register('list:worker')
+    ->setAliases(['lw'])
+    ->setDescription(C_CYAN . "php emvicy list:worker" . C_RESET . ' => list "Queue Key <=> Worker" configuration in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::queueList();
 
@@ -72,8 +72,8 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('create:policy')
-    ->setAliases(['pc'])
-    ->setDescription(C_CYAN . "php emvicy create:policy Bar [?module]" . C_RESET . ' => creates a Policy class `Bar` in the primary module; optional in `module`. ')
+    ->setAliases(['cp'])
+    ->setDescription(C_CYAN . "php emvicy create:policy [Name] [?module]" . C_RESET . ' => creates a Policy class `[Name]` in the primary module; optional in module `[?module]`. ')
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -85,7 +85,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('list:policy')
-    ->setAliases(['pl'])
+    ->setAliases(['lp'])
     ->setDescription(C_CYAN . "php emvicy list:policy" . C_RESET . ' => list available Policy configurations in a markdown table')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::policyList();
@@ -97,9 +97,9 @@ $oSymfonyComponentConsoleApplication
 # worker
 
 $oSymfonyComponentConsoleApplication
-    ->register('create:queue:worker')
-    ->setAliases(['wc'])
-    ->setDescription(C_CYAN . "php emvicy create:queue:worker Bar [?module]" . C_RESET . ' => creates a Worker class `Bar` in the primary module; optional in `module`. ')
+    ->register('create:worker')
+    ->setAliases(['cw'])
+    ->setDescription(C_CYAN . "php emvicy create:worker [Name] [?module]" . C_RESET . ' => creates a Worker class `[Name]` in the primary module; optional in module `[?module]`. ')
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -110,9 +110,9 @@ $oSymfonyComponentConsoleApplication
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
-    ->register('run:queue:worker')
-    ->setAliases(['wr'])
-    ->setDescription(C_CYAN . "php emvicy run:queue:worker" . C_RESET . ' => runs "Queue Key <=> Worker" configuration')
+    ->register('run:worker')
+    ->setAliases(['rw'])
+    ->setDescription(C_CYAN . "php emvicy run:worker" . C_RESET . ' => runs "Queue Key <=> Worker" configuration')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::workerRun();
 
@@ -139,7 +139,7 @@ $oSymfonyComponentConsoleApplication
     ->register('clear:cache')
     ->setAliases(['cc'])
     ->addArgument('aParameter', InputArgument::IS_ARRAY)
-    ->setDescription(C_CYAN . "\tphp emvicy clear:cache" . C_RESET . ' => clears all contents of cache directory: ' . C_GREEN . Config::get_MVC_CACHE_DIR() . C_RESET . "\n"
+    ->setDescription(C_CYAN . "\tphp emvicy clear:cache [?…args]" . C_RESET . ' => clears all contents of cache directory: ' . C_GREEN . Config::get_MVC_CACHE_DIR() . C_RESET . "\n"
                      . "\t\t\t\t\t"
                      . 'You can add parameters like ' . C_CYAN . 'php emvicy clear:cache sToken="Foo" iMinutes=10' . C_RESET . ' (see https://emvicy.com/2.x/cache#autoDeleteCache)')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -196,7 +196,7 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('create:datatype:all')
-    ->setAliases(['dt'])
+    ->setAliases(['cda'])
     ->setDescription(C_CYAN . "php emvicy create:datatype:all" . C_RESET . ' => creates datatype classes for all modules')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::datatype();
@@ -205,9 +205,9 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('create:datatype:module')
-    ->setAliases(['dtm'])
-    ->setDescription(C_CYAN . "php emvicy create:datatype:module Foo" . C_RESET . ' => creates datatype classes for module `Foo`')
-    ->addArgument('module', InputArgument::OPTIONAL)
+    ->setAliases(['cdm'])
+    ->setDescription(C_CYAN . "php emvicy create:datatype:module [module]" . C_RESET . ' => creates datatype classes for module `[module]`')
+    ->addArgument('module', InputArgument::REQUIRED)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::datatype($oInputInterface->getArgument('module'));
 
@@ -218,37 +218,30 @@ $oSymfonyComponentConsoleApplication
 # routes
 
 $oSymfonyComponentConsoleApplication
-    ->register('routes:array')
-    ->setAliases(['rt'])
-    ->setDescription(C_CYAN . "php emvicy routes:array" . C_RESET  . ' => lists available routes as array/var_export')
-    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::routes();
-
-        return Command::SUCCESS;
-    });
-$oSymfonyComponentConsoleApplication
-    ->register('routes:json')
-    ->setAliases(['rtj'])
-    ->setDescription(C_CYAN . "php emvicy routes:json" . C_RESET . ' => lists available routes in JSON format')
-    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::routes('json');
-
-        return Command::SUCCESS;
-    });
-$oSymfonyComponentConsoleApplication
     ->register('list:routes')
-    ->setAliases(['rtl'])
-    ->setDescription(C_CYAN . "php emvicy list:routes" . C_RESET . ' => lists available routes in a markdown table')
+    ->setAliases(['lr'])
+    ->setDescription(C_CYAN . "php emvicy list:routes" . C_RESET . ' => lists available routes in a markdown table. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return ' . C_CYAN . 'JSON' . C_RESET . ' Output | '
+                     . 'Add parameter ' . C_CYAN . 'array' . C_RESET . ' to Return ' . C_CYAN . 'ARRAY' . C_RESET . ' (var_export) Output.')
+    ->addArgument('json', InputArgument::OPTIONAL)
+    ->addArgument('array', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::routes('list');
-
+        if (in_array('json', $oInputInterface->getArguments())) {
+            Emvicy::routes('json');
+        }
+        elseif (in_array('array', $oInputInterface->getArguments())) {
+            Emvicy::routes('array');
+        }
+        else {
+            Emvicy::routes('list');
+        }
         return Command::SUCCESS;
     });
 
 $oSymfonyComponentConsoleApplication
     ->register('routes:call')
-    ->setAliases(['rtc'])
-    ->setDescription(C_CYAN . "php emvicy routes:call " . C_RESET
+    ->setAliases(['rc'])
+    ->setDescription(C_CYAN . "php emvicy routes:call [route] [?…args]" . C_RESET
                      . ' => calls a route. Example: ' . C_CYAN . 'php emvicy rtc /' . C_RESET
                      . '. Add named parameters like ' . C_CYAN . 'php emvicy rtc / sToken=null iMinutes=0' . C_RESET)
     ->addArgument('route', InputArgument::REQUIRED)
@@ -267,8 +260,8 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('routes:call-non-blocking')
-    ->setAliases(['rtcnb'])
-    ->setDescription(C_CYAN . "php emvicy routes:call-non-blocking" . C_RESET . ' => calls a route non-blocking. Example: ' . C_CYAN . 'php emvicy rtcnb /' . C_RESET)
+    ->setAliases(['rcnb'])
+    ->setDescription(C_CYAN . "php emvicy routes:call-non-blocking [route]" . C_RESET . ' => calls a route non-blocking. Example: ' . C_CYAN . 'php emvicy rtcnb /' . C_RESET)
     ->addArgument('route', InputArgument::REQUIRED)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
 
@@ -316,83 +309,71 @@ $oSymfonyComponentConsoleApplication
 # check
 
 $oSymfonyComponentConsoleApplication
-    ->register('check:lint:all')
-    ->setAliases(['cla'])
-    ->setDescription(C_CYAN . "php emvicy check:lint:all" . C_RESET . ' => checks the whole application on errors. '
-                     . 'Add parameter ' . C_CYAN . 'verbose' . C_RESET . ' for output. '
-                     . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders.'
-                     . ' Returns: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
-    ->addArgument('verbose', InputArgument::OPTIONAL)
+    ->register('check:lint')
+    ->setAliases(['cli'])
+    ->setDescription(C_CYAN . "php emvicy check:lint [?module] [?vendor] [?json]" . C_RESET . ' => Lints whole application. Optional lints module `[?module]`. '
+                     . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_RESET . ' Output')
+    ->addArgument('module', InputArgument::OPTIONAL)
     ->addArgument('vendor', InputArgument::OPTIONAL)
+    ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
+        $sModule = $oInputInterface->getArgument('module');
+        $bJson = in_array('json', $oInputInterface->getArguments());
+        if (false === in_array($sModule, $aModuleSet['SECONDARY']) && false === in_array($sModule, $aModuleSet['PRIMARY'])) {
+            $sModule = '';
+        }
         Emvicy::lint(
-            '',
-            in_array('verbose', $oInputInterface->getArguments()),
+            $sModule,
+            $bJson,
             in_array('vendor', $oInputInterface->getArguments())
         );
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
-    ->register('check:lint:module')
-    ->setAliases(['clm'])
-    ->setDescription(C_CYAN . "php emvicy check:lint:module Foo" . C_RESET . ' => checks module `Foo` on errors. '
-                     . 'Add parameter ' . C_CYAN . 'verbose' . C_RESET . ' for output. '
-                     . 'Add parameter ' . C_CYAN . 'vendor' . C_RESET . ' to include vendor folders.'
-                     . ' Returns: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
-    ->addArgument('module', InputArgument::REQUIRED)
-    ->addArgument('verbose', InputArgument::OPTIONAL)
-    ->addArgument('vendor', InputArgument::OPTIONAL)
-    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        Emvicy::lint(
-            $oInputInterface->getArgument('module'),
-            in_array('verbose', $oInputInterface->getArguments()),
-            in_array('vendor', $oInputInterface->getArguments())
-        );
-        return Command::SUCCESS;
-    });
-$oSymfonyComponentConsoleApplication
-    ->register('check:test:emvicy')
-    ->setAliases(['cte'])
-    ->setDescription(C_CYAN . "php emvicy check:test:emvicy" . C_RESET . ' => runs Emvicy PHPUnit self-tests && performs an update dry-run on all `composer.json` files (modules included). '
-                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
+    ->register('check:phpunit')
+    ->setAliases(['cpu'])
+    ->setDescription(C_CYAN . "php emvicy check:phpunit [?module] [?json]" . C_RESET . ' => runs PHPUnit on Emvicy Core. '
+                     . 'Optional runs PHPUnit test of module `[?module]`. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_RESET . ' Output')
+    ->addArgument('module', InputArgument::OPTIONAL)
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        $sXmlConfigPathAbs = Config::get_MVC_BASE_PATH() . '/application/library/Test/phpunit.xml';
-        Emvicy::test(
-            $sXmlConfigPathAbs,
-            in_array('json', $oInputInterface->getArguments())
-        );
-
-        return Command::SUCCESS;
-    });
-$oSymfonyComponentConsoleApplication
-    ->register('check:test:module')
-    ->setAliases(['ctm'])
-    ->setDescription(C_CYAN . "php emvicy check:test:module Foo" . C_RESET . ' => runs modules PHPUnit test in module `Foo`. '
-                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"bSuccess":bool,"aMessage":[]}}.' . C_RESET)
-    ->addArgument('module', InputArgument::REQUIRED)
-    ->addArgument('json', InputArgument::OPTIONAL)
-    ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
+        $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
+        $sModule = $oInputInterface->getArgument('module');
+        $bJson = in_array('json', $oInputInterface->getArguments());
         $sXmlConfigPathAbs = Config::get_MVC_BASE_PATH() . '/modules/' . $oInputInterface->getArgument('module') . '/Test/phpunit.xml';
+        if (false === in_array($sModule, $aModuleSet['SECONDARY']) && false === in_array($sModule, $aModuleSet['PRIMARY'])) {
+            $sXmlConfigPathAbs = Config::get_MVC_BASE_PATH() . '/application/library/Test/phpunit.xml';
+        }
         Emvicy::test(
             $sXmlConfigPathAbs,
-            in_array('json', $oInputInterface->getArguments())
+            $bJson
         );
         return Command::SUCCESS;
     });
 $oSymfonyComponentConsoleApplication
-    ->register('check:phpstan:module')
-    ->setAliases(['cpm'])
-    ->setDescription(C_CYAN . "php emvicy check:phpstan:module Foo [?level]" . C_RESET . ' => checks module `Foo` with phpstan. '
-                     . 'Add a check level (0…10) with an int value like ' . C_CYAN . '0' . C_RESET . '.')
-    ->addArgument('module', InputArgument::REQUIRED)
+    ->register('check:phpstan')
+    ->setAliases(['cps'])
+    ->setDescription(C_CYAN . "php emvicy check:phpstan [?module] [?0…10] [?json]" . C_RESET . ' => runs phpstan checks on Emvicy Core. Optional in module `[module]`. '
+                     . 'Add a check level (0…10) with an int value like ' . C_CYAN . '0' . C_RESET . '. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return ' . C_CYAN . 'JSON' . C_RESET . ' Output')
+    ->addArgument('module', InputArgument::OPTIONAL)
     ->addArgument('level', InputArgument::OPTIONAL)
+    ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
-        // clamp the value between 0 and 10
+        $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
+        $sModule = $oInputInterface->getArgument('module');
         $iLevel = min(max((int) $oInputInterface->getArgument('level'), 0), 10);
+        $bJson = in_array('json', $oInputInterface->getArguments());
+        if ( (false === in_array($sModule, $aModuleSet['SECONDARY']) && false === in_array($sModule, $aModuleSet['PRIMARY'])) || true === is_numeric($sModule) ) {
+            $sModule = '';
+        }
         Emvicy::phpstan(
-            $oInputInterface->getArgument('module'),
-            $iLevel
+            $sModule,
+            $iLevel,
+            $bJson,
         );
         return Command::SUCCESS;
     });
@@ -402,10 +383,10 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('create:module')
-    ->setAliases(['mda'])
+    ->setAliases(['cm'])
     ->setDescription(
-        C_CYAN . "\tphp emvicy create:module Foo primary" . C_RESET . " => creates primary module `Foo`\n" .
-        "\t\t\t\t\t" . C_CYAN . "php emvicy create:module Bar secondary" . C_RESET . " => creates secondary module `Bar`\n"
+        C_CYAN . "\tphp emvicy create:module [?module] primary" . C_RESET . " => creates primary module `[?module]`\n" .
+        "\t\t\t\t\t" . C_CYAN . "php emvicy create:module [?module] secondary" . C_RESET . " => creates secondary module `[?module]`\n"
     )
     ->addArgument('sModule', InputArgument::REQUIRED)
     ->addArgument('sModuleType', InputArgument::REQUIRED)
@@ -424,9 +405,9 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('list:module')
-    ->setAliases(['mdl'])
-    ->setDescription(C_CYAN . "php emvicy list:module" . C_RESET . ' => lists available modules in a markdown table. '
-                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' ' . C_GREEN . '{"SECONDARY":{"0":"Captcha","1":"DB","2":"Email","4":"Idolon","5":"InfoService","6":"OpenApi"},"PRIMARY":["Emvicy"]}.' . C_RESET)
+    ->setAliases(['lm'])
+    ->setDescription(C_CYAN . "php emvicy list:module [?json]" . C_RESET . ' => lists available modules in a markdown table. '
+                     . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return: ' . C_CYAN . 'JSON' . C_RESET . ' Output')
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::modules(
@@ -438,8 +419,8 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('create:module:controller')
-    ->setAliases(['mdc'])
-    ->setDescription(C_CYAN . "php emvicy create:module:controller Bar [?module]" . C_RESET . " => creates controller `Bar` in the primary module; optional in `module`. ")
+    ->setAliases(['cmc'])
+    ->setDescription(C_CYAN . "php emvicy create:module:controller [?module]" . C_RESET . " => creates controller `[?module]` in the primary module; optional in `module`. ")
     ->addArgument('sController', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -452,8 +433,8 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('create:module:model')
-    ->setAliases(['mdm'])
-    ->setDescription(C_CYAN . "php emvicy create:module:model Bar [?module]" . C_RESET . " => creates Model `Bar` in the primary module; optional in `module`. ")
+    ->setAliases(['cmm'])
+    ->setDescription(C_CYAN . "php emvicy create:module:model [?module]" . C_RESET . " => creates Model `[?module]` in the primary module; optional in `module`. ")
     ->addArgument('sModel', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -466,8 +447,8 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('create:module:view')
-    ->setAliases(['mdv'])
-    ->setDescription(C_CYAN . "php emvicy create:module:view Bar [?module]" . C_RESET . " => creates View `Bar` in the primary module; optional in `module`. ")
+    ->setAliases(['cmv'])
+    ->setDescription(C_CYAN . "php emvicy create:module:view [?module]" . C_RESET . " => creates View `[?module]` in the primary module; optional in `module`. ")
     ->addArgument('sView', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -484,8 +465,8 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('create:db:table')
-    ->setAliases(['dbt'])
-    ->setDescription(C_CYAN . "php emvicy create:db:table Bar [?module]" . C_RESET . " => creates DB Table `Bar` in the primary module; optional in `module`. ")
+    ->setAliases(['cdt'])
+    ->setDescription(C_CYAN . "php emvicy create:db:table [?module]" . C_RESET . " => creates DB Table `[?module]` in the primary module; optional in `module`. ")
     ->addArgument('sTable', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -498,8 +479,8 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('create:db:tableCollection')
-    ->setAliases(['dbtc'])
-    ->setDescription(C_CYAN . "php emvicy create:db:tableCollection Bar [?module]" . C_RESET . " => creates DB table collection class `Bar` in the primary module; optional in `module`. ")
+    ->setAliases(['cdc'])
+    ->setDescription(C_CYAN . "php emvicy create:db:tableCollection [?module]" . C_RESET . " => creates DB table collection class `[?module]` in the primary module; optional in `module`. ")
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -516,7 +497,7 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('list:event')
-    ->setAliases(['el'])
+    ->setAliases(['le'])
     ->setDescription(C_CYAN . " php emvicy list:event" . C_RESET . " => lists all known event listeners in a markdown table")
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::eventListener();

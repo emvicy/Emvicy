@@ -201,7 +201,7 @@ class Emvicy
         $aQueue = (Config::MODULE()['queue'] ?? array());
         ksort($aQueue);
 
-        echo C_YELLOW . "\n## Queue\n" . C_RESET . "\n";
+        echo C_YELLOW . "\n## Queue / Worker\n" . C_RESET . "\n";
         echo C_CYAN . "config: " . Config::get_MVC_MODULE_PRIMARY_STAGING_CONFIG_DIR() . C_RESET . "\n\n";
 
         echo str_pad('| No', 6, ' ')
@@ -966,36 +966,44 @@ class Emvicy
     /**
      * @param string $sModule
      * @param int    $iLevel
+     * @param bool   $bJson
      * @return void
      * @throws \ReflectionException
      */
-    public static function phpstan(string $sModule = '', int $iLevel = 0)
+    public static function phpstan(string $sModule = '', int $iLevel = 0, bool $bJson = false)
     {
-        if (true === empty($sModule))
-        {
-            echo 'a Module Name is required' . "\n";
-            exit();
-        }
         // clamp the value between 0 and 10
         $iLevel = min(max($iLevel, 0), 10);
         $xPhpstanAbs = Config::get_MVC_APPLICATION_PATH() . '/vendor/bin/phpstan';
-        $sModulePathAbs = Config::get_MVC_MODULES_DIR() . '/' . $sModule;
-        $sNeon = $sModulePathAbs . '/etc/config/' . $sModule . '/config/phpstan.neon';
 
-        $sCmd = $xPhpstanAbs . ' analyze ';
-        (true === file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
-        $sCmd.= ' --level=' . $iLevel . ' ' . $sModulePathAbs;
-        self::shellExecute($sCmd, true);
+        if (false === empty($sModule))
+        {
+            $sPathAbs = Config::get_MVC_MODULES_DIR() . '/' . $sModule;
+            $sNeon = $sPathAbs . '/etc/config/' . $sModule . '/config/phpstan.neon';
+            $sCmd = $xPhpstanAbs . ' analyze ';
+            (true === $bJson) && $sCmd.=  '--error-format=json --no-progress ';
+            (true === file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
+            $sCmd.= ' --level=' . $iLevel . ' ' . $sPathAbs;
+        }
+        else
+        {
+            $sCmd = $xPhpstanAbs . ' analyze ';
+            (true === $bJson) && $sCmd.=  '--error-format=json --no-progress ';
+            $sCmd.=  '-c ' . Config::get_MVC_APPLICATION_PATH() . '/phpstan.neon ';
+        }
+
+        $sResult = self::shellExecute($sCmd, !$bJson);
+        echo $sResult; nl();
     }
 
     /**
      * @param string $sModule
-     * @param bool   $bVerbose
+     * @param bool   $bJson
      * @param bool   $bVendor
      * @return void
      * @throws \ReflectionException
      */
-    public static function lint(string $sModule = '', bool $bVerbose = false, bool $bVendor = false): void
+    public static function lint(string $sModule = '', bool $bJson = false, bool $bVendor = false): void
     {
         // Closure
         $cGetMessage = function (array $aData): array {
@@ -1034,10 +1042,14 @@ class Emvicy
         $sCmd.= " -exec " . PHP_BINARY . " -l {} \;";   # lint
         $sCmd.= " 2>&1";
         $sCmd.= ' | (! ' . which('grep') . ' -v "No syntax errors detected")'; # skip these
-        $sResult = self::shellExecute($sCmd, $bVerbose);
+        if (false === $bJson)
+        {
+            echo $sCmd;
+        }
+        $sResult = self::shellExecute($sCmd, !$bJson);
         $aMessage = $cGetMessage(preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY));
 
-        if (false === $bVerbose)
+        if (true === $bJson)
         {
             if (true === empty($aMessage))
             {
@@ -1471,11 +1483,12 @@ class Emvicy
         }
         elseif ('json' === $sArg)
         {
-            echo json_encode($aIndex);
+            echo json_encode(Convert::objectToArray($aIndex));
         }
         else
         {
-            Debug::varExport($aIndex);
+//            dump($aIndex);
+            var_export(Convert::objectToArray($aIndex));
         }
         nl();
 
