@@ -26,7 +26,7 @@ function smarty_modifier_centToEuro(mixed $iValue = 0, bool $bShowEuroSymbol = t
         $sValue = ($iValue / 100);
     }
 
-    $aValue = explode('.', $sValue);
+    $aValue = explode('.', (string) $sValue);
 
     // Euro value
     $iEuro = $aValue[0];

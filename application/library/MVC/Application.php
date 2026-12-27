@@ -122,6 +122,10 @@ class Application
         if (posix_getuid() != File::info($sIndex)->get_uid())
         {
             $aUser = posix_getpwuid(posix_getuid ());
+            if (false === $aUser)
+            {
+                throw new \RuntimeException('Cannot determine current user');
+            }
 
             die (
                 "\n\tERROR\tCLI - access granted for User `" . File::info($sIndex)->get_name() . "` only "
@@ -139,7 +143,7 @@ class Application
     public static function setServerVarsForCli() : void
     {
         (!array_key_exists (1, $GLOBALS['argv'])) ? $GLOBALS['argv'][1] = '' : false;
-        $aParseUrl = parse_url(($GLOBALS['argv'][1] ?? ''));
+        $aParseUrl = parse_url(($GLOBALS['argv'][1] ?? '')) ?: [];
 
         $_SERVER['REQUEST_METHOD'] = ($_SERVER['REQUEST_METHOD'] ?? 'GET');
         $_SERVER['REQUEST_URI'] = ($_SERVER['REQUEST_URI'] ?? $GLOBALS['argv'][1]);

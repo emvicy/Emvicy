@@ -14,7 +14,7 @@ class ComposerTest extends TestCase
      */
     public function testComposerJsonAudit(): void
     {
-        $aModule = preg_grep('/^([^.])/', scandir($GLOBALS['aConfig']['MVC_MODULES_DIR']));
+        $aModule = preg_grep('/^([^.])/', scandir($GLOBALS['aConfig']['MVC_MODULES_DIR']) ?: []) ?: [];
         $aAudit = array();
         $bSuccess = false;
 

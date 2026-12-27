@@ -57,11 +57,11 @@ class Strings
     {
         $sString = preg_replace('/[^\\pL\d_]+/u', $sReplacement, $sString);
         $sString = trim($sString, $sReplacement);
-        $sString = transliterator_transliterate('de-ASCII; Any-Latin; Latin-ASCII;', $sString);
-        $sString = iconv("utf-8","ascii//translit//ignore", $sString);
+        $sString = transliterator_transliterate('de-ASCII; Any-Latin; Latin-ASCII;', $sString) ?: $sString;
+        $sString = iconv("utf-8","ascii//translit//ignore", $sString) ?: '';
         (true === $bStrToLower) ? $sString = strtolower($sString) : false;
 
-        return (string) preg_replace('/[^-a-zA-Z0-9_]+/', '', $sString);
+        return preg_replace('/[^-a-zA-Z0-9_]+/', '', $sString) ?: '';
     }
 
     /**
@@ -190,7 +190,7 @@ class Strings
 
         // get parsed matches
         preg_match_all($sPattern, $sString, $aJson);
-        $aJson = current($aJson);
+        $aJson = current($aJson) ?: [];
 
         if (true === $bReturnValidJsonOnly)
         {
@@ -333,7 +333,7 @@ class Strings
         $oDOMDocument2->encoding = 'UTF-8';
         $oDOMDocument2->formatOutput = false;
 
-        return trim($oDOMDocument2->saveHTML());
+        return trim($oDOMDocument2->saveHTML() ?: '');
     }
 
     /**
@@ -506,11 +506,18 @@ class Strings
     {
         $iAsciiStart = max(0, min(abs($iAsciiStart), 126));
         $iAsciiEnd = max(0, min(abs($iAsciiEnd), 126));
+        $iMinAscii = min($iAsciiStart, $iAsciiEnd);
+        $iAsciiRange = abs($iAsciiEnd - $iAsciiStart);
         $sString = '';
 
         for ($iCnt = 0; $iCnt < abs($iLength); $iCnt++)
         {
-            $sString.= chr(random_int($iAsciiStart, $iAsciiEnd));
+            if (0 === $iAsciiRange)
+            {
+                $sString .= chr($iMinAscii);
+                continue;
+            }
+            $sString.= chr($iMinAscii + random_int(0, $iAsciiRange));
         }
 
         return $sString;
@@ -572,14 +579,17 @@ class Strings
      */
     protected static function hlh_htmlphp(array $aCode = array()) : string
     {
-        $aPhpCode = $aCode[1];
+        $aPhpCode = $aCode[1] ?? '';
+        $aPhpCode = is_array($aPhpCode) ? implode('', $aPhpCode) : (is_string($aPhpCode) ? $aPhpCode : '');
         $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
         $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
         $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
         $aPhpCode = str_replace('&quot;', '&#34;', $aPhpCode);
         $aPhpCode = str_replace("'", '&#39;', $aPhpCode);
 
-        return '<span style="color:' . constant('HLH_PHP') . '">&#60;?' . $aPhpCode . '?&#62;</span>';
+        $mColor = constant('HLH_PHP');
+        $sColor = is_string($mColor) ? $mColor : '';
+        return '<span style="color:' . $sColor . '">&#60;?' . $aPhpCode . '?&#62;</span>';
     }
 
     /**
@@ -588,12 +598,15 @@ class Strings
      */
     protected static function hlh_htmlcomm(array $aCode = array()) : string
     {
-        $aPhpCode = $aCode[1];
+        $aPhpCode = $aCode[1] ?? '';
+        $aPhpCode = is_array($aPhpCode) ? implode('', $aPhpCode) : (is_string($aPhpCode) ? $aPhpCode : '');
         $aPhpCode = str_replace('&lt;', '&#60;', $aPhpCode);
         $aPhpCode = str_replace('&gt;', '&#62;', $aPhpCode);
         $aPhpCode = str_replace('&amp;', '&#38;', $aPhpCode);
 
-        return '<span style="color:' . constant('HLH_COMM') . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
+        $mColor = constant('HLH_COMM');
+        $sColor = is_string($mColor) ? $mColor : '';
+        return '<span style="color:' . $sColor . '">&#60;!--' . $aPhpCode . '--&#62;</span>';
     }
 
     /**
@@ -629,12 +642,16 @@ class Strings
      */
     protected static function hlh_htmljs(array $aCode = array()) : string
     {
-        $sTagFill = $aCode[1];
-        $sJsCode = $aCode[2];
+        $sTagFill = $aCode[1] ?? '';
+        $sTagFill = is_string($sTagFill) ? $sTagFill : '';
+        $sJsCode = $aCode[2] ?? '';
+        $sJsCode = is_array($sJsCode) ? implode('', $sJsCode) : (is_string($sJsCode) ? $sJsCode : '');
         $sJsCode = str_replace('&lt;', '&#60;', $sJsCode);
         $sJsCode = str_replace('&gt;', '&#62;', $sJsCode);
         $sJsCode = str_replace('&amp;', '&#38;', $sJsCode);
 
-        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . constant('HLH_JS') . '">' . $sJsCode . '</span>&lt;/script&gt;';
+        $mColor = constant('HLH_JS');
+        $sColor = is_string($mColor) ? $mColor : '';
+        return '&lt;script' . $sTagFill . '&gt;<span style="color:' . $sColor . '">' . $sJsCode . '</span>&lt;/script&gt;';
     }
 }

@@ -43,7 +43,7 @@ class MvcDbDataTypeDbBehaviorTest extends TestCase
         self::assertSame('accounts', $foreign->get_sReferenceTable());
         self::assertSame(Foreign::DELETE_CASCADE, $foreign->get_sOnDelete());
         self::assertSame(Foreign::UPDATE_RESTRICT, $foreign->get_sOnUpdate());
-        self::assertSame($data, json_decode($foreign->getPropertyJson(), true));
+        self::assertSame($data, json_decode($foreign->getPropertyJson() ?: '', true));
         self::assertSame($foreign, $foreign->flushProperties());
         self::assertSame(array_fill_keys(array_keys($data), ''), $foreign->getPropertyArray());
     }
@@ -65,7 +65,7 @@ class MvcDbDataTypeDbBehaviorTest extends TestCase
         self::assertSame('display name', $field->get_sComment());
         self::assertSame($field, $field->set_iLength(42));
         self::assertSame(42, $field->get_iLength());
-        self::assertSame($field->getPropertyArray(), json_decode($field->getPropertyJson(), true));
+        self::assertSame($field->getPropertyArray(), json_decode($field->getPropertyJson() ?: '', true));
     }
 
     public function testTableConvertsArrayFieldsPreservesObjectsAndAppends(): void

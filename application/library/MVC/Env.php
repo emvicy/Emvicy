@@ -33,12 +33,14 @@ class Env
         // update existing
         elseif (false === (false === getenv($sKey)) && false === ($sValue === getenv($sKey)))
         {
-            $bPut = (bool)file_put_contents($sPathEnv, str_replace(search: $sKey . '=' . getenv($sKey), replace: $sKey . '=' . $sValue, subject: trim(file_get_contents($sPathEnv))));
+            $sEnvFileContent = file_get_contents($sPathEnv) ?: '';
+            $sCurrentValue = getenv($sKey);
+            $bPut = (bool)file_put_contents($sPathEnv, str_replace(search: $sKey . '=' . $sCurrentValue, replace: $sKey . '=' . $sValue, subject: trim($sEnvFileContent)));
         }
         // add for new
         elseif (true === (false === getenv($sKey)))
         {
-            $bPut = (bool)file_put_contents(filename: $sPathEnv, data: trim(file_get_contents($sPathEnv)) . "\n" . $sKey . '=' . $sValue . "\n");
+            $bPut = (bool)file_put_contents(filename: $sPathEnv, data: trim(file_get_contents($sPathEnv) ?: '') . "\n" . $sKey . '=' . $sValue . "\n");
         }
 
         if (false === $bPut)
@@ -80,7 +82,7 @@ class Env
         $sPathEnv = self::getEnvFileAbsPath($sPathEnv);
         $aEnvContent = array_values(
             array_filter(
-                array: file($sPathEnv),
+                array: file($sPathEnv) ?: [],
                 callback: fn(string $sLine) : bool => (bool) trim($sLine)
             )
         );

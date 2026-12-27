@@ -30,7 +30,7 @@ class Route extends AbstractRouteConcrete
             : false
         ;
 
-        if (false === in_array('MVC\\MVCInterface\\InterfaceRoute', class_implements($sRouteClassConcrete)))
+        if (false === in_array('MVC\\MVCInterface\\InterfaceRoute', class_implements($sRouteClassConcrete) ?: []))
         {
             $sMsg = "# ERROR\nMake sure `" . $sRouteClassConcrete . "` **implements** `\MVC\MVCInterface\InterfaceRoute`" . "\n\n";
             Error::error(trim(strip_tags($sMsg)));

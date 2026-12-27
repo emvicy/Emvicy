@@ -18,7 +18,7 @@ echo "# - a-zA-Z only\n\n";
 
 while (true)
 {
-    $sModuleName = readline('[' . $sFallback . ']: ');
+    $sModuleName = readline('[' . $sFallback . ']: ') ?: '';
     $sModuleName = trim($sModuleName);
 
     if (true === empty($sModuleName))

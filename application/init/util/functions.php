@@ -39,7 +39,8 @@ function stop()
         (false === class_exists('\MVC\Request', true))
     )
     {
-        die("\nstop at: \n- File: " . debug_backtrace(limit: 1)[0]['file']. "\n- Line: " . debug_backtrace(limit: 1)[0]['line'] . "\n");
+        $aTrace = debug_backtrace(limit: 1)[0] ?? [];
+        die("\nstop at: \n- File: " . ($aTrace['file'] ?? '') . "\n- Line: " . ($aTrace['line'] ?? 0) . "\n");
     }
 
     $aDebug = \MVC\Debug::prepareBacktraceArray(debug_backtrace(limit: 2));
@@ -78,6 +79,7 @@ function dct()
  */
 function pr($mData, string $sSeparator = "\n")
 {
+    $sSeparator = ($sSeparator === '') ? "\n" : $sSeparator;
     if (true === is_string($mData))
     {
         echo ('cli' === php_sapi_name())
@@ -146,7 +148,7 @@ function mvcConfigLoader(array $aConfig = array())
     $aConfig['MVC_CONFIG_DIR'] = realpath(__DIR__ . '/../../../') . '/config';
 
     // load main config from /config/*.php
-    foreach (glob ($aConfig['MVC_CONFIG_DIR'] . '/*.php') as $sFile)
+    foreach (glob ($aConfig['MVC_CONFIG_DIR'] . '/*.php') ?: [] as $sFile)
     {
         require_once $sFile;
         $sFile = null;
@@ -182,7 +184,7 @@ function mvcConfigLoader(array $aConfig = array())
             if (file_exists($aConfig['MVC_MODULES_DIR'] . '/' . $sModule . '/etc/config/'))
             {
                 // load common config files
-                foreach (glob ($aConfig['MVC_MODULES_DIR'] . '/' . $sModule . '/etc/config/*.php') as $sFile)
+                foreach (glob ($aConfig['MVC_MODULES_DIR'] . '/' . $sModule . '/etc/config/*.php') ?: [] as $sFile)
                 {
                     require_once $sFile;
                 }

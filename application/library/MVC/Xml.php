@@ -47,7 +47,7 @@ class Xml
             class_name: "SimpleXMLElement",
             options: LIBXML_NOCDATA
         );
-        $sJson = json_encode(value: $oXml);
+        $sJson = json_encode(value: $oXml) ?: '';
         $sJson = str_replace(
             search: '"@attributes":',
             replace: '"attributes":',

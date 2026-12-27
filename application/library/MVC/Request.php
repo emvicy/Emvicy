@@ -50,12 +50,13 @@ class Request
         $oDTRequestIn->set_pathArray(RequestHelper::getPathArrayOnUrl($oDTRequestIn->get_full()));
 
         $oDTRequestIn->set_requestMethod(self::getTheServerRequestMethod());
-        $oDTRequestIn->set_input(file_get_contents("php://input"));
+        $oDTRequestIn->set_input(file_get_contents("php://input") ?: '');
         $oDTRequestIn->set_isSecure(Config::get_MVC_SECURE_REQUEST());
         parse_str($oDTRequestIn->get_query(), $aQueryArray);
         $oDTRequestIn->set_queryArray($aQueryArray);
         $oDTRequestIn->set_headerArray(self::getTheHeaderArray());
-        $oDTRequestIn->set_pathParamArray(self::getThePathParam());
+        $mPathParam = self::getThePathParam();
+        $oDTRequestIn->set_pathParamArray(is_array($mPathParam) ? $mPathParam : []);
         $oDTRequestIn->set_ip(self::getTheIpAddress());
         $oDTRequestIn->set_cookieArray($_COOKIE);
         $oDTRequestIn->set_isCli(self::itIsCli());

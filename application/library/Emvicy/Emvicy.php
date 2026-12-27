@@ -109,7 +109,7 @@ class Emvicy
      */
     public static function get_stdin(int $iLength = 10): string
     {
-        return trim(fread(STDIN, $iLength));
+        return trim(fread(STDIN, max(1, $iLength)) ?: '');
     }
 
     /**
@@ -1047,7 +1047,7 @@ class Emvicy
             echo $sCmd;
         }
         $sResult = self::shellExecute($sCmd, !$bJson);
-        $aMessage = $cGetMessage(preg_split("@\n@", $sResult, -1, PREG_SPLIT_NO_EMPTY));
+        $aMessage = $cGetMessage(preg_split("@\n@", $sResult ?: '', -1, PREG_SPLIT_NO_EMPTY) ?: []);
 
         if (true === $bJson)
         {
@@ -1114,7 +1114,7 @@ class Emvicy
 
         UPDATE_MODULES_VENDOR_LIBS: {
 
-            $aModule = preg_grep('/^([^.])/', scandir($GLOBALS['aConfig']['MVC_MODULES_DIR']));
+            $aModule = preg_grep('/^([^.])/', scandir($GLOBALS['aConfig']['MVC_MODULES_DIR']) ?: []) ?: [];
 
             foreach ($aModule as $sModule)
             {
@@ -1416,7 +1416,7 @@ class Emvicy
 
         if ('list' === $sArg)
         {
-            $iMaxLengthRoute = (false === empty(Route::getIndices())) ? max(array_map('strlen', Route::getIndices())) + 6 : 6;
+            $iMaxLengthRoute = max(array_map('strlen', Route::getIndices()) ?: [0]) + 6;
             $iCnt = 1;
             $aRouteList = array();
 

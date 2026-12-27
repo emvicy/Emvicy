@@ -37,7 +37,7 @@ class Debug
         echo ('array' === gettype($mData)) ? ', items: ' . count($mData) : '';
         echo "\n";
         self::varExport($mData);
-        $sData = trim(ob_get_contents());
+        $sData = trim(ob_get_contents() ?: '');
         $sData = str_replace("=>\n", '=>', $sData);
         $sData = str_replace("=> \n", '=>', $sData);
         ob_end_clean();
@@ -329,7 +329,7 @@ class Debug
                 '',
                 $sTokenRight . '$1',
                 ' => ' . $sTokenLeft,
-            ], $aData);
+            ], $aData ?: []) ?: [];
             $sExport = join(PHP_EOL, array_filter([$sTokenLeft] + $aData));
         }
 

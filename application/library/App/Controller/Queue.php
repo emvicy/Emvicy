@@ -91,6 +91,10 @@ class Queue extends Controller
             Event::run('app.controller.queue.worker', 'pid: ' . getmypid() . ', id: ' . $iIdQueue . "\t" . $sWorkerClassConcreteJob);
 
             // call worker with queue key
+            if (false === is_callable($sWorkerClassConcreteJob))
+            {
+                throw new \LogicException('Worker concreteJob method is not callable');
+            }
             $sWorkerClassConcreteJob($iIdQueue);
         }
         // call Worker (he takes a job for himself)

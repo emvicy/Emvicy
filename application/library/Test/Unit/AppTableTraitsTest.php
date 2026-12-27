@@ -31,6 +31,9 @@ class AppTableTraitsTestSubject
     /** @var list<string> */
     public array $activated = [];
 
+    /**
+     * @return ($property is 'oAppTableGroup' ? Group : ($property is 'oAppTableQueue' ? Queue : User))
+     */
     protected function activate(string $property): object
     {
         $this->activated[] = $property;

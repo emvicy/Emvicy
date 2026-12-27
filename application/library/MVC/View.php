@@ -166,7 +166,7 @@ class View extends Smarty
         );
 
         // Load Template and render
-        $sTemplate = (true === is_file($this->sTemplate)) ? file_get_contents ($this->sTemplate, true) : '';
+        $sTemplate = (true === is_file($this->sTemplate)) ? (file_get_contents($this->sTemplate) ?: '') : '';
         $this->renderString($sTemplate);
 
         Event::run('mvc.view.render.after',

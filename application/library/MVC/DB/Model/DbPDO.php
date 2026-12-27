@@ -89,6 +89,12 @@ class DbPDO extends \PDO
     {
         Event::run('mvc.db.model.dbpdo.fetchRow.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
         $oStmt = $this->query($sSql);
+
+        if (false === $oStmt)
+        {
+            return false;
+        }
+
         $aRow = $oStmt->fetch(\PDO::FETCH_ASSOC);
         $oStmt->closeCursor();
 

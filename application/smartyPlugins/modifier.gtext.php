@@ -27,13 +27,15 @@ function smarty_modifier_gtext(string $sString = '', string $sDomain = 'term', s
     // Fallback lang
     if ('' === $sLang)
     {
-        if (isset(\MVC\Session::is()->get('APP')['LANG']))
+        $mSessionLang = \MVC\Session::is()->get('APP')['LANG'] ?? null;
+        if (is_string($mSessionLang))
         {
-            $sLang = str_replace('-', '_', \MVC\Session::is()->get('APP')['LANG']);
+            $sLang = str_replace('-', '_', $mSessionLang);
         }
         else
         {
-            $sLang = str_replace('-', '_', \Locale::getDefault());
+            $sDefaultLocale = \Locale::getDefault();
+            $sLang = str_replace('-', '_', $sDefaultLocale);
         }
     }
 

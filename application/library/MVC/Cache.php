@@ -61,11 +61,11 @@ class Cache
 
         if (file_exists($sFilename))
         {
-            $sContent = Convert::unserialize(
-                base64_decode(
-                    file_get_contents($sFilename)
-                )
-            );
+            $sEncodedContent = file_get_contents($sFilename);
+            if (false !== $sEncodedContent)
+            {
+                $sContent = Convert::unserialize(base64_decode($sEncodedContent));
+            }
         }
 
         return $sContent;

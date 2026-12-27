@@ -25,7 +25,7 @@ lint.sh
 .mvc-websocket-run*
 
 .codex
-phpstan.neon
+#phpstan.neon
 phpstan.txt
 AGENTS.md
 AI_CONTEXT.md

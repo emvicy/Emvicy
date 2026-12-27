@@ -31,15 +31,16 @@ trait TraitDataType
             return '';
         }
 
-        $sDocComment = $oReflectionProperty->getDocComment();
-        $sResult = trim(str_replace(['*', '/', $sDocCommentKey], '', current(array_filter(array_map(
+        $sDocComment = $oReflectionProperty->getDocComment() ?: '';
+        $sDocLine = current(array_filter(array_map(
             function($sLine) use ($sDocCommentKey) {
                 if (stristr($sLine, $sDocCommentKey)) {
                     return $sLine;
                 }
             },
             array_map('trim', explode("\n", $sDocComment))
-        )))));
+        ))) ?: '';
+        $sResult = trim(str_replace(['*', '/', $sDocCommentKey], '', $sDocLine));
 
         return $sResult;
     }

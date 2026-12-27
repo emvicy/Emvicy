@@ -54,9 +54,10 @@ class Date
      */
     public static function getAmountOfWeekNumbersOfYear(int $iYear = 0) : int
     {
-        $iYear = (0 === $iYear) ? date('Y') : $iYear;
+        $iYear = (0 === $iYear) ? (int) date('Y') : $iYear;
 
-        return (int) idate('W', mktime(0, 0, 0, 12, 28, $iYear));
+        $iTimestamp = mktime(0, 0, 0, 12, 28, $iYear);
+        return (int) idate('W', $iTimestamp ?: 0);
     }
 
     /**
@@ -69,9 +70,10 @@ class Date
     public static function dateIsBetween2Dates(string $sDateIsoRangeStart = '', string $sDateIsoRangeEnd = '', string $sDateIso = '') : bool
     {
         // Fallback: today
-        ('' === $sDateIso) ? $sDateIso = date('Y-m-d', strtotime(date('Y-m-d'))) : false;
-        ('' === $sDateIsoRangeStart) ? $sDateIsoRangeStart = date('Y-m-d', strtotime(date('Y-m-d'))) : false;
-        ('' === $sDateIsoRangeEnd) ? $sDateIsoRangeEnd = date('Y-m-d', strtotime(date('Y-m-d'))) : false;
+        $iToday = strtotime(date('Y-m-d')) ?: time();
+        ('' === $sDateIso) ? $sDateIso = date('Y-m-d', $iToday) : false;
+        ('' === $sDateIsoRangeStart) ? $sDateIsoRangeStart = date('Y-m-d', $iToday) : false;
+        ('' === $sDateIsoRangeEnd) ? $sDateIsoRangeEnd = date('Y-m-d', $iToday) : false;
 
         if (($sDateIso >= $sDateIsoRangeStart) && ($sDateIso <= $sDateIsoRangeEnd))
         {
@@ -108,8 +110,8 @@ class Date
         $aDateIso['week'] = $iCalendarWeek;
         $aDateIso['dateStart'] = $oDateTime->setISODate($iYear, $iCalendarWeek)->format('Y-m-d');
         $aDateIso['dateEnd'] = $oDateTime->modify('+6 days')->format('Y-m-d');
-        $aDateIso['dayStart'] = date('l', strtotime($aDateIso['dateStart']));
-        $aDateIso['dayEnd'] = date('l', strtotime($aDateIso['dateEnd']));
+        $aDateIso['dayStart'] = date('l', strtotime($aDateIso['dateStart']) ?: 0);
+        $aDateIso['dayEnd'] = date('l', strtotime($aDateIso['dateEnd']) ?: 0);
 
         $oDTDateWeekInfo = DTDateWeekInfo::create($aDateIso);
 

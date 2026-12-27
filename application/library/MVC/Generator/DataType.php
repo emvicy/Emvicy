@@ -770,8 +770,8 @@ class DataType
     private function createMagics()
     {
         $sContent = '';
-        $sContent.= "\t/**\n\t * @return false|string JSON\n\t */\n\tpublic function __toString()\n\t{
-        return " . '$this->getPropertyJson();' . "\n\t}\n\n";
+        $sContent.= "\t/**\n\t * @return string JSON\n\t */\n\tpublic function __toString()\n\t{
+        return " . '($this->getPropertyJson() ?: \'\');' . "\n\t}\n\n";
 
         return $sContent;
     }

@@ -78,9 +78,10 @@ class Registry
 		if (!array_key_exists ($sIndex, self::$_aStorage))
 		{
             $aDebug = debug_backtrace(limit: 1);
+            $aTrace = $aDebug[0] ?? [];
             $sMsg = "Registry Key unknown. No entry is registered for key '$sIndex'."
-                . ' ' . $aDebug[0]['file']
-                . ', ' . $aDebug[0]['line']
+                . ' ' . ($aTrace['file'] ?? '')
+                . ', ' . ($aTrace['line'] ?? 0)
             ;
 
             Error::exception(new ErrorException ($sMsg, 0, E_USER_ERROR, __FILE__, __LINE__));

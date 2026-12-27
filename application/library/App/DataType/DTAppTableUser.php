@@ -456,11 +456,11 @@ class DTAppTableUser extends \MVC\DB\DataType\DB\TableDataType
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return $this->getPropertyJson() ?: '';
 	}
 
 	/**

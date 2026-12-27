@@ -29,7 +29,15 @@ class File
         }
 
         $aStat = @stat($sFilePathAbs);
-        $aInfo = @posix_getpwuid($aStat['uid']);
+        $aInfo = [];
+        if (false !== $aStat)
+        {
+            $aUser = @posix_getpwuid($aStat['uid']);
+            if (false !== $aUser)
+            {
+                $aInfo = $aUser;
+            }
+        }
         $aInfo['path'] = $sFilePathAbs;
         $aInfo['is_file'] = @is_file($sFilePathAbs);
         $aInfo['is_dir'] = @is_dir($sFilePathAbs);
@@ -147,16 +155,19 @@ class File
 
             if (true === is_array($mHeader))
             {
+                $mStatus = $mHeader[0] ?? '';
+                $sStatus = is_array($mStatus) ? implode(' ', $mStatus) : $mStatus;
                 if (true === $bFollowRedirect)
                 {
-                    if (true === (bool) strpos(haystack: $mHeader[0], needle: '301') || true === (bool) strpos(haystack: $mHeader[0], needle: '302'))
+                    if ((str_contains($sStatus, '301') || str_contains($sStatus, '302')) && isset($mHeader['Location']))
                     {
-                        $sLocation = $mHeader['Location'];
-                        return self::isAvailable(sLocation: $sLocation, bFollowRedirect: false);
+                        $mLocation = $mHeader['Location'];
+                        $sRedirectLocation = is_array($mLocation) ? (current($mLocation) ?: '') : $mLocation;
+                        return self::isAvailable(sLocation: $sRedirectLocation, bFollowRedirect: false);
                     }
                 }
 
-                $bAvailable = (bool) strpos(($mHeader[0] ?? ''), '200');
+                $bAvailable = str_contains($sStatus, '200');
             }
         }
         // file
@@ -208,6 +219,10 @@ class File
         }
 
         $sContent = file_get_contents($sSourceFile);
+        if (false === $sContent)
+        {
+            return false;
+        }
         $aToken = token_get_all($sContent);
         $sNotice = $aToken[1][1];
         $sMinified = php_strip_whitespace($sSourceFile);

@@ -164,6 +164,10 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
         list($sClass, $sMethod) = explode('::', $sClassMethod);
         (true === empty($mOptional)) ? $mOptional = null : false;
         $aRequestMethodAssigned = array(strtoupper($sRequestMethod));
+        if (false === class_exists($sClass))
+        {
+            throw new \InvalidArgumentException('Route controller class does not exist: ' . $sClass);
+        }
         $oReflectionClass = new ReflectionClass($sClass);
 
         // save all assigned Request Methods
@@ -182,14 +186,15 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
         ((true === empty($sTag)) ? $sTag = Strings::seofy((('*' === $sRequestMethod) ? 'any' : $sRequestMethod) . '.' . $sClass . '-' . $sMethod . '-' . implode('-', $aRequestMethodAssigned)) : false);
 
         // create DTRoute object
+        $sModuleName = explode(chr(92), $sClass)[0];
         $oDTRoute = DTRoute::create()
             ->set_path($sPath)
             ->set_requestMethod(strtoupper($sRequestMethod))
             ->set_methodsAssigned($aRequestMethodAssigned)
             ->set_query($sClassMethod)
-            ->set_module(current(preg_split('%\\\%', $sClass, -1, PREG_SPLIT_NO_EMPTY)))
+            ->set_module($sModuleName)
             ->set_class($sClass)
-            ->set_classFile($oReflectionClass->getFileName())
+            ->set_classFile($oReflectionClass->getFileName() ?: '')
             ->set_method($sMethod)
             ->set_additional($mOptional)
             ->set_tag($sTag)
@@ -330,6 +335,10 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
 
         foreach ($aIndex as $sIndex)
         {
+            if (false === is_string($sIndex))
+            {
+                continue;
+            }
             // cut off "*"
             $sIndexCutOff = substr($sIndex, 0, -1);
 
@@ -354,14 +363,18 @@ class _ConcreteRoute extends MVCAbstract\AbstractRouteConcrete
     public static function getPathOnPlaceholderIndex(string $sPath = '', array $aIndex = array()) : string
     {
         // Request
-        $aPartPath = preg_split('@/@', $sPath, -1, PREG_SPLIT_NO_EMPTY);
+        $aPartPath = preg_split('@/@', $sPath, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $iLengthPath = count($aPartPath);
         (true === empty($aIndex)) ? $aIndex = self::getIndices() : false;
 
         // iterate routes
         foreach ($aIndex as $sValue)
         {
-            $aRoute = preg_split('@/@', $sValue, -1, PREG_SPLIT_NO_EMPTY);
+            if (false === is_string($sValue))
+            {
+                continue;
+            }
+            $aRoute = preg_split('@/@', $sValue, -1, PREG_SPLIT_NO_EMPTY) ?: [];
             $iLengthRoute = count($aRoute);
 
             // skip routes without * at the end if they are shorter than the requested path

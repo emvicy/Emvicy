@@ -244,7 +244,7 @@ class Db
             try
             {
                 $oStmt->execute();
-                $oStmt->closeCursor();
+                if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             }
             catch (\Exception $oException)
             {
@@ -304,7 +304,7 @@ class Db
             try
             {
                 $oStmt->execute();
-                $oStmt->closeCursor();
+                if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             }
             catch (\Exception $oException)
             {
@@ -468,7 +468,7 @@ class Db
             $oStmt = $oPDO->prepare("SELECT SCHEMA_NAME FROM INFORMATION_SCHEMA.SCHEMATA WHERE SCHEMA_NAME = :dbname");
             $oStmt->bindValue(':dbname', $aConfig['db']['dbname'], \PDO::PARAM_STR);
             $bExists = (true === $oStmt->execute() && $oStmt->rowCount() > 0);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch(\PDOException $oPDOException)
         {
@@ -635,7 +635,7 @@ class Db
         try
         {
             $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oException)
         {
@@ -659,7 +659,7 @@ class Db
          * all other field names declared in db class are sorted after those keys
          */
         $aField = array_keys($this->getFieldInfo(bAvoidReserved: false));
-        $aResult = preg_grep('%^id_%', $aField);
+        $aResult = preg_grep('%^id_%', $aField) ?: [];
         $sPredecessor = end($aResult);
         (false === $sPredecessor) ? $sPredecessor = 'id' : false;
 
@@ -670,7 +670,7 @@ class Db
             Event::run('mvc.db.model.db.reOrder.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
 
             $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             $sPredecessor = $sFieldName;
         }
     }
@@ -713,7 +713,8 @@ class Db
         $sSql = "ALTER TABLE " . $this->sTableName . " MODIFY `" . $sFieldName . "` " . $sFieldSetting . " AFTER `" . $sAfter . "`";
         Event::run('mvc.db.model.db.moveColumn.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
 
-        return self::getDbPdo(sMode: 'write')->query($sSql)->closeCursor();
+        $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
+        return ($oStmt instanceof \PDOStatement) ? $oStmt->closeCursor() : false;
     }
 
     /**
@@ -791,6 +792,10 @@ class Db
         // DELETE
         foreach ($aDelete as $sFieldName)
         {
+            if (false === is_string($sFieldName))
+            {
+                continue;
+            }
             $oDTDBConstraint = $this->getConstraintInfo($sFieldName);
             $sSql = '';
 
@@ -807,7 +812,7 @@ class Db
             try
             {
                 $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
-                $oStmt->closeCursor();
+                if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             }
             catch (\Exception $oException)
             {
@@ -833,7 +838,7 @@ class Db
             try
             {
                 $oStmt = self::getDbPdo(sMode: 'write')->query ($sSql);
-                $oStmt->closeCursor();
+                if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             }
             catch (\Exception $oException)
             {
@@ -853,7 +858,7 @@ class Db
             try
             {
                 $oStmt = self::getDbPdo(sMode: 'write')->query ($sSql);
-                $oStmt->closeCursor();
+                if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
             }
             catch (\Exception $oException)
             {
@@ -942,7 +947,7 @@ class Db
         ('' !== $sFieldName) ? $oStmt->bindValue(':sFieldName', $sFieldName, \PDO::PARAM_STR) : false;
         $oStmt->execute();
         $aFieldName = $oStmt->fetchAll(\PDO::FETCH_ASSOC);
-        $oStmt->closeCursor();
+        if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
 
         foreach ($aFieldName as $aValue)
         {
@@ -972,8 +977,8 @@ class Db
             $sDefString = $sType;
             $sType = strtolower($sType);
             $sType = trim($sType);
-            $sType = trim(strtok($sType, '('));
-            $sType = trim(strtok($sType, ' '));
+            $sType = trim(strtok($sType, '(') ?: '');
+            $sType = trim(strtok($sType, ' ') ?: '');
             $sType = preg_replace('/[^a-zA-Z]+/', '', $sType);
 
             if (isset(self::$aSqlType[$sType]))
@@ -1071,7 +1076,7 @@ class Db
         $sPattern = '/enum(\:|\.|\s)*\([\p{L}\p{M}\p{Z}\p{S}\p{N}\p{P}\p{C}]*\)/i';
         preg_match($sPattern, $sValue, $aMatch);
         $sMatch = current($aMatch);
-        $sMatch = trim(str_replace('enum', '', $sMatch));
+        $sMatch = trim(str_replace('enum', '', $sMatch ?: ''));
         $sMatch = substr($sMatch, 1, -1);
         $aValue = array_filter(explode(',', $sMatch));
         $aValue = array_map('trim', $aValue);
@@ -1115,14 +1120,14 @@ class Db
             $oStmt->execute();
             $aConstraint = ('' === $sFieldName) ? $oStmt->fetchAll(\PDO::FETCH_ASSOC) : $oStmt->fetch(\PDO::FETCH_ASSOC);
             (false === is_array($aConstraint)) ? $aConstraint = array() : false;
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oException)
         {
             Error::exception($oException);
         }
 
-        $oDTDBConstraint = Constraint::create($aConstraint);
+        $oDTDBConstraint = Constraint::create($aConstraint ?: []);
 
         return $oDTDBConstraint;
     }
@@ -1158,7 +1163,7 @@ class Db
         array_map(
             function($sValue) use(&$aTableDataType){
                 $sKey = key($aTableDataType);
-                if (true === $this->fieldIsForeignKey($sKey) && 0 == $sValue)
+                if (is_string($sKey) && true === $this->fieldIsForeignKey($sKey) && 0 == $sValue)
                 {
                     $aTableDataType[$sKey] = null;
                 }
@@ -1233,7 +1238,7 @@ class Db
             $oStmt->execute();
             $iId = self::getDbPdo(sMode: 'write')->lastInsertId();
             $oTableDataType->set_id((int) $iId);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oExc)
         {
@@ -1269,7 +1274,7 @@ class Db
 
         if (true === $bCacheAtRuntime)
         {
-            $sRegistryKey = $this->sTableName . '.' . __METHOD__ . '.' . md5(json_encode(Convert::objectToArray($oTableDataType)));
+            $sRegistryKey = $this->sTableName . '.' . __METHOD__ . '.' . md5(json_encode(Convert::objectToArray($oTableDataType)) ?: '');
 
             if (true === Registry::isRegistered($sRegistryKey))
             {
@@ -1424,7 +1429,7 @@ class Db
         {
             $oStmt->execute();
             $aFetchAll = $oStmt->fetchAll(\PDO::FETCH_ASSOC);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oException)
         {
@@ -1510,7 +1515,7 @@ class Db
         {
             $oStmt->execute();
             $aFetchAll = $oStmt->fetchAll(\PDO::FETCH_ASSOC);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
 
             if(count($aFetchAll) > 1 || true === $bIsGroup)
             {
@@ -1667,7 +1672,7 @@ class Db
         try
         {
             $oStmt->execute();
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oException)
         {
@@ -1881,7 +1886,7 @@ class Db
         try
         {
             $bDelete = $oStmt->execute();
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
         catch (\Exception $oExc)
         {
@@ -1904,7 +1909,7 @@ class Db
     {
         if (true === $bCacheAtRuntime)
         {
-            $sRegistryKey = $this->sTableName . '.' . __FUNCTION__ . '.' . md5(json_encode($iId . $sFieldName));
+            $sRegistryKey = $this->sTableName . '.' . __FUNCTION__ . '.' . md5(json_encode($iId . $sFieldName) ?: '');
 
             if (true === Registry::isRegistered($sRegistryKey))
             {
@@ -1998,7 +2003,7 @@ class Db
             Event::run('mvc.db.model.db.dropIndices.sql', $sSql . (' /* ' . Log::prepareDebug(debug_backtrace(limit: 1)) . ' */ ') . "\n");
 
             $oStmt = self::getDbPdo(sMode: 'write')->query($sSql);
-            $oStmt->closeCursor();
+            if ($oStmt instanceof \PDOStatement) { $oStmt->closeCursor(); }
         }
     }
 

@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use MVC\Config;
+use MVC\Error;
 use MVC\Event;
 use MVC\Registry;
 use MVC\Route;
@@ -30,6 +31,11 @@ class Menu
             : false
         ;
         Event::run('app.model.menu.build.before', $aMenuConfig);
+
+        if (false === is_callable($sCallback))
+        {
+            Error::error('Menu callback is not callable');
+        }
 
         // walk config array and build menus
         foreach ($aMenuConfig as $sMenuName => $aMenu)
@@ -109,7 +115,7 @@ class Menu
                 $aProperty = [
                     // cut off any * from path ending
                     'sUrl' => (true === str_ends_with($oRoute->get_path(), '*')) ? substr($oRoute->get_path(), 0, -1) : $oRoute->get_path(),
-                    'sText' => ((true === is_object($oRoute->get_additional())) ? $oRoute->get_additional()->get_sTitle() : $sId)
+                    'sText' => ((is_object($oRoute->get_additional()) && method_exists($oRoute->get_additional(), 'get_sTitle')) ? $oRoute->get_additional()->get_sTitle() : $sId)
                 ];
 
                 if (isset($aSub))

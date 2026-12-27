@@ -63,7 +63,7 @@ class Process
         }
 
         $sCommand = 'cd ' . Config::get_MVC_PUBLIC_PATH() . '; ' . Config::get_MVC_BIN_PHP_BINARY() . ' index.php "' . $sRoute . '"' . ' > /dev/null 2>/dev/null & echo $!';
-        $iPid = (int) trim(shell_exec($sCommand));
+        $iPid = (int) trim(shell_exec($sCommand) ?: '');
         self::savePid($iPid);
 
         /** @todo event logging */
@@ -106,7 +106,11 @@ class Process
         if (true === $bFork)
         {
             register_shutdown_function('\MVC\Process::deletePidFile', getmypid());
-            self::savePid(getmypid());
+            $iPid = getmypid();
+            if (false !== $iPid)
+            {
+                self::savePid($iPid);
+            }
 
             $sControllerClassName = get_class($oObject);
             $oReflectionMethod = new ReflectionMethod($sControllerClassName, $sMethod);

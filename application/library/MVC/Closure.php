@@ -54,14 +54,25 @@ class Closure
         $sFileName = $oReflectionFunction->getFileName();
         $iStartLine = $oReflectionFunction->getStartLine();
         $iEndLine = $oReflectionFunction->getEndLine();
-        $aExplode = explode(PHP_EOL, file_get_contents($sFileName));
+        if (false === $sFileName || false === $iStartLine || false === $iEndLine)
+        {
+                throw new \RuntimeException('Cannot read source for closure');
+        }
+        $sFileContent = file_get_contents($sFileName);
+        if (false === $sFileContent)
+        {
+            throw new \RuntimeException('Cannot read closure source file');
+        }
+        $aExplode = explode(PHP_EOL, $sFileContent);
         $aExplode = array_slice($aExplode, ($iStartLine - 1), ($iEndLine - ($iStartLine - 1)));
+        $sFirstLine = $aExplode[0] ?? '';
         $iLastLineNumber = (count($aExplode) - 1);
+        $sLastLine = $aExplode[$iLastLineNumber] ?? '';
 
         if (
-            (substr_count(current($aExplode), 'function') > 1) ||
-            (substr_count(current($aExplode), '{') > 1) ||
-            (substr_count($aExplode[$iLastLineNumber], '}') > 1)
+            (substr_count($sFirstLine, 'function') > 1) ||
+            (substr_count($sFirstLine, '{') > 1) ||
+            (substr_count($sLastLine, '}') > 1)
         )
         {
             Error::error(
@@ -73,7 +84,7 @@ class Closure
             );
         }
 
-        $aExplode[0] = ('function' . explode('function', current($aExplode))[1]);
+        $aExplode[0] = ('function' . (explode('function', $sFirstLine)[1] ?? ''));
         $aExplode[$iLastLineNumber] = (explode('}', $aExplode[$iLastLineNumber])[0] . '}');
         $sClosure = implode(PHP_EOL, $aExplode);
 

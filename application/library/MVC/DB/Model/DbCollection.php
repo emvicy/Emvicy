@@ -116,15 +116,16 @@ class DbCollection
     protected function activate(string $sProperty)
     {
         $oReflectionProperty = new \ReflectionProperty($this, $sProperty);
-        $sDocComment = $oReflectionProperty->getDocComment();
-        $sClass = trim(str_replace(['*','/','@var'], '', current(array_filter(array_map(
+        $sDocComment = $oReflectionProperty->getDocComment() ?: '';
+        $sDocLine = current(array_filter(array_map(
             function($sLine){
                 if (stristr($sLine, 'var')) {
                     return $sLine;
                 }
             },
             array_map('trim', explode("\n", $sDocComment))
-        )))));
+        ))) ?: '';
+        $sClass = trim(str_replace(['*','/','@var'], '', $sDocLine));
 
         return $sClass::init(self::getConfig(sMode: 'read'));
     }

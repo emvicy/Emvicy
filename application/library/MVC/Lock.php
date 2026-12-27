@@ -39,7 +39,7 @@ class Lock
 
         $sPrefix = preg_replace('/[^\\pL\d_]+/u', '-', $sKey);
         $sPrefix = trim($sPrefix, "-");
-        $sPrefix = iconv('utf-8', "us-ascii//TRANSLIT", $sPrefix);
+        $sPrefix = iconv('utf-8', "us-ascii//TRANSLIT", $sPrefix) ?: '';
         $sPrefix = strtolower($sPrefix);
         $sPrefix = preg_replace('/[^-a-z0-9_]+/', '', $sPrefix);
         $sPrefix = substr($sPrefix, 0, 10);

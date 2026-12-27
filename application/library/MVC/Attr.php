@@ -28,17 +28,26 @@ class Attr
         /** @var \ReflectionAttribute<object> $oReflectionAttribute */
         foreach ($aReflectionAttribute as $oReflectionAttribute)
         {
-            $aTmp = array();
-            (true === empty($sScope)) ? $aTmp['name'] = $oReflectionAttribute->getName() : false;
-            ('name' === $sScope) ? $aTmp = $oReflectionAttribute->getName() : false;
+            if ('' === $sScope)
+            {
+                $aResult[$oReflectionAttribute->getName()] = [
+                    'name' => $oReflectionAttribute->getName(),
+                    'argument' => $oReflectionAttribute->getArguments(),
+                    'instance' => class_exists($oReflectionAttribute->getName(), false)
+                        ? $oReflectionAttribute->newInstance()
+                        : null,
+                ];
+                continue;
+            }
 
-            (true === empty($sScope)) ? $aTmp['argument'] = $oReflectionAttribute->getArguments() : false;
-            ('argument' === $sScope) ? $aTmp = $oReflectionAttribute->getArguments() : false;
-
-            (true === empty($sScope)) ? $aTmp['instance'] = ((true === class_exists($oReflectionAttribute->getName(), false)) ? $oReflectionAttribute->newInstance() : null) : false;
-            ('instance' === $sScope) ? $aTmp = ((true === class_exists($oReflectionAttribute->getName(), false)) ? $oReflectionAttribute->newInstance() : null) : false;
-
-            (true === empty($sScope)) ? $aResult[$oReflectionAttribute->getName()] = $aTmp : $aResult[] = $aTmp;
+            $aResult[] = match ($sScope) {
+                'name' => $oReflectionAttribute->getName(),
+                'argument' => $oReflectionAttribute->getArguments(),
+                'instance' => class_exists($oReflectionAttribute->getName(), false)
+                    ? $oReflectionAttribute->newInstance()
+                    : null,
+                default => [],
+            };
         }
 
         if (false === empty($sClassName))

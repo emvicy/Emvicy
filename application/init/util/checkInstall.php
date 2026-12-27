@@ -222,8 +222,10 @@ class MyMVCInstaller
 	protected function getBootstrapperFileInfo()
 	{
 		$sFilename = $this->_aConfig['MVC_PUBLIC_PATH'] . '/index.php';
-		$aUser = posix_getpwuid(fileowner($sFilename));
-		$aGroup = posix_getgrgid(filegroup($sFilename));
+			$iOwner = fileowner($sFilename);
+			$iGroup = filegroup($sFilename);
+			$aUser = (false !== $iOwner) ? posix_getpwuid($iOwner) : false;
+			$aGroup = (false !== $iGroup) ? posix_getgrgid($iGroup) : false;
 
 		return array(
 			'aUser' => $aUser,
@@ -274,8 +276,14 @@ class MyMVCInstaller
             return true;
         }
 
-        $aUser = posix_getpwuid(fileowner($this->_aConfig['MVC_LOG_FILE_DIR']));
-        $aGroup = posix_getgrgid(filegroup($this->_aConfig['MVC_LOG_FILE_DIR']));
+		$iOwner = fileowner($this->_aConfig['MVC_LOG_FILE_DIR']);
+		$iGroup = filegroup($this->_aConfig['MVC_LOG_FILE_DIR']);
+		$aUser = (false !== $iOwner) ? posix_getpwuid($iOwner) : false;
+		$aGroup = (false !== $iGroup) ? posix_getgrgid($iGroup) : false;
+		if (false === $aUser || false === $aGroup)
+		{
+			throw new \RuntimeException('Cannot determine log directory owner and group');
+		}
         $sLogrotate = "\"" . $this->_aConfig['MVC_LOG_FILE_DIR'] . "*.log\"
 {
     rotate 2
@@ -441,7 +449,14 @@ class MyMVCInstaller
 			return $iPid;
 		}
 
-        $aComposerJson = json_decode(file_get_contents($sComposerJsonFile), true);
+        $sComposerJson = file_get_contents($sComposerJsonFile);
+
+        if (false === $sComposerJson)
+        {
+            return $iPid;
+        }
+
+        $aComposerJson = json_decode($sComposerJson, true);
 
         if (true === empty($aComposerJson))
         {
@@ -479,7 +494,7 @@ class MyMVCInstaller
 
         $sCmd = $this->_aConfig['MVC_BIN_FIND'] . ' ' . $this->_aConfig['MVC_MODULES_DIR'] . '/ -name "composer.json" -print | ' . $this->_aConfig['MVC_BIN_GREP'] . ' -v vendor';
         $sResult = shell_exec($sCmd);
-        $sFind = trim(($sResult ?? ''));
+        $sFind = trim($sResult ?: '');
         $aFind = explode("\n", $sFind);
 
         foreach ($aFind as $sComposerJsonFile)
@@ -495,7 +510,7 @@ class MyMVCInstaller
      */
 	protected function _runInBackground(string $sCommand = '')
 	{
-		$iPid = (int) trim(shell_exec($sCommand . ' > /dev/null 2>/dev/null & echo $!'));
+		$iPid = (int) trim(shell_exec($sCommand . ' > /dev/null 2>/dev/null & echo $!') ?: '');
 
 		return $iPid;
 	}

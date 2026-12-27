@@ -65,14 +65,21 @@ class Openapi
                 continue;
             }
 
-            $bMethodExists = method_exists($oDB->$sProperty, 'getFieldInfo');
+            $oProperty = $oDB->$sProperty;
+
+            if (false === is_object($oProperty))
+            {
+                continue;
+            }
+
+            $bMethodExists = method_exists($oProperty, 'getFieldInfo');
 
             if (false === $bMethodExists)
             {
                 continue;
             }
 
-            $aFieldInfo = $oDB->$sProperty->getFieldInfo();
+            $aFieldInfo = $oProperty->getFieldInfo();
             $sClass = $oDB->getDocCommentValueOfProperty($sProperty);
             $sDtClassName = $sDtClassPrefix . str_replace('\\', '', $sClass);
             $sDTofClass = $sDTFolderPre . '\\' . $sDtClassName;

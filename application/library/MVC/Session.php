@@ -202,7 +202,7 @@ class Session
             return '';
         }
 
-        return session_id();
+        return $sSessionId;
     }
 
     /**

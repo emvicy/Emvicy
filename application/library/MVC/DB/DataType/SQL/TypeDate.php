@@ -57,11 +57,11 @@ class TypeDate extends FieldTypeConcrete
     }
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return $this->getPropertyJson() ?: '';
 	}
 
 	/**

@@ -41,7 +41,7 @@ class Dir
                     (is_dir($sFile)) && self::remove($sFile, Registry::get('Dir_remove_bForce'));
                 }
             },
-            glob($sDirectory . '/{,.}[!.,!..]*', GLOB_BRACE)
+            glob($sDirectory . '/{,.}[!.,!..]*', GLOB_BRACE) ?: []
         );
 
         return (true === file_exists($sDirectory)) ? rmdir($sDirectory) : true;
@@ -120,6 +120,10 @@ class Dir
         Dir::make($sDestination);
 
         $rDir = opendir($sSource);
+        if (false === $rDir)
+        {
+            return false;
+        }
 
         while (true === is_string($file = readdir($rDir)))
         {

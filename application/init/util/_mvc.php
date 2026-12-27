@@ -9,7 +9,7 @@ current(
             array_map(
                 'trim',
                 array_filter(
-                    file($sVersionFile),
+                    file($sVersionFile) ?: [],
                     function ($mVar){return $mVar[0] != '#';})),
             function (string $sValue): bool { return strlen($sValue) > 0; })
     )

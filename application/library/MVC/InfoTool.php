@@ -123,7 +123,7 @@ class InfoTool
             $sInfoToolRendered = $oView->fetch('string:' . $sInfoToolSmarty);
 
             // replace toolbar tag placeholder with rendered toolbar
-            $sHtml = str_replace('<' . $sToolBarVarName . '></' . $sToolBarVarName . '>', $sInfoToolRendered, $sHtml);
+            $sHtml = str_replace('<' . $sToolBarVarName . '></' . $sToolBarVarName . '>', $sInfoToolRendered, $sHtml ?: '');
         }
 
         // new output, now including toolbar
@@ -256,7 +256,7 @@ class InfoTool
         $aToolbar['aPolicy']['aApplied'] = self::buildMarkupListTree($aTmpPolicy);
 
         $aToolbar['sTemplate'] = $oView->sTemplate;
-        $aToolbar['sTemplateContent'] = (true === is_file($oView->sTemplate)) ? file_get_contents ($aToolbar['sTemplate'], true) : '';
+        $aToolbar['sTemplateContent'] = (true === is_file($oView->sTemplate)) ? (file_get_contents($aToolbar['sTemplate']) ?: '') : '';
         $aToolbar['sTemplateContent'] = Strings::highlight_html($aToolbar['sTemplateContent']);
         $aToolbar['aFilesIncluded'] = get_required_files();
         $aToolbar['aMemory'] = array(

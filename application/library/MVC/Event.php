@@ -208,7 +208,7 @@ class Event
     {
         $aListenerWithPlaceholder = array_map(
             'trim',
-            preg_grep('/\*/', array_keys(self::$aEvent))
+            preg_grep('/\*/', array_keys(self::$aEvent)) ?: []
         );
 
         return array_filter(

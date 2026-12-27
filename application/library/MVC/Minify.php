@@ -52,8 +52,8 @@ class Minify
             }
         }
 
-        $sCacheKey = str_replace('\\', '', __CLASS__) . '.' . md5(json_encode($aContentFilterMinify));
-        $sCacheContent = md5(json_encode($aFile));
+        $sCacheKey = str_replace('\\', '', __CLASS__) . '.' . md5(json_encode($aContentFilterMinify) ?: '');
+        $sCacheContent = md5(json_encode($aFile) ?: '');
 
         // nothing to do because of no changes
         if ($sCacheContent === Cache::getCache($sCacheKey))
@@ -97,7 +97,12 @@ class Minify
             return false;
         }
 
-        $sContent = JSMin::minify(file_get_contents($oSplFileInfo->getPathname()));
+        $sFileContent = file_get_contents($oSplFileInfo->getPathname());
+        if (false === $sFileContent)
+        {
+            return false;
+        }
+        $sContent = JSMin::minify($sFileContent);
         $aPathInfo = pathinfo($oSplFileInfo->getPathname());
 
         return (bool) file_put_contents(
@@ -119,9 +124,13 @@ class Minify
         }
 
         $sContent = file_get_contents($oSplFileInfo->getPathname());
+        if (false === $sContent)
+        {
+            return false;
+        }
 
         // Remove comments
-        $sContent  = preg_replace('!/\*[^*]*\*+([^/][^*]*\*+)*/!', '', $sContent);
+        $sContent  = preg_replace('!/\*[^*]*\*+([^/][^*]*\*+)*/!', '', $sContent) ?: '';
 
         // Remove space after colons
         $sContent = str_replace(': ', ':', $sContent);

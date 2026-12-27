@@ -18,9 +18,9 @@ class Arr
      *          returns [0 => 'GET', 1 => '/404/', 2 => 'tag']
      * @param array<array-key, mixed> $aHaystack
      * @param mixed $sNeedle
-     * @return array<array-key, mixed>|int|string
+     * @return array<array-key, mixed>
      */
-    public static function recursiveFind(array $aHaystack, mixed $sNeedle): int|array|string
+    public static function recursiveFind(array $aHaystack, mixed $sNeedle): array
     {
         foreach ($aHaystack as $sFirstLevelKey => $mValue)
         {
