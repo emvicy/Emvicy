@@ -156,7 +156,7 @@ class DTFileinfo
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTFileinfo
      * @throws \ReflectionException
      */
@@ -784,11 +784,11 @@ class DTFileinfo
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -800,7 +800,7 @@ class DTFileinfo
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -808,7 +808,7 @@ class DTFileinfo
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

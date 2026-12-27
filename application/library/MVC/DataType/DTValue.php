@@ -22,7 +22,7 @@ class DTValue
 
 	/**
 	 * DTValue constructor.
-	 * @param array $aData
+	 * @param array<array-key, mixed> $aData
 	 * @throws \ReflectionException 
 	 */
 	public function __construct(array $aData = array())
@@ -41,7 +41,7 @@ class DTValue
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTValue
      * @throws \ReflectionException
      */
@@ -82,11 +82,11 @@ class DTValue
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -98,7 +98,7 @@ class DTValue
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -106,7 +106,7 @@ class DTValue
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

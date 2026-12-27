@@ -58,7 +58,7 @@ class DTConfig
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTConfig
      * @throws \ReflectionException
      */
@@ -102,7 +102,7 @@ class DTConfig
 	}
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed> $aValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -234,11 +234,11 @@ class DTConfig
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -250,7 +250,7 @@ class DTConfig
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -258,7 +258,7 @@ class DTConfig
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

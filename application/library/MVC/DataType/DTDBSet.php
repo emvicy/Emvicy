@@ -52,7 +52,7 @@ class DTDBSet
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTDBSet
      * @throws \ReflectionException
      */
@@ -130,11 +130,11 @@ class DTDBSet
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -146,7 +146,7 @@ class DTDBSet
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -154,7 +154,7 @@ class DTDBSet
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

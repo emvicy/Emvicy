@@ -16,7 +16,7 @@ class DTRequestOut
 
     /**
      * @required true
-     * @var \MVC\Enum\EnumRequestMethod
+     * @var \MVC\Enum\EnumRequestMethod|null
      */
     protected $eRequestMethod;
 
@@ -28,7 +28,7 @@ class DTRequestOut
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $aHeader;
 
@@ -40,7 +40,7 @@ class DTRequestOut
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $aOption;
 
@@ -65,7 +65,7 @@ class DTRequestOut
     }
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTRequestOut
      * @throws \ReflectionException
      */
@@ -109,7 +109,7 @@ class DTRequestOut
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -124,7 +124,7 @@ class DTRequestOut
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -153,7 +153,7 @@ class DTRequestOut
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -168,7 +168,7 @@ class DTRequestOut
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -207,7 +207,7 @@ class DTRequestOut
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_aHeader() : array
@@ -231,7 +231,7 @@ class DTRequestOut
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_aOption() : array
@@ -283,11 +283,11 @@ class DTRequestOut
     }
 
     /**
-     * @return false|string JSON
+     * @return string JSON
      */
     public function __toString()
     {
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
     }
 
     /**
@@ -299,7 +299,7 @@ class DTRequestOut
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getPropertyArray()
     {
@@ -307,7 +307,7 @@ class DTRequestOut
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function getConstantArray()

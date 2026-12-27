@@ -76,7 +76,7 @@ class DTKeyValue
     }
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return self
      * @throws \ReflectionException
      */
@@ -90,7 +90,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $mValue
+     * @param string $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -103,7 +103,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $iIndex
+     * @param int|null $iIndex
      * @return $this
      * @throws \ReflectionException
      */
@@ -116,7 +116,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $mValue
+     * @param mixed $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -129,7 +129,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $mValue
+     * @param mixed $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -142,7 +142,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $mValue
+     * @param mixed $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -155,7 +155,7 @@ class DTKeyValue
     }
 
     /**
-     * @param $mValue
+     * @param mixed $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -274,11 +274,11 @@ class DTKeyValue
     }
 
     /**
-     * @return false|string JSON
+     * @return string JSON
      */
     public function __toString()
     {
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
     }
 
     /**
@@ -290,7 +290,7 @@ class DTKeyValue
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getPropertyArray()
     {
@@ -298,7 +298,7 @@ class DTKeyValue
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function getConstantArray()

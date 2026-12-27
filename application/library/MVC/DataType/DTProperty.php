@@ -101,7 +101,7 @@ class DTProperty
      * @param \MVC\DataType\DTValue $oDTValue
      * @throws \ReflectionException
      */
-    protected function __construct(DTValue $oDTValue)
+    public function __construct(DTValue $oDTValue)
     {
         \MVC\Event::RUN ('DTProperty.__construct.before', $oDTValue);
         $aData = $oDTValue->get_mValue();
@@ -137,7 +137,7 @@ class DTProperty
     }
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTProperty
      * @throws \ReflectionException
      */
@@ -631,11 +631,11 @@ class DTProperty
     }
 
     /**
-     * @return false|string JSON
+     * @return string JSON
      */
     public function __toString()
     {
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
     }
 
     /**
@@ -647,7 +647,7 @@ class DTProperty
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getPropertyArray()
     {
@@ -655,7 +655,7 @@ class DTProperty
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function getConstantArray()

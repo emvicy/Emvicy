@@ -55,7 +55,7 @@ class DTContainer
     /**
      *
      */
-    protected function __construct()
+    public function __construct()
     {
         $this->sIdentifier = microtime(true) . '.' . uniqid();
         $this->bSuccess = false;

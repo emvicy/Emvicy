@@ -45,7 +45,7 @@ class DTDBOption
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTDBOption
      * @throws \ReflectionException
      */
@@ -91,11 +91,11 @@ class DTDBOption
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -107,7 +107,7 @@ class DTDBOption
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -115,7 +115,7 @@ class DTDBOption
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

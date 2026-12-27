@@ -61,7 +61,7 @@ class DTDBWhere
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTDBWhere
      * @throws \ReflectionException
      */
@@ -179,11 +179,11 @@ class DTDBWhere
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -195,7 +195,7 @@ class DTDBWhere
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -203,7 +203,7 @@ class DTDBWhere
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

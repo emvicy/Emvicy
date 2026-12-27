@@ -22,37 +22,37 @@ class DTFileUpload
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $name;
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $full_path;
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $type;
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $tmp_name;
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $error;
 
     /**
      * @required true
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $size;
 
@@ -79,7 +79,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTFileUpload
      * @throws \ReflectionException
      */
@@ -95,7 +95,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -109,7 +109,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_name(array $mValue)
@@ -120,7 +120,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -134,7 +134,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_full_path(array $mValue)
@@ -145,7 +145,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -159,7 +159,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_type(array $mValue)
@@ -170,7 +170,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -184,7 +184,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_tmp_name(array $mValue)
@@ -195,7 +195,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -209,7 +209,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_error(array $mValue)
@@ -220,7 +220,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array  $mValue
+     * @param array<array-key, mixed>  $mValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -234,7 +234,7 @@ class DTFileUpload
     }
 
     /**
-     * @param array $mValue
+     * @param array<array-key, mixed> $mValue
      * @return $this
      */
     public function add_size(array $mValue)
@@ -245,7 +245,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_name() : array
@@ -257,7 +257,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_full_path() : array
@@ -269,7 +269,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_type() : array
@@ -281,7 +281,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_tmp_name() : array
@@ -293,7 +293,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_error() : array
@@ -305,7 +305,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_size() : array
@@ -365,11 +365,11 @@ class DTFileUpload
     }
 
     /**
-     * @return false|string JSON
+     * @return string JSON
      */
     public function __toString()
     {
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
     }
 
     /**
@@ -381,7 +381,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getPropertyArray()
     {
@@ -389,7 +389,7 @@ class DTFileUpload
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function getConstantArray()

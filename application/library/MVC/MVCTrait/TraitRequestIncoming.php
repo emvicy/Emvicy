@@ -29,7 +29,7 @@ trait TraitRequestIncoming
 
     /**
      * @param bool $bReverse
-     * @return array
+     * @return list<string>
      * @throws \ReflectionException
      * @example '/foo/bar/baz/'
      *           array(3) {[0]=> string(3) "foo" [1]=> string(3) "bar" [2]=> string(3) "baz"}

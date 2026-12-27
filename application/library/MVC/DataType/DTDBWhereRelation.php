@@ -52,7 +52,7 @@ class DTDBWhereRelation
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTDBWhereRelation
      * @throws \ReflectionException
      */

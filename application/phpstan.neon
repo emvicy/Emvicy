@@ -32,9 +32,6 @@ parameters:
 #            - library/MVC/DataType/DTConstant.php
 #            - library/MVC/DataType/DTEventContext.php
 #            - library/MVC/DataType/DTRequestOut.php
-            - library/MVC/DataType/*
-    ignoreErrors:
-        -
-            identifier: trait.unused
-            path: library/MVC/MVCTrait/TraitRequestIncoming.php
+#            - library/MVC/DataType/*
+    ignoreErrors: []
     tmpDir: /tmp/phpstan

@@ -33,7 +33,6 @@ class DTConstant
 
 	/**
 	 * DTConstant constructor.
-	 * @param array $aData
 	 * @throws \ReflectionException 
 	 */
     protected function __construct(DTValue $oDTValue)
@@ -60,7 +59,7 @@ class DTConstant
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTConstant
      * @throws \ReflectionException
      */
@@ -170,11 +169,11 @@ class DTConstant
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -186,7 +185,7 @@ class DTConstant
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -194,7 +193,7 @@ class DTConstant
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

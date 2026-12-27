@@ -60,13 +60,13 @@ class DTRequestIn
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $pathArray;
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $pathParamArray;
 
@@ -78,13 +78,13 @@ class DTRequestIn
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $queryArray;
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $headerArray;
 
@@ -102,7 +102,7 @@ class DTRequestIn
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $cookieArray;
 
@@ -158,7 +158,7 @@ class DTRequestIn
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTRequestIn
      * @throws \ReflectionException
      */
@@ -272,7 +272,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -287,7 +287,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -302,7 +302,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -317,7 +317,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -346,7 +346,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -361,7 +361,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -376,7 +376,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -391,7 +391,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -434,7 +434,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -449,7 +449,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -590,7 +590,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_pathArray() : array
@@ -602,7 +602,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_pathParamArray() : array
@@ -626,7 +626,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_queryArray() : array
@@ -638,7 +638,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_headerArray() : array
@@ -674,7 +674,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_cookieArray() : array
@@ -866,11 +866,11 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -882,7 +882,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -890,7 +890,7 @@ class DTRequestIn
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

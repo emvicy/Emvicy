@@ -27,7 +27,7 @@ class DTArrayObject
      * @param \MVC\DataType\DTValue $oDTValue
      * @throws \ReflectionException
      */
-    protected function __construct(DTValue $oDTValue)
+    public function __construct(DTValue $oDTValue)
     {
         \MVC\Event::run('DTArrayObject.__construct.before', $oDTValue);
         $aData = $oDTValue->get_mValue();
@@ -55,7 +55,7 @@ class DTArrayObject
     }
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return self
      * @throws \ReflectionException
      */
@@ -69,7 +69,7 @@ class DTArrayObject
     }
 
     /**
-     * @param $aValue
+     * @param array<array-key, mixed> $aValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -106,7 +106,7 @@ class DTArrayObject
     }
 
     /**
-     * @return array|\MVC\DataType\DTKeyValue[]
+     * @return array<array-key, \MVC\DataType\DTKeyValue>
      * @throws \ReflectionException
      */
     public function get_aKeyValue()
@@ -154,7 +154,6 @@ class DTArrayObject
             }
             else
             {
-                $this->aKeyValue[$oDTKeyValueOld->get_iIndex()] = null;
                 unset($this->aKeyValue[$oDTKeyValueOld->get_iIndex()]);
             }
         }
@@ -171,7 +170,7 @@ class DTArrayObject
     }
 
     /**
-     * @param                                  $sKey
+     * @param string                           $sKey
      * @param \MVC\DataType\DTArrayObject|null $oDTArrayObject optional another $oDTArrayObject
      * @return mixed|\MVC\DataType\DTKeyValue
      * @throws \ReflectionException
@@ -199,11 +198,11 @@ class DTArrayObject
     }
 
     /**
-     * @return false|string JSON
+     * @return string JSON
      */
     public function __toString()
     {
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
     }
 
     /**
@@ -215,7 +214,7 @@ class DTArrayObject
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      */
     public function getPropertyArray()
     {
@@ -223,7 +222,7 @@ class DTArrayObject
     }
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function getConstantArray()
@@ -255,7 +254,7 @@ class DTArrayObject
     /**
      * returns a simple "key" and "value" array of key value pairs stored in this object
      * notice: it does only use "sKey" and "sValue" of the DTKeyValue Object
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function flatten()

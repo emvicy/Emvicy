@@ -34,13 +34,13 @@ class DTRoutingAdditional
 
 	/**
 	 * @required true
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $aStyle;
 
 	/**
 	 * @required true
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $aScript;
 
@@ -72,7 +72,7 @@ class DTRoutingAdditional
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTRoutingAdditional
      * @throws \ReflectionException
      */
@@ -130,7 +130,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -145,7 +145,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -160,7 +160,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -175,7 +175,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -240,7 +240,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_aStyle() : array
@@ -252,7 +252,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_aScript() : array
@@ -324,11 +324,11 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -340,7 +340,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -348,7 +348,7 @@ class DTRoutingAdditional
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

@@ -28,7 +28,7 @@ class DTResponse
 
 	/**
 	 * @required true
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $headers;
 
@@ -70,13 +70,13 @@ class DTResponse
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $history;
 
 	/**
 	 * @required false
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $cookies;
 
@@ -107,7 +107,7 @@ class DTResponse
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTResponse
      * @throws \ReflectionException
      */
@@ -151,7 +151,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -166,7 +166,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -265,7 +265,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -280,7 +280,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -295,7 +295,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -310,7 +310,7 @@ class DTResponse
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -349,7 +349,7 @@ class DTResponse
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_headers() : array
@@ -433,7 +433,7 @@ class DTResponse
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_history() : array
@@ -445,7 +445,7 @@ class DTResponse
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_cookies() : array
@@ -545,11 +545,11 @@ class DTResponse
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -561,7 +561,7 @@ class DTResponse
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -569,7 +569,7 @@ class DTResponse
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

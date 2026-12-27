@@ -28,7 +28,7 @@ class DTRoute
 
 	/**
 	 * @required true
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $methodsAssigned;
 
@@ -99,7 +99,7 @@ class DTRoute
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTRoute
      * @throws \ReflectionException
      */
@@ -143,7 +143,7 @@ class DTRoute
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed>  $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -158,7 +158,7 @@ class DTRoute
 	}
 
 	/**
-	 * @param array $mValue
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException 
 	 */
@@ -295,7 +295,7 @@ class DTRoute
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_methodsAssigned() : array
@@ -471,11 +471,11 @@ class DTRoute
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -487,7 +487,7 @@ class DTRoute
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -495,7 +495,7 @@ class DTRoute
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

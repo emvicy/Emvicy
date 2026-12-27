@@ -72,7 +72,7 @@ class DTDateWeekInfo
 	}
 
     /**
-     * @param array|null $aData
+     * @param array<array-key, mixed>|null $aData
      * @return DTDateWeekInfo
      * @throws \ReflectionException
      */
@@ -292,11 +292,11 @@ class DTDateWeekInfo
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -308,7 +308,7 @@ class DTDateWeekInfo
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -316,7 +316,7 @@ class DTDateWeekInfo
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

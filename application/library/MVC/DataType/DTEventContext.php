@@ -34,7 +34,7 @@ class DTEventContext
 
 	/**
 	 * @required true
-	 * @var array
+	 * @var array<array-key, mixed>
 	 */
 	protected $aBonded;
 
@@ -52,7 +52,7 @@ class DTEventContext
 
 	/**
 	 * @required true
-	 * @var \Closure
+	 * @var \Closure|null
 	 */
 	protected $oCallback;
 
@@ -101,7 +101,7 @@ class DTEventContext
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTEventContext
      * @throws \ReflectionException
      */
@@ -154,7 +154,7 @@ class DTEventContext
 	}
 
 	/**
-	 * @param array $mValue 
+	 * @param array<array-key, mixed> $mValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -265,7 +265,7 @@ class DTEventContext
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function get_aBonded() : array
@@ -403,11 +403,11 @@ class DTEventContext
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -419,7 +419,7 @@ class DTEventContext
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -427,7 +427,7 @@ class DTEventContext
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()

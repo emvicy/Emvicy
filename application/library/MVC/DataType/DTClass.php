@@ -37,7 +37,7 @@ class DTClass
 	protected $namespace;
 
     /**
-     * @var array
+     * @var array<array-key, mixed>
      */
     protected $trait;
 
@@ -90,7 +90,7 @@ class DTClass
 	}
 
     /**
-     * @param array $aData
+     * @param array<array-key, mixed> $aData
      * @return DTClass
      * @throws \ReflectionException
      */
@@ -156,7 +156,7 @@ class DTClass
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed> $aValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -179,7 +179,7 @@ class DTClass
 	}
 
     /**
-     * @param array $aValue
+     * @param array<array-key, mixed> $aValue
      * @return $this
      * @throws \ReflectionException
      */
@@ -207,7 +207,7 @@ class DTClass
 	}
 
 	/**
-	 * @param array  $mValue 
+	 * @param array<array-key, mixed> $aValue
 	 * @return $this
 	 * @throws \ReflectionException
 	 */
@@ -311,7 +311,7 @@ class DTClass
 	}
 
     /**
-     * @return array
+     * @return array<array-key, mixed>
      * @throws \ReflectionException
      */
     public function get_trait() : array
@@ -400,11 +400,11 @@ class DTClass
 	}
 
 	/**
-	 * @return false|string JSON
+	 * @return string JSON
 	 */
 	public function __toString()
 	{
-        return $this->getPropertyJson();
+        return ($this->getPropertyJson() ?: '');
 	}
 
 	/**
@@ -416,7 +416,7 @@ class DTClass
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 */
 	public function getPropertyArray()
 	{
@@ -424,7 +424,7 @@ class DTClass
 	}
 
 	/**
-	 * @return array
+	 * @return array<array-key, mixed>
 	 * @throws \ReflectionException
 	 */
 	public function getConstantArray()
