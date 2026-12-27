@@ -36,7 +36,7 @@ class Emvicy
         }
 
         // Remove potential ANSI escape sequences
-        $sCmd = preg_replace('/\x1b\[[0-9;]*m/', '', $sCmd);
+        $sCmd = preg_replace('/\x1b\[[0-9;]*m/', '', $sCmd) ?? $sCmd;
         $sResult = trim((string) shell_exec($sCmd));
 
         if (true === $bEcho)

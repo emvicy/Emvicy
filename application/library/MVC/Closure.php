@@ -91,11 +91,11 @@ class Closure
         // remove comments, empty lines, multiple whitespace
         if (true === $bShrink)
         {
-            $sClosure = preg_replace('!/\*.*?\*/!s', '', $sClosure);
-            $sClosure = preg_replace('/\n\s*\n/', "\n", $sClosure);
-            $sClosure = preg_replace('/(?:(?:\/\*(?:[^*]|(?:\*+[^*\/]))*\*+\/)|(?:(?<!\:|\\\|\'|\")\/\/.*))/', '', $sClosure);
+            $sClosure = preg_replace('!/\*.*?\*/!s', '', $sClosure) ?? $sClosure;
+            $sClosure = preg_replace('/\n\s*\n/', "\n", $sClosure) ?? $sClosure;
+            $sClosure = preg_replace('/(?:(?:\/\*(?:[^*]|(?:\*+[^*\/]))*\*+\/)|(?:(?<!\:|\\\|\'|\")\/\/.*))/', '', $sClosure) ?? $sClosure;
             $sClosure = str_replace("\n", ' ', $sClosure);
-            $sClosure = preg_replace('!\s+!', ' ', $sClosure);
+            $sClosure = preg_replace('!\s+!', ' ', $sClosure) ?? $sClosure;
         }
 
         return (string) $sClosure;

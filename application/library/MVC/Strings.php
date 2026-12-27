@@ -55,7 +55,7 @@ class Strings
      */
     public static function seofy(string $sString = '', string $sReplacement = '-', bool $bStrToLower = true) : string
     {
-        $sString = preg_replace('/[^\\pL\d_]+/u', $sReplacement, $sString);
+        $sString = preg_replace('/[^\\pL\d_]+/u', $sReplacement, $sString) ?? '';
         $sString = trim($sString, $sReplacement);
         $sString = transliterator_transliterate('de-ASCII; Any-Latin; Latin-ASCII;', $sString) ?: $sString;
         $sString = iconv("utf-8","ascii//translit//ignore", $sString) ?: '';
@@ -259,7 +259,7 @@ class Strings
      */
     public static function tidy(string $sString = ''): string
     {
-        $sString = preg_replace('%\s+%', ' ', $sString);
+        $sString = preg_replace('%\s+%', ' ', $sString) ?? '';
 
         return trim($sString);
     }
@@ -323,7 +323,13 @@ class Strings
         $oDOMDocument->loadHTML(source: '<?xml encoding="UTF-8"><body id="markupRepair">' . $sMarkup . '</body>');
         $oDOMDocument2 = new \DOMDocument();
 
-        foreach ($oDOMDocument->getElementById('markupRepair')->childNodes as $child)
+        $oMarkupRepair = $oDOMDocument->getElementById('markupRepair');
+        if (null === $oMarkupRepair)
+        {
+            return '';
+        }
+
+        foreach ($oMarkupRepair->childNodes as $child)
         {
             $oDOMDocument2->appendChild(
                 $oDOMDocument2->importNode($child, true)
@@ -420,11 +426,11 @@ class Strings
                 var_dump($mValue);
                 $mValue = ob_get_contents();
                 ob_end_clean();
-                $sMarkup.= htmlentities(trim(preg_replace('!\s+!', ' ', $mValue)));
+                $sMarkup.= htmlentities(trim(preg_replace('!\s+!', ' ', $mValue) ?? ''));
             }
             else
             {
-                $sMarkup.= htmlentities(trim(preg_replace('!\s+!', ' ', $mValue)));
+                $sMarkup.= htmlentities(trim(preg_replace('!\s+!', ' ', $mValue) ?? ''));
             }
 
             $sMarkup.= '</li>';
@@ -561,13 +567,13 @@ class Strings
         $sMarkup = str_replace("\t", '    ', $sMarkup);
         $sMarkup = str_replace(' ', '&nbsp;', $sMarkup);
         $sMarkup = str_replace('=', '&#61;', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;\?(.*?)\?&gt;~is', '\MVC\Strings::hlh_htmlphp', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;script(.*?)&gt;(.*?)&lt;/script&gt;~is', '\MVC\Strings::hlh_htmljs', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;!--(.*?)--&gt;~is', '\MVC\Strings::hlh_htmlcomm', $sMarkup);
-        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup);
-        $sMarkup = preg_replace_callback('~&lt;([a-z!]{1}[a-z0-9]{0,})&nbsp;(.*?)&gt;~is', '\MVC\Strings::hlh_htmltag', $sMarkup);
-        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup);
-        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . constant('HLH_ENT') . '">&amp;$1;</span>', $sMarkup);
+        $sMarkup = preg_replace_callback('~&lt;\?(.*?)\?&gt;~is', '\MVC\Strings::hlh_htmlphp', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace_callback('~&lt;script(.*?)&gt;(.*?)&lt;/script&gt;~is', '\MVC\Strings::hlh_htmljs', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace_callback('~&lt;!--(.*?)--&gt;~is', '\MVC\Strings::hlh_htmlcomm', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace('~&lt;([a-z!]{1}[a-z0-9]{0,})&gt;~is', '&lt;<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace_callback('~&lt;([a-z!]{1}[a-z0-9]{0,})&nbsp;(.*?)&gt;~is', '\MVC\Strings::hlh_htmltag', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace('~&lt;\/([a-z]{1}[a-z0-9]{0,})&gt;~is', '&lt;/<span style="color:' . constant('HLH_TAG') . '">$1</span>&gt;', $sMarkup) ?? $sMarkup;
+        $sMarkup = preg_replace('~&amp;([#a-z0-9]{1,20});~i', '<span style="color:' . constant('HLH_ENT') . '">&amp;$1;</span>', $sMarkup) ?? $sMarkup;
         $sMarkup = nl2br($sMarkup);
 
         return '<' . $sTag . '>' . $sMarkup . '</' . $sTag . '>';

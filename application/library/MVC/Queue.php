@@ -40,7 +40,7 @@ class Queue
     public static function popOnId(?int $iIdQueue = null): DTAppTableQueue
     {
         /** @var DTAppTableQueue $oDTAppTableQueue */
-        $oDTAppTableQueue = \App\Table\Queue::init( DbCollection::getConfig() )->getOnId($iIdQueue);
+        $oDTAppTableQueue = \App\Table\Queue::init( DbCollection::getConfig() )->getOnId($iIdQueue ?? 0);
 
         if (false === empty($oDTAppTableQueue->get_id()))
         {

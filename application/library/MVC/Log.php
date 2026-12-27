@@ -142,6 +142,10 @@ class Log
             ? $cClosure = Config::get_MVC_LOG_CLOSURE()
             : false
         ;
+        if (false === $cClosure instanceof \Closure)
+        {
+            throw new \LogicException('Log closure is not configured');
+        }
         call_user_func($cClosure, $sLogfile, $sMessage);
     }
 

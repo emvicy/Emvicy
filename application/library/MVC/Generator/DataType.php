@@ -221,7 +221,7 @@ class DataType
             // default way
             : md5(base64_encode(Convert::serialize($oDTDataTypeGeneratorConfig)))
         ;
-        $sCacheKey = preg_replace('/[^a-zA-Z0-9\.]+/', '_', trim(__CLASS__) . '.' . $sMd5);
+        $sCacheKey = preg_replace('/[^a-zA-Z0-9\.]+/', '_', trim(__CLASS__) . '.' . $sMd5) ?? (__CLASS__ . '.' . $sMd5);
         // Both reads dispatch an event; preserve the original two-read behavior.
         $oDTDataTypeGeneratorConfig->get_unlinkDir();
         $bUnlinkDir = $oDTDataTypeGeneratorConfig->get_unlinkDir();
@@ -588,9 +588,15 @@ class DataType
 
                     if ('array' == strtolower($oProperty->get_var()))
                     {
-                        $sContent.= (is_array($oProperty->get_value()))
-                            ? preg_replace('!\s+!', '', str_replace("\n", '', Debug::varExport($oProperty->get_value(), true, false))) . ";\n"
-                            : "[];\n";
+                        if (is_array($oProperty->get_value()))
+                        {
+                            $sValueExport = Debug::varExport($oProperty->get_value(), true, false);
+                            $sContent.= (preg_replace('!\s+!', '', str_replace("\n", '', is_string($sValueExport) ? $sValueExport : '')) ?? '') . ";\n";
+                        }
+                        else
+                        {
+                            $sContent.= "[];\n";
+                        }
                     }
 
                     if ('bool' == substr(strtolower($oProperty->get_var()), 0, 4))
@@ -620,9 +626,15 @@ class DataType
                 // Object[] array
                 if ('[]' == substr($oProperty->get_var(), -2))
                 {
-                    $sContent.= (is_array($oProperty->get_value()))
-                        ? preg_replace('!\s+!', '', str_replace("\n", '', Debug::varExport($oProperty->get_value(), true, false))) . ";\n"
-                        : "[];\n";
+                    if (is_array($oProperty->get_value()))
+                    {
+                        $sValueExport = Debug::varExport($oProperty->get_value(), true, false);
+                        $sContent.= (preg_replace('!\s+!', '', str_replace("\n", '', is_string($sValueExport) ? $sValueExport : '')) ?? '') . ";\n";
+                    }
+                    else
+                    {
+                        $sContent.= "[];\n";
+                    }
                 }
                 else
                 {
@@ -835,7 +847,7 @@ class DataType
             return '';
         }
 
-        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", '', $oProperty->get_var()));
+        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", '', $oProperty->get_var()) ?? '');
         ('null' == $sVar) ? $sVar = '' : false;
 
         $sRight2 = substr($oProperty->get_var(), -2);
@@ -930,8 +942,8 @@ class DataType
             return '';
         }
 
-        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()));
-        $sReturnType = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()));
+        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()) ?? '');
+        $sReturnType = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()) ?? '');
 
         $sContent = '';
         $sContent.= "\t/**\n" . "\t * @return " . $this->getPropertyPhpDocType($oProperty) . ((false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable()) ? '|null' : '') . "\n" . "\t * @throws \ReflectionException\n" . "\t */\n";
@@ -957,7 +969,7 @@ class DataType
      */
     private function createAddFunctionForArray(DTProperty $oProperty, string $sClassName)
     {
-        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()));
+        $sVar = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()) ?? '');
         $sParamType = ('array' === strtolower($sVar))
             ? 'array<array-key, mixed>'
             : $sVar;

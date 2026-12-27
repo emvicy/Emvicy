@@ -100,7 +100,7 @@ class Openapi
             foreach ($oDtTmp->getPropertyArray() as $sKey => $mValue)
             {
                 $sType = (null === $mValue)
-                    ? preg_replace('/[^a-z]/', '', strtolower(($aFieldInfo[$sKey]['Type'] ?? '')))
+                    ? (preg_replace('/[^a-z]/', '', strtolower(($aFieldInfo[$sKey]['Type'] ?? ''))) ?: 'string')
                     : gettype($mValue)
                 ;
                 $aTmp['components']['schemas'][$sDtClassName]['properties'][$sKey]['type'] = PhpToOpenApi::getEquivalentType($sType);

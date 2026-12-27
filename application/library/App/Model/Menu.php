@@ -34,7 +34,7 @@ class Menu
 
         if (false === is_callable($sCallback))
         {
-            Error::error('Menu callback is not callable');
+            throw new \InvalidArgumentException('Menu callback is not callable');
         }
 
         // walk config array and build menus

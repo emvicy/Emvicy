@@ -21,7 +21,7 @@ trait TraitAttribute
     {
         $oReflectionClass = new \ReflectionClass($this::class);
 
-        return Attr::getData($oReflectionClass, $sClassName, $iFlag, $sScope);
+        return Attr::getData($oReflectionClass, $sClassName, $iFlag ?? 0, $sScope);
     }
 
     public function trait_getAttributeProperty(string $sAttribute = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = ''): mixed
@@ -33,7 +33,7 @@ trait TraitAttribute
             return $oReflectionException->getMessage();
         }
 
-        return Attr::getData($oReflectionProperty, $sClassName, $iFlag, $sScope);
+        return Attr::getData($oReflectionProperty, $sClassName, $iFlag ?? 0, $sScope);
     }
 
     public function trait_getAttributeMethod(?string $sMethod = '', ?string $sClassName = null, ?int $iFlag = null, ?string $sScope = ''): mixed
@@ -54,6 +54,6 @@ trait TraitAttribute
             return $oReflectionException->getMessage();
         }
 
-        return Attr::getData($oReflectionProperty, $sClassName, $iFlag, $sScope);
+        return Attr::getData($oReflectionProperty, $sClassName, $iFlag ?? 0, $sScope);
     }
 }

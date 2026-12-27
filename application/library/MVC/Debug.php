@@ -287,7 +287,11 @@ class Debug
                 ->set_sKey('bOccurrence')
                 ->set_sValue($bShowWhereStop)));
 
-        (true === Config::get_MVC_CLI()) && Config::get_MVC_MODULE_PRIMARY_VIEW()::$bRender = false;
+        $oView = Config::get_MVC_MODULE_PRIMARY_VIEW();
+        if (true === Config::get_MVC_CLI() && null !== $oView)
+        {
+            $oView::$bRender = false;
+        }
         exit();
     }
 
@@ -318,7 +322,7 @@ class Debug
     public static function varExport(mixed $mData, bool $bReturn = false, bool $bShortArraySyntax = true)
     {
         $sExport = var_export($mData, true);
-        $sExport = preg_replace("/^([ ]*)(.*)/m", '$1$1$2', $sExport);
+        $sExport = preg_replace("/^([ ]*)(.*)/m", '$1$1$2', $sExport) ?? $sExport;
         $aData = preg_split("/\r\n|\n|\r/", $sExport);
 
         if ('array' === gettype($mData))

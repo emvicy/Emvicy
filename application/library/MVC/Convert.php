@@ -37,7 +37,7 @@ class Convert
 
             foreach ($mObject as $sKey => $mValue)
             {
-                $sKey = preg_replace($sPregReplace, '', $sKey);
+                $sKey = preg_replace($sPregReplace, '', (string) $sKey) ?? '';
 
                 if ((str_starts_with(trim($sKey), '*')) && (strlen($sKey) > 1))
                 {

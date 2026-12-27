@@ -46,9 +46,9 @@ class Header
     }
 
     /**
-     * @return self|null
+     * @return self
      */
-    public static function init()
+    public static function init(): self
     {
         if (null === self::$_oInstance)
         {

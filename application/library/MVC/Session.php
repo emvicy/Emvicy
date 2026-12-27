@@ -85,7 +85,7 @@ class Session
         $this->_bSessionEnable = $bEnable;
         Config::set_MVC_SESSION_ENABLE($bEnable);
 
-        return self::$_oInstance;
+        return $this;
     }
 
     /**
@@ -158,7 +158,7 @@ class Session
     {
         $_SESSION[$this->_sNamespace][$sKey] = $mValue;
 
-        return self::$_oInstance;
+        return $this;
     }
 
     /**

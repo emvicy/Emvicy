@@ -120,8 +120,8 @@ class RequestHelper
     public static function parseRawHeader(string $sHeader = '', bool $bReturnArrayKeysLowerCase = true) : array
     {
         $aHeader = array();
-        $sHeader = preg_replace('/^\r\n/m', '', $sHeader);
-        $sHeader = preg_replace('/\r\n\s+/m', ' ', $sHeader);
+        $sHeader = preg_replace('/^\r\n/m', '', $sHeader) ?? $sHeader;
+        $sHeader = preg_replace('/\r\n\s+/m', ' ', $sHeader) ?? $sHeader;
         preg_match_all(
             '/^([^: ]+):\s(.+?(?:\r\n\s(?:.+?))*)?\r\n/m',
             $sHeader . "\r\n",

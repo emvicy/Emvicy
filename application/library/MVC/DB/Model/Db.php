@@ -1270,6 +1270,7 @@ class Db
      */
     public function retrieveTupel(?TableDataType $oTableDataType = null, bool $bCacheAtRuntime = true) : TableDataType
     {
+        $oTableDataType ??= TableDataType::create();
         Event::run('mvc.db.model.db.retrieveTupel.before', $oTableDataType);
 
         if (true === $bCacheAtRuntime)
