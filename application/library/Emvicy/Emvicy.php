@@ -965,15 +965,12 @@ class Emvicy
 
     /**
      * @param string $sModule
-     * @param int    $iLevel
      * @param bool   $bJson
      * @return void
      * @throws \ReflectionException
      */
-    public static function phpstan(string $sModule = '', int $iLevel = 0, bool $bJson = false)
+    public static function phpstan(string $sModule = '', bool $bJson = false)
     {
-        // clamp the value between 0 and 10
-        $iLevel = min(max($iLevel, 0), 10);
         $xPhpstanAbs = Config::get_MVC_APPLICATION_PATH() . '/vendor/bin/phpstan';
 
         if (false === empty($sModule))
@@ -983,7 +980,6 @@ class Emvicy
             $sCmd = $xPhpstanAbs . ' analyze ';
             (true === $bJson) && $sCmd.=  '--error-format=json --no-progress ';
             (true === file_exists($sNeon)) && $sCmd.=  '-c ' . $sNeon . ' ';
-            $sCmd.= ' --level=' . $iLevel . ' ' . $sPathAbs;
         }
         else
         {

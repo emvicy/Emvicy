@@ -448,7 +448,6 @@ $oSymfonyComponentConsoleApplication
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
         $sModule = $oInputInterface->getArgument('module');
-        $iLevel = min(max((int) $oInputInterface->getArgument('level'), 0), 10);
         $bJson = in_array('json', $oInputInterface->getArguments());
         if ( (false === in_array($sModule, $aModuleSet['SECONDARY']) && false === in_array($sModule, $aModuleSet['PRIMARY'])) || true === is_numeric($sModule) ) {
             $sModule = '';
