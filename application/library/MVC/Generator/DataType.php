@@ -495,13 +495,14 @@ class DataType
             return '';
         }
 
-        $sPhpDocType = $this->getPropertyPhpDocType($oProperty);
+        $sPhpDocType = $this->getPhpDocTypeWithNullability(
+            $this->getPropertyPhpDocType($oProperty),
+            $this->isPropertyNullable($oProperty)
+        );
         $sContent = '';
         $sContent.= "\t/**\n"
                     . "\t * @required " . ($oProperty->get_required() ? 'true' : 'false') . "\n"
-                    . "\t * @var " . $sPhpDocType . (true === $oProperty->get_nullable() ? '|null' : '')
-                    . ( ((false === empty($oProperty->get_var())) && (false === $oProperty->get_forceCasting())) ? '|' : '')
-                    . ((false === $oProperty->get_forceCasting()) ? 'null' : '') . "\n"
+                    . "\t * @var " . $sPhpDocType . "\n"
                     . "\t */\n";
         $sContent.= "\t" . $oProperty->get_visibility() . " ";
         (true === $oProperty->get_static())
@@ -528,6 +529,43 @@ class DataType
         return ('array' === strtolower($sType))
             ? 'array<array-key, mixed>'
             : $sType;
+    }
+
+    /**
+     * Add null to a PHPDoc type once when the property accepts null.
+     *
+     * @param string $sType
+     * @param bool $bNullable
+     * @return string
+     */
+    private function getPhpDocTypeWithNullability(string $sType, bool $bNullable): string
+    {
+        $sType = ltrim($sType, '?');
+        $aType = array_values(array_filter(
+            array_map('trim', explode('|', $sType)),
+            static fn (string $sType): bool => '' !== $sType
+        ));
+
+        if (true === $bNullable && false === in_array('null', $aType, true))
+        {
+            $aType[] = 'null';
+        }
+
+        return implode('|', array_unique($aType));
+    }
+
+    /**
+     * Determine whether a configured property can contain null.
+     *
+     * @param \MVC\DataType\DTProperty $oProperty
+     * @return bool
+     * @throws \ReflectionException
+     */
+    private function isPropertyNullable(DTProperty $oProperty): bool
+    {
+        return true === $oProperty->get_nullable()
+            || false === $oProperty->get_forceCasting()
+            || 'null' === $oProperty->get_value();
     }
 
     /**
@@ -857,9 +895,12 @@ class DataType
 
         if ('[]' !== $sRight2 && 'array' !== $oProperty->get_var())
         {
-            $sContent.= "\t/**\n" . "\t * @param " . $sVar . ( (false === empty($sVar) && ('null' === $oProperty->get_value() || false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable())) ? '|null' : false) .' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
+            $sParamType = (false === empty($sVar))
+                ? $this->getPhpDocTypeWithNullability($sVar, $this->isPropertyNullable($oProperty))
+                : '';
+            $sContent.= "\t/**\n" . "\t * @param " . $sParamType .' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
             $sContent.= "\tpublic function set_" . $oProperty->get_key() . '(';
-            $sContent.= ( ((false === $oProperty->get_forceCasting() && ($sVar !== 'mixed')) || true === $oProperty->get_nullable()) ? '?' : '' );
+            $sContent.= ( (true === $this->isPropertyNullable($oProperty) && ($sVar !== 'mixed')) ? '?' : '' );
             $sContent.= ((false === empty($sVar)) ? $sVar . ' ' : '');
             $sContent.= '$mValue';
             (('null' === $oProperty->get_value() || true === $oProperty->get_nullable()) ? $sContent.= ' = null' : false);
@@ -894,9 +935,13 @@ class DataType
         // type is array
         else
         {
-            $sContent.= "\t/**\n" . "\t * @param " . $this->getPropertyPhpDocType($oProperty) . (('null' === $oProperty->get_value() || false === $oProperty->get_forceCasting()) ? '|null' : false) . " " . ' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
+            $sParamType = $this->getPhpDocTypeWithNullability(
+                $this->getPropertyPhpDocType($oProperty),
+                $this->isPropertyNullable($oProperty)
+            );
+            $sContent.= "\t/**\n" . "\t * @param " . $sParamType . ' $mValue ' . "\n" . "\t * @return " . '$this' . "\n" . "\t * @throws \ReflectionException\n" . "\t */" . "\n";
             $sContent.= "\tpublic function set_" . $oProperty->get_key() . '(';
-            $sContent.= ( (false === $oProperty->get_forceCasting()) ? '?' : false );
+            $sContent.= (true === $this->isPropertyNullable($oProperty) ? '?' : '');
 
             // place type for php7 and newer
             $sContent.= 'array ';
@@ -906,22 +951,27 @@ class DataType
             $sContent.= '$oDTValue = DTValue::create()->set_mValue($mValue); ' . "\n\t\t";
 
             (true === $this->bCreateEvents) ? $sContent.= "\MVC\Event::run('" . $sClassName . ".set_" . $oProperty->get_key() . ".before', " . '$oDTValue' . ");\n" : false;
+            $sContent.= "\n\t\t" . '$mValue = $oDTValue->get_mValue();' . "\n";
+
+            if (true === $this->isPropertyNullable($oProperty))
+            {
+                $sContent.= "\n\t\t" . 'if (null === $mValue)' . "\n\t\t{\n";
+                $sContent.= "\t\t\t" . '$this->' . $oProperty->get_key() . ' = null;' . "\n\n";
+                $sContent.= "\t\t\treturn " . '$this;' . "\n\t\t}\n";
+            }
+
+            $sContent.= "\n\t\t" . '$mValue = (array) $mValue;' . "\n";
 
             // add ArrayType Instancer
             if (false === in_array(strtolower($sVar), $this->aType))
             {
-                $sContent.= "\n\t\t" . '$mValue = (array) $oDTValue->get_mValue();
-                
-        foreach ($mValue as $mKey => $aData)
-        {            
-            if (false === ($aData instanceof ' . ucwords($sVar) . '))
-            {
-                $mValue[$mKey] = ' . ucwords($sVar) . '::create($aData);
-            }
-        }' . "\n";
+                $sContent.= "\n\t\t" . 'foreach ($mValue as $mKey => $aData)' . "\n\t\t{\n";
+                $sContent.= "\t\t\t" . 'if (false === ($aData instanceof ' . ucwords($sVar) . '))' . "\n\t\t\t{\n";
+                $sContent.= "\t\t\t\t" . '$mValue[$mKey] = ' . ucwords($sVar) . '::create($aData);' . "\n";
+                $sContent.= "\t\t\t}\n\t\t}\n";
             }
 
-            $sContent.= "\n\t\t" . '$this->' . $oProperty->get_key() . ' = ' . $sNullableBefore . ' $mValue ' . $sNullableAfter . ';' . "\n\n" . "\t\treturn " . '$this;' . "\n\t}\n\n";
+            $sContent.= "\n\t\t" . '$this->' . $oProperty->get_key() . ' = $mValue;' . "\n\n" . "\t\treturn " . '$this;' . "\n\t}\n\n";
 
             $sContent.= $this->createAddFunctionForArray($oProperty, $sClassName);
         }
@@ -946,11 +996,15 @@ class DataType
         $sReturnType = trim(preg_replace("/[^[:alnum:][:space:]_\\\]/ui", ' ', $oProperty->get_var()) ?? '');
 
         $sContent = '';
-        $sContent.= "\t/**\n" . "\t * @return " . $this->getPropertyPhpDocType($oProperty) . ((false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable()) ? '|null' : '') . "\n" . "\t * @throws \ReflectionException\n" . "\t */\n";
+        $sReturnTypePhpDoc = $this->getPhpDocTypeWithNullability(
+            $this->getPropertyPhpDocType($oProperty),
+            $this->isPropertyNullable($oProperty)
+        );
+        $sContent.= "\t/**\n" . "\t * @return " . $sReturnTypePhpDoc . "\n" . "\t * @throws \ReflectionException\n" . "\t */\n";
         $sContent.= "\tpublic function get_" . $oProperty->get_key() . '()';
 
         (($sReturnType === $oProperty->get_var()) && ($sVar !== 'mixed'))
-            ? $sContent.= ' : ' . ((false === $oProperty->get_forceCasting() || true === $oProperty->get_nullable()) ? '?' : '') . $sVar
+            ? $sContent.= ' : ' . (true === $this->isPropertyNullable($oProperty) ? '?' : '') . $sVar
             : false;
 
         $sContent.= "\n";
@@ -984,6 +1038,7 @@ class DataType
         $sContent.= "\t\t" . '$oDTValue = DTValue::create()->set_mValue($this->' . $oProperty->get_key() . '); ' . "\n";
         (true === $this->bCreateEvents) ? $sContent.= "\t\t\MVC\Event::run('" . $sClassName . ".add_" . $oProperty->get_key() . ".before', " . '$oDTValue' . ");" . "\n" : false; $sContent.="\n";
 
+        $sContent.= "\t\t" . '$this->' . $oProperty->get_key() . ' = (array) $oDTValue->get_mValue();' . "\n";
         $sContent.= "\t\t" . '$this->' . $oProperty->get_key() . '[] = $mValue;';
         $sContent.= "\n";
         $sContent.= "\n\t\treturn " . '$this;';

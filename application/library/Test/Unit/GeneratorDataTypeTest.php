@@ -11,6 +11,54 @@ use PHPUnit\Framework\TestCase;
 
 class GeneratorDataTypeTest extends TestCase
 {
+    public function testNullableArrayPhpDocContainsNullOnlyOnce(): void
+    {
+        $property = DTProperty::create([
+            'key' => 'items',
+            'var' => 'array',
+            'nullable' => true,
+            'forceCasting' => false,
+        ]);
+        $method = new \ReflectionMethod(DataType::class, 'createProperty');
+        $output = $method->invoke(DataType::create(), $property);
+
+        self::assertStringContainsString('@var array<array-key, mixed>|null', $output);
+        self::assertStringNotContainsString('|null|null', $output);
+    }
+
+    public function testArraySetterUsesValueChangedByBeforeEvent(): void
+    {
+        $property = DTProperty::create([
+            'key' => 'items',
+            'var' => 'array',
+            'nullable' => true,
+            'forceCasting' => false,
+        ]);
+        $generator = DataType::create();
+        (new \ReflectionProperty(DataType::class, 'bCreateEvents'))->setValue($generator, true);
+        $method = new \ReflectionMethod(DataType::class, 'createSetter');
+        $output = $method->invoke($generator, $property, 'Example');
+
+        self::assertStringContainsString('@param array<array-key, mixed>|null $mValue', $output);
+        self::assertStringContainsString('$mValue = $oDTValue->get_mValue();', $output);
+        self::assertStringContainsString('$this->items = $mValue;', $output);
+    }
+
+    public function testArrayAdderInitializesItsCollectionBeforeAppending(): void
+    {
+        $property = DTProperty::create([
+            'key' => 'items',
+            'var' => 'array',
+            'nullable' => true,
+            'forceCasting' => false,
+        ]);
+        $method = new \ReflectionMethod(DataType::class, 'createAddFunctionForArray');
+        $output = $method->invoke(DataType::create(), $property, 'Example');
+
+        self::assertStringContainsString('$this->items = (array) $oDTValue->get_mValue();', $output);
+        self::assertStringContainsString('$this->items[] = $mValue;', $output);
+    }
+
     public function testConstructorDefaultsAndRepeatedValueReads(): void
     {
         $class = DTClass::create()->set_name('Example');
