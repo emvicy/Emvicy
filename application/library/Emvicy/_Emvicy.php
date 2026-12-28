@@ -454,7 +454,6 @@ $oSymfonyComponentConsoleApplication
         }
         Emvicy::phpstan(
             $sModule,
-            $iLevel,
             $bJson,
         );
         return Command::SUCCESS;
