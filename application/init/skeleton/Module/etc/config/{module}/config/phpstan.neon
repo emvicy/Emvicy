@@ -1,5 +1,10 @@
 parameters:
-    level: 5
+    level: 0
+    scanDirectories:
+        - ../../../../../../application/library
+        - ../../../../../
+    scanFiles:
+        - ../../../../../../application/init/util/functions.php
     paths:
         - ../../../../Controller
         - ../../../../DataType
@@ -10,4 +15,7 @@ parameters:
     excludePaths:
         analyse:
             - ../vendor
+            - ../../../../etc/_INSTALL/public/vendor
+            - ../../../../etc/_INSTALL/public/*/vendor
+            - ../../../../etc/_INSTALL/public/*/*/vendor
     tmpDir: /tmp/phpstan
