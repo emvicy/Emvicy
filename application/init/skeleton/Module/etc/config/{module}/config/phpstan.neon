@@ -15,7 +15,4 @@ parameters:
     excludePaths:
         analyse:
             - ../vendor
-            - ../../../../etc/_INSTALL/public/vendor
-            - ../../../../etc/_INSTALL/public/*/vendor
-            - ../../../../etc/_INSTALL/public/*/*/vendor
     tmpDir: /tmp/phpstan
