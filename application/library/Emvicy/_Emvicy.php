@@ -260,7 +260,7 @@ $oSymfonyComponentConsoleApplication
 
 $oSymfonyComponentConsoleApplication
     ->register('make:datatype:all')
-    ->setAliases(['cda'])
+    ->setAliases(['mda'])
     ->setDescription(C_CYAN . "php emvicy make:datatype:all" . C_RESET . ' => creates datatype classes for all modules')
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         Emvicy::datatype();
@@ -269,7 +269,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:datatype:module')
-    ->setAliases(['cdm'])
+    ->setAliases(['mdm'])
     ->setDescription(C_CYAN . "php emvicy make:datatype:module [module]" . C_RESET . ' => creates datatype classes for module [module]')
     ->addArgument('module', InputArgument::REQUIRED)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
@@ -279,7 +279,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:db:table')
-    ->setAliases(['cdt'])
+    ->setAliases(['mdt'])
     ->setDescription(C_CYAN . "php emvicy make:db:table [name] [?module]" . C_RESET . " => creates DB Table [name] in the primary module; Optional in module [?module]. ")
     ->addArgument('sTable', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -293,7 +293,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:db:tableCollection')
-    ->setAliases(['cdc'])
+    ->setAliases(['mdc'])
     ->setDescription(C_CYAN . "php emvicy make:db:tableCollection [?module]" . C_RESET . " => creates DB table collection class in the primary module; Optional in module [?module]. ")
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -307,7 +307,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:module')
-    ->setAliases(['cm'])
+    ->setAliases(['mm'])
     ->setDescription(C_CYAN . "php emvicy make:module [module] [primary|secondary]" . C_RESET . " => creates the module [module] as primary OR secondary")
     ->addArgument('sModule', InputArgument::REQUIRED)
     ->addArgument('sModuleType', InputArgument::REQUIRED)
@@ -323,7 +323,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:module:controller')
-    ->setAliases(['cmc'])
+    ->setAliases(['mmc'])
     ->setDescription(C_CYAN . "php emvicy make:module:controller [name] [?module]" . C_RESET . " => creates controller [name] in the primary module; Optional in module [?module]. ")
     ->addArgument('sController', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -337,7 +337,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:module:model')
-    ->setAliases(['cmm'])
+    ->setAliases(['mmm'])
     ->setDescription(C_CYAN . "php emvicy make:module:model [name] [?module]" . C_RESET . " => creates Model [name] in the primary module; Optional in module [?module]. ")
     ->addArgument('sModel', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -351,7 +351,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:module:view')
-    ->setAliases(['cmv'])
+    ->setAliases(['mmv'])
     ->setDescription(C_CYAN . "php emvicy make:module:view [name] [?module]" . C_RESET . " => creates View [name] in the primary module; Optional in module [?module]. ")
     ->addArgument('sView', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -365,7 +365,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:policy')
-    ->setAliases(['cp'])
+    ->setAliases(['mp'])
     ->setDescription(C_CYAN . "php emvicy make:policy [name] [?module]" . C_RESET . ' => creates a Policy class [name] in the primary module; Optional in module [?module]. ')
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -378,7 +378,7 @@ $oSymfonyComponentConsoleApplication
     });
 $oSymfonyComponentConsoleApplication
     ->register('make:worker')
-    ->setAliases(['cw'])
+    ->setAliases(['mw'])
     ->setDescription(C_CYAN . "php emvicy make:worker [name] [?module]" . C_RESET . ' => creates a Worker class [name] in the primary module; Optional in module [?module]. ')
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
@@ -496,7 +496,7 @@ if (false === empty(($GLOBALS['aConfig']['EMVICY_CONSOLE']) ?? []))
         {
             $oSymfonyComponentConsoleApplication
                 ->register($aSet['register'])
-                ->setAliases($aSet['aliases'])
+                ->setAliases($aSet['aliases'] ?? [])
                 ->setDescription($aSet['description'])
                 ->addArgument($aSet['argumentName'], $aSet['argumentMode'])
                 ->setCode($aSet['code']);
