@@ -13,10 +13,13 @@ parameters:
             - session
             - templates_c
             # shrinks
-            - library/MVC/_Config.php
-            - library/MVC/_Strings.php
-            - library/MVC/DB/Model/_Db.php
-            - library/MVC/Generator/_DataType.php
+            - library/MVC/_Config.php (?)
+            - library/MVC/_Strings.php (?)
+            - library/MVC/DB/Model/_Db.php (?)
+            - library/MVC/Generator/_DataType.php (?)
+            - ../public/vendor (?)
+            - ../public/*/vendor (?)
+            - ../public/*/*/vendor (?)
             # false positives
             - library/Test/Unit/AttrTest.php
             - library/MVC/DB/DataType/DB/Field.php
