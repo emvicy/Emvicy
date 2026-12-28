@@ -441,11 +441,9 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('test:phpstan')
     ->setAliases(['tps'])
-    ->setDescription(C_CYAN . "php emvicy test:phpstan [?module] [?0…10] [?json]" . C_RESET . ' => runs phpstan checks on Emvicy Core. Optional in module [module]. '
-                     . 'Add a check level (0…10) with an int value like ' . C_CYAN . '0' . C_RESET . '. '
+    ->setDescription(C_CYAN . "php emvicy test:phpstan [?module] [?json]" . C_RESET . ' => runs phpstan checks on Emvicy Core. Optional in module [module]. '
                      . 'Add parameter ' . C_CYAN . 'json' . C_RESET . ' to Return ' . C_CYAN . 'JSON' . C_RESET . ' Output')
     ->addArgument('module', InputArgument::OPTIONAL)
-    ->addArgument('level', InputArgument::OPTIONAL)
     ->addArgument('json', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
         $aModuleSet = ($GLOBALS['aConfig']['MVC_MODULE_SET'] ?? array());
