@@ -6,10 +6,6 @@ parameters:
         - ../public
     excludePaths:
         analyse:
-            - */vendor
-            - */*/vendor
-            - */*/*/vendor
-            - */*/*/*/vendor
             - vendor
             - cache
             - log
@@ -24,14 +20,5 @@ parameters:
             # false positives
             - library/Test/Unit/AttrTest.php
             - library/MVC/DB/DataType/DB/Field.php
-#            - library/MVC/DataType/DTProperty.php
-#            - library/MVC/DataType/DTContainer.php
-#            - library/MVC/DataType/DTArrayObject.php
-#            - library/MVC/DataType/DTClass.php
-#            - library/MVC/DataType/DTConfig.php
-#            - library/MVC/DataType/DTConstant.php
-#            - library/MVC/DataType/DTEventContext.php
-#            - library/MVC/DataType/DTRequestOut.php
-#            - library/MVC/DataType/*
     ignoreErrors: []
     tmpDir: /tmp/phpstan

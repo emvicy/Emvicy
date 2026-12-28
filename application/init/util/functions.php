@@ -279,14 +279,20 @@ function nl(int $iAmount = 1)
 
 /**
  * @param string $sString
- * @param int $iLength
+ * @param int    $iLength
  * @param string $sColor
+ * @param bool   $bNewline
  * @return void
  */
-function hr(string $sString = '-', int $iLength = 80, string $sColor = "\033[0m")
+function hr(string $sString = '-', int $iLength = 80, string $sColor = "\033[0m", bool $bNewline = true)
 {
     nl();
     echo $sColor . str_repeat($sString, $iLength) . "\033[0m";
+
+    if (true === $bNewline)
+    {
+        nl();
+    }
 }
 
 //-----------------------
