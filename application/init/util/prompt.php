@@ -39,5 +39,5 @@ while (true)
 echo "\n";
 echo '✅ Module name is: ' . $sModuleName . "\n\n";
 
-$sCmd = sprintf('php emvicy create:module %s primary', $sModuleName);
+$sCmd = sprintf('php emvicy make:module %s primary', $sModuleName);
 exec($sCmd);
