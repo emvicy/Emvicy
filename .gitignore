@@ -87,7 +87,7 @@ _gitPush.sh
 _gitPush.sh.example
 _phanlistcreate.sh
 _curl.php
-Changelog.md
+#Changelog.md
 gource.sh
 _updateEmvicyLibs.sh
 *.mp4

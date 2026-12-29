@@ -16,7 +16,7 @@
 | InfoTool | Built-in |
 | Process Monitoring | Built-in |
 | Logging | Built-in (File; buffered)|
-| Testing | Built-in (PHPUnit) |
+| Testing | Built-in (lint, phpstan, PHPUnit) |
 | CLI tooling | `emvicy` (scaffolding, info, cache, etc.)| 
 | Templating | [Smarty](https://www.smarty.net/) |
 | Form validation | [Phormix](https://github.com/emvicy/Phormix) |
