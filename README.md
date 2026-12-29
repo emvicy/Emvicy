@@ -38,13 +38,13 @@ X/twitter: [https://x.com/Emvicy_php](https://x.com/Emvicy_php)
 
 _Installation_  
 ~~~bash
-composer create-project emvicy/emvicy:3.x-dev Emvicy_3.x-dev;
+composer create-project emvicy/emvicy Emvicy_3.x;
 ~~~
 
 ## Run
 
 ~~~bash
-cd Emvicy_3.x-dev; \
+cd Emvicy_3.x; \
 php emvicy serve
 ~~~
 - call http://127.0.0.1:1969

@@ -31,6 +31,8 @@
   - The new `php emvicy `test`-section bundles `php lint`, `phpstan` and `PHPUnit` functionality. Plus they all can return Output in `json` format.
 - `\MVC\Equiv\*` Classes convert A specification to B types
 - phpstan Level 8
+- php lint, phpstan and PHPUnit Integration
+- `composer create-project` support
 
 #### Changelog
 
