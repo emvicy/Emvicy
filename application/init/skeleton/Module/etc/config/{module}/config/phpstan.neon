@@ -8,6 +8,7 @@ parameters:
     paths:
         - ../../../../Controller
         - ../../../../DataType
+        - ../../../../etc
         - ../../../../Model
         - ../../../../Policy
         - ../../../../Test
