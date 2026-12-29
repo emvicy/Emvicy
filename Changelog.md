@@ -28,7 +28,7 @@
 - CLI `php emvicy` 
   - reorganized in sections `call`, `clear`, `list`, `make`, `run`, `test`
   - all `list` commands now return markdown tables as default
-  - The new `php emvicy `test`-section bundles `php lint`, `phpstan` and `PHPUnit` functionality. Plus they all can return Output in `json` format.
+  - The new `php emvicy test`-section bundles `php lint`,  `phpstan` and `PHPUnit` functionality. Plus they all can return Output in `json` format.
 - `\MVC\Equiv\*` Classes convert A specification to B types
 - phpstan Level 8
 - php lint, phpstan and PHPUnit Integration
@@ -39,10 +39,9 @@
 **added**
 
 - `php emvicy list:all`: lists all configs as markdown tables at once
-- `php emvicy check:phpstan:module Foo [?level]`: checks module `Foo` with phpstan. Add a check level (0…10) with an int value like 0.`
-- `php emvicy lint:{all|module} [verbose, vendor]`: optional parameter `verbose` prints on STDOUT, `vendor` includes vendor folders for linting.
-- `php emvicy test:emvicy`: performs an update dry-run on all `composer.json` files (modules included) && runs Emvicy PHPUnit self-tests. 2nd parameter `json` to return json `{"bSuccess":bool,"aMessage":[]}}
-- `php emvicy test:module {test}`: 2nd parameter `json` to return json `{"bSuccess":bool,"aMessage":[]}}`
+- `php emvicy test:phpstan [?module] [?json]`: checks module `Foo` with phpstan. 
+- `php emvicy test:lint [?module] [?vendor] [?json]`: Lints whole application. Optional lints module `module`. Add parameter vendor to include vendor folders. Add parameter json to Return JSON  Output
+- `php emvicy test:phpunit [?module] [?json]`: runs PHPUnit on Emvicy Core. Optional runs PHPUnit test of module `module`. Add parameter json to Return JSON  Output
 - Config `$aConfig['MVC_LOG_CLOSURE']`: Default Closure for `Log::write(…)` to handle log messages (writes to a file)
   - `\MVC\Config::get_MVC_LOG_CLOSURE()`
   - `\MVC\Config::set_MVC_LOG_CLOSURE()`
