@@ -511,7 +511,7 @@ class Db
      * @return bool connected
      * @throws \ReflectionException
      */
-    public static function isConnected(array $aConfig = [])
+    public static function isConnected(array $aConfig = []) : bool
     {
         (true === empty($aConfig))
             ? $aConfig = DbCollection::getConfig()
