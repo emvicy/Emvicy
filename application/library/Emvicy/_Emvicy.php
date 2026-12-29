@@ -294,7 +294,9 @@ $oSymfonyComponentConsoleApplication
 $oSymfonyComponentConsoleApplication
     ->register('make:db:tableCollection')
     ->setAliases(['mdc'])
-    ->setDescription(C_CYAN . "php emvicy make:db:tableCollection [?module]" . C_RESET . " => creates DB table collection class in the primary module; Optional in module [?module]. ")
+    ->setDescription(C_CYAN . "php emvicy make:db:tableCollection [name] [?module]" . C_RESET . ' => creates DB table collection class [name] in the primary module; Optional in module [?module]. '
+        . '[🖺 https://emvicy.com/3.x/database#Table_Collection]'
+    )
     ->addArgument('sClass', InputArgument::REQUIRED)
     ->addArgument('sModuleName', InputArgument::OPTIONAL)
     ->setCode(function (InputInterface $oInputInterface, OutputInterface $oOutputInterface): int {
